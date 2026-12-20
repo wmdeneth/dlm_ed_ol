@@ -71,16 +71,31 @@ input.text-inp:focus{border-color:var(--accent)}
 .summary-box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
 .action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
+.pdf-report{display:none}
 @media print{
-  body{background:#fff;color:#000}
-  header,.toolbar,#start-screen,.action-row,.hint{display:none !important}
-  .card,.question,.steps,.summary-box{background:#fff !important;color:#000 !important;border:1px solid #999 !important;box-shadow:none !important}
-  input.blank{background:#fff !important;color:#000 !important;border:1px solid #666 !important}
-  .expr,.lg-wrap,.tag,.qhead,.op,.auto-mult{color:#000 !important}
-  .frac .num{border-bottom:2px solid #000 !important}
-  .correct{color:#166534 !important}
-  .incorrect{color:#991b1b !important}
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#111;font:11pt/1.45 Arial,Helvetica,sans-serif}
+  header,.toolbar,#start-screen,#exam-screen,.action-row,.hint,
+  #result-screen>h2,#summary-content,#result-screen>.note{display:none !important}
+  main{max-width:none;margin:0;padding:0}
   #result-screen{display:block !important}
+  #result-screen{margin:0;padding:0;background:#fff !important;border:0 !important;box-shadow:none !important}
+  .pdf-report{display:block !important}
+  .pdf-header{border-bottom:2px solid #1d4ed8;padding-bottom:12px;margin-bottom:16px}
+  .pdf-kicker{color:#1d4ed8;font-size:10pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .pdf-header h1{font-size:23pt;margin:4px 0}
+  .pdf-header p{margin:0;color:#4b5563}
+  .pdf-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .pdf-meta-item{padding:9px 11px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px}
+  .pdf-meta-item span{display:block;color:#4b5563;font-size:9pt}
+  .pdf-meta-item strong{display:block;margin-top:2px}
+  .pdf-report h2{font-size:15pt;margin:0 0 9px}
+  .pdf-answer-card{border:1px solid #cbd5e1;border-left:4px solid #2563eb;border-radius:6px;padding:10px 12px;margin:8px 0;break-inside:avoid;page-break-inside:avoid}
+  .pdf-answer-head{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+  .pdf-question{margin:4px 0 8px;color:#4b5563}
+  .pdf-answer-row{display:flex;justify-content:space-between;gap:12px;padding-top:5px;border-top:1px solid #e5e7eb}
+  .pdf-answer-row strong{text-align:right}
+  .pdf-footer{margin-top:14px;padding-top:8px;border-top:1px solid #cbd5e1;color:#4b5563;font-size:9pt}
 }
 </style>
 </head>
@@ -126,15 +141,18 @@ input.text-inp:focus{border-color:var(--accent)}
   <section class="card hidden" id="result-screen">
     <h2 style="margin-top:0">Results &amp; Answers</h2>
     <div class="summary-box" id="summary-content"></div>
+    <div class="pdf-report" id="print-report"></div>
     <div class="action-row">
-      <button class="btn primary" type="button" onclick="window.print()">Print Results</button>
+      <button class="btn primary" type="button" onclick="window.print()">Print / Save as PDF</button>
       <button class="btn" type="button" onclick="resetExam()">New Attempt</button>
     </div>
-    <p class="note">Each working blank is marked, and the total is scaled to 100. Your answers are shown here; nothing is emailed.</p>
+    <p class="note" id="upload-status" role="status" aria-live="polite"></p>
+    <p class="note">Each working blank is marked, and the total is scaled to 100. Your answers are shown here; nothing is emailed. To save a PDF, choose “Save as PDF” in the print options.</p>
   </section>
 </main>
 
 <script>
+const RESULTS_ENDPOINT = "";
 const EXAM_SECONDS = 60 * 60; // 1 hour
 let timeLeft = EXAM_SECONDS;
 let timerId = null;
@@ -590,9 +608,11 @@ function submitExam(autoTimeUp) {
       </div>`;
   }).join("");
 
+  const completedAt = new Date().toLocaleString();
+  const statusText = autoTimeUp ? "Time Up (Auto-Submitted)" : "Submitted";
   document.getElementById("summary-content").innerHTML = `
     <div><strong>Student:</strong> ${escapeHtml(studentInfo.name)}</div>
-    <div><strong>Status:</strong> ${autoTimeUp ? "Time Up (Auto-Submitted)" : "Submitted"}</div>
+    <div><strong>Status:</strong> ${statusText}</div>
     <div><strong>Time Taken:</strong> ${usedMin}m ${usedSec}s / 60m</div>
     <hr style="border:none;border-top:1px solid var(--line);margin:12px 0">
     ${detailsHtml}
@@ -603,8 +623,64 @@ function submitExam(autoTimeUp) {
     <div class="note">Question marks are counted per blank, then scaled to 100.</div>
   `;
 
+  const answerCards = details.map(q => `
+    <article class="pdf-answer-card">
+      <div class="pdf-answer-head"><span>Question ${q.num}</span><span>${q.qScore} / ${q.qTotal} marks</span></div>
+      <div class="pdf-question">${escapeHtml(q.question)}</div>
+      <div class="pdf-answer-row"><span>Correct total log</span><strong>${escapeHtml(formatLogDisplay(q.logExpected))}</strong></div>
+      <div class="pdf-answer-row"><span>Correct final answer</span><strong>${escapeHtml(q.ansExpected)}</strong></div>
+    </article>
+  `).join("");
+  document.getElementById("print-report").innerHTML = `
+    <div class="pdf-header">
+      <div class="pdf-kicker">O/L Mathematics • Logarithms</div>
+      <h1>Answer Report</h1>
+      <p>Submitted ${escapeHtml(completedAt)}</p>
+    </div>
+    <div class="pdf-meta">
+      <div class="pdf-meta-item"><span>Student</span><strong>${escapeHtml(studentInfo.name)}</strong></div>
+      <div class="pdf-meta-item"><span>Submission status</span><strong>${statusText}</strong></div>
+      <div class="pdf-meta-item"><span>Time taken</span><strong>${usedMin}m ${usedSec}s / 60m</strong></div>
+      <div class="pdf-meta-item"><span>Overall score</span><strong>${scoreOutOf100} / 100 (${scoreOutOf100}%)</strong></div>
+    </div>
+    <h2>Correct Answers</h2>
+    <div>${answerCards}</div>
+    <div class="pdf-footer">Correct logarithms and final answers are shown for review. Each question’s mark is shown out of its available working marks.</div>
+  `;
+
+  saveResultToTeacher({
+    studentName: studentInfo.name,
+    status: statusText,
+    elapsedSeconds: EXAM_SECONDS - timeLeft,
+    scoreOutOf100,
+    rawScore: score,
+    rawTotal: totalMarks,
+    questions: details.map(q => ({ num: q.num, score: q.qScore, total: q.qTotal }))
+  });
+
   document.getElementById("result-screen").classList.remove("hidden");
   document.getElementById("result-screen").scrollIntoView({ behavior: "smooth" });
+}
+
+function saveResultToTeacher(result) {
+  const status = document.getElementById("upload-status");
+  if (!RESULTS_ENDPOINT) {
+    status.textContent = "Teacher-sheet saving is not configured yet. Save this PDF and send it to your teacher.";
+    return;
+  }
+
+  status.textContent = "Sending your score to the teacher sheet...";
+  fetch(RESULTS_ENDPOINT, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: new URLSearchParams({ payload: JSON.stringify(result) })
+  }).then(() => {
+    status.textContent = "Result sent. This page cannot verify the sheet received it, so save the PDF as a backup.";
+  }).catch(error => {
+    console.error("Could not send exam result to the teacher sheet.", error);
+    status.textContent = "Could not send the result. Save the PDF and send it to your teacher.";
+  });
 }
 
 function resetExam() {
