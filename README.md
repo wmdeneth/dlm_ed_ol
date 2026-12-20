@@ -1,6 +1,6 @@
 # O/L Logarithms Exam
 
-The student exam is a standalone HTML page. Students can complete it on a phone, see their score out of 100 and the correct total log and final answer for each question, and save a clean answer report as a PDF after submitting. The page does not ask for email or send/store submissions.
+The student exam is a standalone HTML page. Students can complete it on a phone, see their score out of 100 and the correct total log and final answer for each question, and save a clean answer report as a PDF after submitting. It never asks for email. Results are sent to the teacher's Google Sheet only after the Apps Script endpoint is configured.
 
 To save the PDF, submit the exam, tap **Print / Save as PDF**, then choose **Save as PDF** in the browser's print options. The PDF contains the student's score, each question's marks, and the correct total log and final answer without the exam's blank working fields.
 
