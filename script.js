@@ -16,6 +16,11 @@ const grades = [
           title: "Logarithms",
           description: "O/L Mathematics · 1-hour timed practice exam",
           href: "ol_logarithms_blanks-v4.html"
+        },
+        {
+          title: "Logarithm Exam Practice",
+          description: "4 step-by-step questions · 56 marks",
+          href: "logarithm-exam-practice.html"
         }
       ]
     }

@@ -8,8 +8,9 @@ A mobile-friendly, static Maths learning site for Sri Lankan students. It uses o
 - `style.css` — site styles
 - `script.js` — grade, section, and learning-resource data
 - `ol_logarithms_blanks-v4.html` — existing O/L Logarithms timed exam
+- `logarithm-exam-practice.html` — step-by-step Logarithms practice with 4 questions
 
-The Logarithms exam is listed under **Grade 11 (O/L) → Practice**. Its questions, timer, marking, and result/report behavior are kept in the standalone exam page.
+Both Logarithms activities are listed under **Grade 11 (O/L) → Practice**. The timed exam remains unchanged; the added practice includes answer checking, answer reveal, and question navigation.
 
 ## Add a lesson, exam, or practice paper
 
@@ -31,7 +32,7 @@ Upload the linked HTML file too. Sections with no resources automatically show �
 
 1. Open the GitHub repository used for your site.
 2. Upload or replace `index.html`, `style.css`, `script.js`, and this `README.md`.
-3. Keep `ol_logarithms_blanks-v4.html` in the repository so the Grade 11 practice link continues to work. Do not replace it with the site homepage.
+3. Keep both Logarithms HTML pages in the repository so their Grade 11 practice links continue to work. Do not replace either page with the site homepage.
 4. In the repository, open **Settings → Pages**. Set the source to the branch you use (usually `main`) and the repository root (`/`), then save.
 5. Wait for GitHub Pages to publish, then open your site URL and check the grade links and the Logarithms exam.
 
@@ -39,7 +40,7 @@ The homepage URL is `https://wmdeneth.github.io/dlm_ed_ol/`.
 
 ## Run locally
 
-Open `index.html` in a browser. The Logarithms exam is also available directly by opening `ol_logarithms_blanks-v4.html`.
+Open `index.html` in a browser. Both Logarithms activities can also be opened directly from their HTML files.
 
 ## Exam result collection
 

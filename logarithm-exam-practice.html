@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<!-- saved from url=(0191)file:///C:/Users/ASUS/AppData/Local/Packages/5319275A.WhatsAppDesktop_cv1g1gvanyjgm/LocalState/sessions/EDCE459710E0BB78F511517EE9343E763EDCA698/transfers/2026-52/logarithm_exam_practice.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logarithm Exam Practice (ලඝුගණක පුහුණුව)</title>
+  <style>
+    /* Base dark navy/slate aesthetic matching the screenshots */
+    :root {
+      --bg-page: #0a1120;
+      --bg-card: #0f172a;
+      --bg-card-inner: #0b1325;
+      --border-card: #1e2d4a;
+      --text-primary: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #60a5fa;
+      --accent-blue-soft: #93c5fd;
+      --correct-border: #22c55e;
+      --correct-bg: rgba(34, 197, 94, 0.12);
+      --correct-text: #86efac;
+      --wrong-border: #f43f5e;
+      --wrong-bg: rgba(244, 63, 94, 0.12);
+      --wrong-text: #fda4af;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      background-image: radial-gradient(circle at 50% 0%, #14223d 0%, #0a1120 65%);
+      min-height: 100vh;
+    }
+
+    .mono-num {
+      font-family: 'JetBrains Mono', 'Inter', monospace;
+    }
+
+    /* Fraction styling */
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.25rem;
+    }
+    .math-frac .num {
+      border-bottom: 2px solid #e2e8f0;
+      padding: 0 0.65rem 0.2rem 0.65rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .math-frac .den {
+      padding: 0.2rem 0.65rem 0 0.65rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .math-frac-sm .num {
+      border-bottom: 1.5px solid #cbd5e1;
+      padding: 0 0.45rem 0.12rem 0.45rem;
+      font-size: 0.95rem;
+    }
+    .math-frac-sm .den {
+      padding: 0.12rem 0.45rem 0 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    /* Root styling */
+    .math-root {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .math-root .rad-index {
+      font-size: 0.65em;
+      font-weight: 700;
+      margin-right: -0.25rem;
+      margin-top: -0.65rem;
+      align-self: flex-start;
+    }
+    .math-root .rad-sign {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .math-root .rad-body {
+      border-top: 1.8px solid currentColor;
+      padding: 0 0.2rem 0 0.15rem;
+      line-height: 1.15;
+    }
+
+    /* Blank input boxes matching screenshot style */
+    .blank-input {
+      font-family: 'JetBrains Mono', 'Inter', sans-serif;
+      background-color: #0b1426;
+      border: 1.5px solid #334e75;
+      color: #f8fafc;
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.55rem;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .blank-input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+      background-color: #0f1b33;
+    }
+    .blank-input::placeholder {
+      color: #475569;
+      font-size: 0.85rem;
+    }
+    .blank-input.is-correct {
+      border-color: var(--correct-border);
+      background-color: var(--correct-bg);
+      color: var(--correct-text);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.15);
+    }
+    .blank-input.is-wrong {
+      border-color: var(--wrong-border);
+      background-color: var(--wrong-bg);
+      color: var(--wrong-text);
+      box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.15);
+    }
+
+    /* Small superscript power box */
+    .pow-input {
+      width: 3.1rem;
+      padding: 0.18rem 0.3rem;
+      font-size: 0.8rem;
+      vertical-align: super;
+      margin-left: 0.2rem;
+      border-radius: 0.375rem;
+    }
+
+    /* Scrollbar styling for horizontal math rows on small screens */
+    .math-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .math-scroll::-webkit-scrollbar-track {
+      background: #0b1325;
+      border-radius: 999px;
+    }
+    .math-scroll::-webkit-scrollbar-thumb {
+      background: #25385a;
+      border-radius: 999px;
+    }
+    .math-scroll::-webkit-scrollbar-thumb:hover {
+      background: #334e75;
+    }
+
+    /* Subtle bar-digit button styling */
+    .bar-btn {
+      font-family: 'JetBrains Mono', 'Inter', sans-serif;
+      background: linear-gradient(180deg, #1a2944 0%, #111c30 100%);
+      border: 1px solid #334e75;
+      color: #e2e8f0;
+      transition: all 0.15s ease;
+    }
+    .bar-btn:hover {
+      border-color: #60a5fa;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .bar-btn:active {
+      transform: translateY(0);
+    }
+
+    .line-label {
+      color: #94a3b8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      min-width: 3.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Big blue parentheses matching screenshot */
+    .lg-paren {
+      color: #60a5fa;
+      font-size: 2.3rem;
+      font-weight: 300;
+      line-height: 1;
+      vertical-align: middle;
+      margin: 0 0.15rem;
+      user-select: none;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-1\.5{margin-left:0.375rem;margin-right:0.375rem}.mb-1{margin-bottom:0.25rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mr-0\.5{margin-right:0.125rem}.mt-3{margin-top:0.75rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-2{height:0.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-px{width:1px}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-32{width:8rem}.min-w-\[1\.2rem\]{min-width:1.2rem}.min-w-\[1\.6rem\]{min-width:1.6rem}.max-w-5xl{max-width:64rem}.flex-shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-nowrap{flex-wrap:nowrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-1{gap:0.25rem}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-2xl{border-radius:1rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-blue-400\/30{border-color:rgb(96 165 250 / 0.3)}.border-blue-500\/25{border-color:rgb(59 130 246 / 0.25)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-\[\#1c2b47\]{--tw-border-opacity:1;border-color:rgb(28 43 71 / var(--tw-border-opacity, 1))}.border-\[\#1e2d4a\]{--tw-border-opacity:1;border-color:rgb(30 45 74 / var(--tw-border-opacity, 1))}.border-blue-400{--tw-border-opacity:1;border-color:rgb(96 165 250 / var(--tw-border-opacity, 1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.bg-\[\#0f172a\]{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-\[\#0f172a\]\/90{background-color:rgb(15 23 42 / 0.9)}.bg-blue-500\/15{background-color:rgb(59 130 246 / 0.15)}.bg-blue-500\/20{background-color:rgb(59 130 246 / 0.2)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-\[\#0b1325\]{--tw-bg-opacity:1;background-color:rgb(11 19 37 / var(--tw-bg-opacity, 1))}.bg-\[\#0d1629\]{--tw-bg-opacity:1;background-color:rgb(13 22 41 / var(--tw-bg-opacity, 1))}.bg-blue-600\/20{background-color:rgb(37 99 235 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.p-3\.5{padding:0.875rem}.p-3{padding:0.75rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.text-center{text-align:center}.text-right{text-align:right}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-base{font-size:1rem;line-height:1.5rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-wide{letter-spacing:0.025em}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-blue-200\/80{color:rgb(191 219 254 / 0.8)}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-slate-400\/90{color:rgb(148 163 184 / 0.9)}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-75{opacity:0.75}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-blue-900\/30{--tw-shadow-color:rgb(30 58 138 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-blue-950\/30{--tw-shadow-color:rgb(23 37 84 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-950\/40{--tw-shadow-color:rgb(2 44 34 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.selection\:bg-blue-500\/30 *::selection{background-color:rgb(59 130 246 / 0.3)}.selection\:text-blue-100 *::selection{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.selection\:bg-blue-500\/30::selection{background-color:rgb(59 130 246 / 0.3)}.selection\:text-blue-100::selection{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250 / var(--tw-border-opacity, 1))}.hover\:border-slate-600:hover{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800\/70:hover{background-color:rgb(30 41 59 / 0.7)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:0.4}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}}</style></head>
+<body class="antialiased selection:bg-blue-500/30 selection:text-blue-100">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+    <a href="./#grade-11" class="inline-flex items-center gap-2 mb-5 text-sm font-semibold text-blue-300 hover:text-white transition-all">
+      ← Back to Grade 11 (O/L)
+    </a>
+
+    <!-- Top Header -->
+    <header class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-1">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 text-blue-400 font-bold text-sm">lg</span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              Logarithm Exam Practice <span class="text-blue-400 font-semibold text-lg sm:text-xl">(ලඝුගණක පුහුණුව)</span>
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Interactive step-by-step blank-filling test. Solve one question at a time and check your answers instantly.
+          </p>
+        </div>
+
+        <!-- Overall Progress / Score Tracker -->
+        <div class="flex items-center gap-3 bg-[#0f172a] border border-slate-800 rounded-xl px-4 py-2.5 self-start sm:self-auto">
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Progress</div>
+            <div id="overallScoreText" class="text-sm sm:text-base font-bold text-blue-300 mono-num">0 / 4 checked</div>
+          </div>
+          <div class="w-px h-8 bg-slate-800"></div>
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Marks</div>
+            <div id="overallMarksText" class="text-sm sm:text-base font-bold text-emerald-400 mono-num">0 / 56</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wiyuththa (වියුත්ත / Bar Notation) Helper Banner + Toolbar -->
+      <div class="mt-4 bg-[#0f172a]/90 border border-blue-500/25 rounded-xl p-3.5 sm:px-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+          <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold flex-shrink-0">i</span>
+          <p class="leading-relaxed">
+            <span class="font-semibold text-blue-300">වියුත්ත (Bar Notation) Shortcut:</span>
+            Press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 mono-num text-xs">Shift + 1</kbd>,
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 mono-num text-xs">Shift + 2</kbd>,
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 mono-num text-xs">Shift + 3</kbd>
+            inside any box to type <span class="mono-num text-white font-semibold">1̄, 2̄, 3̄</span> (e.g., <span class="mono-num text-blue-200">lg(0.5) = 1̄.6990</span>). You can also write <span class="mono-num text-blue-200">-1+0.6990</span> or click the buttons:
+          </p>
+        </div>
+
+        <!-- Clickable Wiyuththa Toolbar -->
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold hidden sm:inline">Insert:</span>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertBarDigit('1')" class="bar-btn px-3 py-1.5 rounded-lg text-sm font-semibold" title="Insert 1̄ (or Shift + 1)">1̄</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertBarDigit('2')" class="bar-btn px-3 py-1.5 rounded-lg text-sm font-semibold" title="Insert 2̄ (or Shift + 2)">2̄</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertBarDigit('3')" class="bar-btn px-3 py-1.5 rounded-lg text-sm font-semibold" title="Insert 3̄ (or Shift + 3)">3̄</button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertBarDigit('4')" class="bar-btn px-3 py-1.5 rounded-lg text-sm font-semibold" title="Insert 4̄ (or Shift + 4)">4̄</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Question Navigation Tabs -->
+    <nav class="flex flex-wrap items-center gap-2 mb-5" aria-label="Question Selector">
+      <button type="button" id="tab-0" onclick="goToQuestion(0)" class="q-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-2 bg-blue-600/20 border-blue-400 text-blue-200 shadow-lg shadow-blue-950/30">
+        <span>Q1</span>
+        <span class="hidden sm:inline opacity-75">Easy</span>
+        <span id="badge-0" class="w-2 h-2 rounded-full bg-slate-600"></span>
+      </button>
+      <button type="button" id="tab-1" onclick="goToQuestion(1)" class="q-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-2 bg-[#0f172a] border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200">
+        <span>Q2</span>
+        <span class="hidden sm:inline opacity-75">Medium</span>
+        <span id="badge-1" class="w-2 h-2 rounded-full bg-slate-600"></span>
+      </button>
+      <button type="button" id="tab-2" onclick="goToQuestion(2)" class="q-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-2 bg-[#0f172a] border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200">
+        <span>Q3</span>
+        <span class="hidden sm:inline opacity-75">Intermediate</span>
+        <span id="badge-2" class="w-2 h-2 rounded-full bg-slate-600"></span>
+      </button>
+      <button type="button" id="tab-3" onclick="goToQuestion(3)" class="q-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-2 bg-[#0f172a] border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200">
+        <span>Q4</span>
+        <span class="hidden sm:inline opacity-75">Advanced</span>
+        <span id="badge-3" class="w-2 h-2 rounded-full bg-slate-600"></span>
+      </button>
+    </nav>
+
+    <!-- Active Question Card Container -->
+    <main id="questionContainer" class="space-y-6">
+          <section id="card-0" class=" bg-[#0f172a] border border-[#1e2d4a] rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Card Header -->
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#0d1629] border-b border-[#1e2d4a]">
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-bold text-blue-300 tracking-wide">QUESTION 1</span>
+                <span class="text-slate-500">•</span>
+                <span class="text-xs sm:text-sm font-semibold text-blue-200/80">8 marks</span>
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-emerald-300 tracking-wide">Easy</span>
+            </div>
+
+            <!-- Card Body: Inner Rounded Slate Box -->
+            <div class="p-3 sm:p-5">
+              <div class="bg-[#0b1325] border border-[#1c2b47] rounded-xl px-4 sm:px-6 py-4 space-y-1">
+
+              <div class="flex items-center py-2.5 overflow-x-auto math-scroll">
+                <div class="line-label">LINE 1</div>
+                <div class="text-xl sm:text-2xl font-bold text-white tracking-wide">
+                  <span class="math-frac">
+                    <span class="num">18.4 × 5.26</span>
+                    <span class="den">2.48</span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center py-2 overflow-x-auto math-scroll">
+                <div class="line-label">LINE 2</div>
+                <div class="text-lg sm:text-xl font-semibold text-white flex items-center">
+                  <span class="mr-0.5">lg</span>
+                  <span class="lg-paren">(</span>
+                  <span class="math-frac math-frac-sm">
+                    <span class="num">18.4 × 5.26</span>
+                    <span class="den">2.48</span>
+                  </span>
+                  <span class="lg-paren">)</span>
+                </div>
+              </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 3</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">lg(</span><input type="text" id="q1_l3_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span> lg(</span><input type="text" id="q1_l3_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span> lg(</span><input type="text" id="q1_l3_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 5</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q1_l5_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-blue-400 font-bold mx-1.5">+</span></span><input type="text" id="q1_l5_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-blue-400 font-bold mx-1.5">-</span></span><input type="text" id="q1_l5_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 6</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q1_l6_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 7</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">antilog(</span><input type="text" id="q1_l7_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 8</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">Answer <span class="text-slate-400 mx-1">=</span></span><input type="text" id="q1_l8_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+              </div>
+
+              <!-- Action Bar & Score Feedback -->
+              <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" onclick="checkQuestion(0)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-950/40 transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                    Check Answer
+                  </button>
+                  <button type="button" onclick="showAnswers(0)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-medium transition-all">
+                    Show Answers
+                  </button>
+                  <button type="button" onclick="clearQuestion(0)" class="px-4 py-2.5 rounded-xl bg-transparent hover:bg-slate-800/70 border border-slate-700 text-slate-400 hover:text-slate-200 text-sm font-medium transition-all">
+                    Clear
+                  </button>
+                </div>
+
+                <!-- Per-question Score Display -->
+                <div id="result-0" class="text-sm font-semibold mono-num text-slate-400">
+                  Fill in the blanks and click Check Answer
+                </div>
+              </div>
+
+              <!-- Screenshot-style Tip Footer -->
+              <p class="mt-3 text-[11px] sm:text-xs text-slate-400/90 leading-relaxed">
+                Tip: In Line 3, write the power in the small box (e.g., 2, 3, 1/2 for √, 1/3 for ∛). The power in Line 4 auto-fills into Line 4B where you enter the log table value.
+              </p>
+            </div>
+          </section>
+
+          <section id="card-1" class="hidden bg-[#0f172a] border border-[#1e2d4a] rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Card Header -->
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#0d1629] border-b border-[#1e2d4a]">
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-bold text-blue-300 tracking-wide">QUESTION 2</span>
+                <span class="text-slate-500">•</span>
+                <span class="text-xs sm:text-sm font-semibold text-blue-200/80">12 marks</span>
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-sky-300 tracking-wide">Medium</span>
+            </div>
+
+            <!-- Card Body: Inner Rounded Slate Box -->
+            <div class="p-3 sm:p-5">
+              <div class="bg-[#0b1325] border border-[#1c2b47] rounded-xl px-4 sm:px-6 py-4 space-y-1">
+
+              <div class="flex items-center py-2.5 overflow-x-auto math-scroll">
+                <div class="line-label">LINE 1</div>
+                <div class="text-xl sm:text-2xl font-bold text-white tracking-wide">
+                  <span class="math-frac">
+                    <span class="num">24.5<sup>2</sup> × 0.425</span>
+                    <span class="den">6.18</span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center py-2 overflow-x-auto math-scroll">
+                <div class="line-label">LINE 2</div>
+                <div class="text-lg sm:text-xl font-semibold text-white flex items-center">
+                  <span class="mr-0.5">lg</span>
+                  <span class="lg-paren">(</span>
+                  <span class="math-frac math-frac-sm">
+                    <span class="num">24.5<sup>2</sup> × 0.425</span>
+                    <span class="den">6.18</span>
+                  </span>
+                  <span class="lg-paren">)</span>
+                </div>
+              </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 3</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">lg(</span><input type="text" id="q2_l3_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><input type="text" id="q2_l3_pa" value="" placeholder="pow" autocomplete="off" spellcheck="false" class="blank-input pow-input " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span> lg(</span><input type="text" id="q2_l3_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span> lg(</span><input type="text" id="q2_l3_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 4</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q2_l4_pa" value="" data-sync="q2_l4b_pa_disp" autocomplete="off" spellcheck="false" class="blank-input w-16 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-slate-300 mx-1">×</span> lg(</span><input type="text" id="q2_l4_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span> lg(</span><input type="text" id="q2_l4_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span> lg(</span><input type="text" id="q2_l4_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 4B</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span id="q2_l4b_pa_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">2</span> <span class="text-slate-300 mx-1">×</span> (</span><input type="text" id="q2_l4b_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span> (</span><input type="text" id="q2_l4b_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span> (</span><input type="text" id="q2_l4b_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 5</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q2_l5_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-blue-400 font-bold mx-1.5">+</span></span><input type="text" id="q2_l5_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-blue-400 font-bold mx-1.5">-</span></span><input type="text" id="q2_l5_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 6</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q2_l6_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 7</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">antilog(</span><input type="text" id="q2_l7_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 8</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">Answer <span class="text-slate-400 mx-1">=</span></span><input type="text" id="q2_l8_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+              </div>
+
+              <!-- Action Bar & Score Feedback -->
+              <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" onclick="checkQuestion(1)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-950/40 transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                    Check Answer
+                  </button>
+                  <button type="button" onclick="showAnswers(1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-medium transition-all">
+                    Show Answers
+                  </button>
+                  <button type="button" onclick="clearQuestion(1)" class="px-4 py-2.5 rounded-xl bg-transparent hover:bg-slate-800/70 border border-slate-700 text-slate-400 hover:text-slate-200 text-sm font-medium transition-all">
+                    Clear
+                  </button>
+                </div>
+
+                <!-- Per-question Score Display -->
+                <div id="result-1" class="text-sm font-semibold mono-num text-slate-400">
+                  Fill in the blanks and click Check Answer
+                </div>
+              </div>
+
+              <!-- Screenshot-style Tip Footer -->
+              <p class="mt-3 text-[11px] sm:text-xs text-slate-400/90 leading-relaxed">
+                Tip: In Line 3, write the power in the small box (e.g., 2, 3, 1/2 for √, 1/3 for ∛). The power in Line 4 auto-fills into Line 4B where you enter the log table value.
+              </p>
+            </div>
+          </section>
+
+          <section id="card-2" class="hidden bg-[#0f172a] border border-[#1e2d4a] rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Card Header -->
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#0d1629] border-b border-[#1e2d4a]">
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-bold text-blue-300 tracking-wide">QUESTION 3</span>
+                <span class="text-slate-500">•</span>
+                <span class="text-xs sm:text-sm font-semibold text-blue-200/80">16 marks</span>
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-indigo-300 tracking-wide">Intermediate</span>
+            </div>
+
+            <!-- Card Body: Inner Rounded Slate Box -->
+            <div class="p-3 sm:p-5">
+              <div class="bg-[#0b1325] border border-[#1c2b47] rounded-xl px-4 sm:px-6 py-4 space-y-1">
+
+              <div class="flex items-center py-2.5 overflow-x-auto math-scroll">
+                <div class="line-label">LINE 1</div>
+                <div class="text-xl sm:text-2xl font-bold text-white tracking-wide">
+                  <span class="math-frac">
+                    <span class="num">16.8<sup>3</sup> × <span class="math-root"><span class="rad-index">3</span><span class="rad-sign">√</span><span class="rad-body">215.6</span></span></span>
+                    <span class="den">9.42<sup>2</sup></span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center py-2 overflow-x-auto math-scroll">
+                <div class="line-label">LINE 2</div>
+                <div class="text-lg sm:text-xl font-semibold text-white flex items-center">
+                  <span class="mr-0.5">lg</span>
+                  <span class="lg-paren">(</span>
+                  <span class="math-frac math-frac-sm">
+                    <span class="num">16.8<sup>3</sup> × <span class="math-root"><span class="rad-index">3</span><span class="rad-sign">√</span><span class="rad-body">215.6</span></span></span>
+                    <span class="den">9.42<sup>2</sup></span>
+                  </span>
+                  <span class="lg-paren">)</span>
+                </div>
+              </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 3</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">lg(</span><input type="text" id="q3_l3_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><input type="text" id="q3_l3_pa" value="" placeholder="pow" autocomplete="off" spellcheck="false" class="blank-input pow-input " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span> lg(</span><input type="text" id="q3_l3_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><input type="text" id="q3_l3_pb" value="" placeholder="pow" autocomplete="off" spellcheck="false" class="blank-input pow-input " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span> lg(</span><input type="text" id="q3_l3_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><input type="text" id="q3_l3_pc" value="" placeholder="pow" autocomplete="off" spellcheck="false" class="blank-input pow-input " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 4</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q3_l4_pa" value="" data-sync="q3_l4b_pa_disp" autocomplete="off" spellcheck="false" class="blank-input w-16 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-slate-300 mx-0.5">×</span> lg(</span><input type="text" id="q3_l4_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-20 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span></span><input type="text" id="q3_l4_pb" value="" data-sync="q3_l4b_pb_disp" autocomplete="off" spellcheck="false" class="blank-input w-16 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-slate-300 mx-0.5">×</span> lg(</span><input type="text" id="q3_l4_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-20 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span></span><input type="text" id="q3_l4_pc" value="" data-sync="q3_l4b_pc_disp" autocomplete="off" spellcheck="false" class="blank-input w-16 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-slate-300 mx-0.5">×</span> lg(</span><input type="text" id="q3_l4_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-20 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 4B</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span id="q3_l4b_pa_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">3</span> <span class="text-slate-300 mx-1">×</span> (</span><input type="text" id="q3_l4b_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span> <span id="q3_l4b_pb_disp" class="text-blue-300 font-bold mono-num min-w-[1.6rem] inline-block text-center">1/3</span> <span class="text-slate-300 mx-1">×</span> (</span><input type="text" id="q3_l4b_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span> <span id="q3_l4b_pc_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">2</span> <span class="text-slate-300 mx-1">×</span> (</span><input type="text" id="q3_l4b_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 5</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q3_l5_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-blue-400 font-bold mx-1.5">+</span></span><input type="text" id="q3_l5_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-blue-400 font-bold mx-1.5">-</span></span><input type="text" id="q3_l5_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 6</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q3_l6_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 7</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">antilog(</span><input type="text" id="q3_l7_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 8</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">Answer <span class="text-slate-400 mx-1">=</span></span><input type="text" id="q3_l8_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+              </div>
+
+              <!-- Action Bar & Score Feedback -->
+              <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" onclick="checkQuestion(2)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-950/40 transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                    Check Answer
+                  </button>
+                  <button type="button" onclick="showAnswers(2)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-medium transition-all">
+                    Show Answers
+                  </button>
+                  <button type="button" onclick="clearQuestion(2)" class="px-4 py-2.5 rounded-xl bg-transparent hover:bg-slate-800/70 border border-slate-700 text-slate-400 hover:text-slate-200 text-sm font-medium transition-all">
+                    Clear
+                  </button>
+                </div>
+
+                <!-- Per-question Score Display -->
+                <div id="result-2" class="text-sm font-semibold mono-num text-slate-400">
+                  Fill in the blanks and click Check Answer
+                </div>
+              </div>
+
+              <!-- Screenshot-style Tip Footer -->
+              <p class="mt-3 text-[11px] sm:text-xs text-slate-400/90 leading-relaxed">
+                Tip: In Line 3, write the power in the small box (e.g., 2, 3, 1/2 for √, 1/3 for ∛). The power in Line 4 auto-fills into Line 4B where you enter the log table value.
+              </p>
+            </div>
+          </section>
+
+          <section id="card-3" class="hidden bg-[#0f172a] border border-[#1e2d4a] rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Card Header -->
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#0d1629] border-b border-[#1e2d4a]">
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-bold text-blue-300 tracking-wide">QUESTION 4</span>
+                <span class="text-slate-500">•</span>
+                <span class="text-xs sm:text-sm font-semibold text-blue-200/80">20 marks</span>
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-amber-300 tracking-wide">Advanced</span>
+            </div>
+
+            <!-- Card Body: Inner Rounded Slate Box -->
+            <div class="p-3 sm:p-5">
+              <div class="bg-[#0b1325] border border-[#1c2b47] rounded-xl px-4 sm:px-6 py-4 space-y-1">
+
+              <div class="flex items-center py-2.5 overflow-x-auto math-scroll">
+                <div class="line-label">LINE 1</div>
+                <div class="text-xl sm:text-2xl font-bold text-white tracking-wide">
+                  <span class="math-frac">
+                    <span class="num">32.4<sup>2</sup> × 0.542<sup>3</sup></span>
+                    <span class="den"><span class="math-root"><span class="rad-sign">√</span><span class="rad-body">64.8</span></span></span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center py-2 overflow-x-auto math-scroll">
+                <div class="line-label">LINE 2</div>
+                <div class="text-lg sm:text-xl font-semibold text-white flex items-center">
+                  <span class="mr-0.5">lg</span>
+                  <span class="lg-paren">(</span>
+                  <span class="math-frac math-frac-sm">
+                    <span class="num">32.4<sup>2</sup> × 0.542<sup>3</sup></span>
+                    <span class="den"><span class="math-root"><span class="rad-sign">√</span><span class="rad-body">64.8</span></span></span>
+                  </span>
+                  <span class="lg-paren">)</span>
+                </div>
+              </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 3</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">lg(</span><input type="text" id="q4_l3_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><input type="text" id="q4_l3_pa" value="" placeholder="pow" autocomplete="off" spellcheck="false" class="blank-input pow-input " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span> lg(</span><input type="text" id="q4_l3_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><input type="text" id="q4_l3_pb" value="" placeholder="pow" autocomplete="off" spellcheck="false" class="blank-input pow-input " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span> lg(</span><input type="text" id="q4_l3_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-24 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><input type="text" id="q4_l3_pc" value="" placeholder="pow" autocomplete="off" spellcheck="false" class="blank-input pow-input " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 4</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q4_l4_pa" value="" data-sync="q4_l4b_pa_disp" autocomplete="off" spellcheck="false" class="blank-input w-16 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-slate-300 mx-0.5">×</span> lg(</span><input type="text" id="q4_l4_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-20 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span></span><input type="text" id="q4_l4_pb" value="" data-sync="q4_l4b_pb_disp" autocomplete="off" spellcheck="false" class="blank-input w-16 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-slate-300 mx-0.5">×</span> lg(</span><input type="text" id="q4_l4_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-20 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span></span><input type="text" id="q4_l4_pc" value="" data-sync="q4_l4b_pc_disp" autocomplete="off" spellcheck="false" class="blank-input w-16 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-slate-300 mx-0.5">×</span> lg(</span><input type="text" id="q4_l4_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-20 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 4B</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span id="q4_l4b_pa_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">2</span> <span class="text-slate-300 mx-1">×</span> (</span><input type="text" id="q4_l4b_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">+</span> <span id="q4_l4b_pb_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">3</span> <span class="text-slate-300 mx-1">×</span> (</span><input type="text" id="q4_l4b_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">) <span class="text-blue-400 font-bold mx-1">-</span> <span id="q4_l4b_pc_disp" class="text-blue-300 font-bold mono-num min-w-[1.6rem] inline-block text-center">1/2</span> <span class="text-slate-300 mx-1">×</span> (</span><input type="text" id="q4_l4b_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 5</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q4_l5_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-blue-400 font-bold mx-1.5">+</span></span><input type="text" id="q4_l5_b" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap"><span class="text-blue-400 font-bold mx-1.5">-</span></span><input type="text" id="q4_l5_c" value="" autocomplete="off" spellcheck="false" class="blank-input w-28 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 6</div>
+              <div class="flex items-center flex-nowrap gap-1"><input type="text" id="q4_l6_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 7</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">antilog(</span><input type="text" id="q4_l7_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">)</span></div>
+            </div>
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">LINE 8</div>
+              <div class="flex items-center flex-nowrap gap-1"><span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">Answer <span class="text-slate-400 mx-1">=</span></span><input type="text" id="q4_l8_a" value="" autocomplete="off" spellcheck="false" class="blank-input w-32 " onfocus="lastFocusedInput = this" oninput="handleInput(this)" onkeydown="handleWiyuththaKey(event, this)"></div>
+            </div>
+              </div>
+
+              <!-- Action Bar & Score Feedback -->
+              <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" onclick="checkQuestion(3)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-950/40 transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                    Check Answer
+                  </button>
+                  <button type="button" onclick="showAnswers(3)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-medium transition-all">
+                    Show Answers
+                  </button>
+                  <button type="button" onclick="clearQuestion(3)" class="px-4 py-2.5 rounded-xl bg-transparent hover:bg-slate-800/70 border border-slate-700 text-slate-400 hover:text-slate-200 text-sm font-medium transition-all">
+                    Clear
+                  </button>
+                </div>
+
+                <!-- Per-question Score Display -->
+                <div id="result-3" class="text-sm font-semibold mono-num text-slate-400">
+                  Fill in the blanks and click Check Answer
+                </div>
+              </div>
+
+              <!-- Screenshot-style Tip Footer -->
+              <p class="mt-3 text-[11px] sm:text-xs text-slate-400/90 leading-relaxed">
+                Tip: In Line 3, write the power in the small box (e.g., 2, 3, 1/2 for √, 1/3 for ∛). The power in Line 4 auto-fills into Line 4B where you enter the log table value.
+              </p>
+            </div>
+          </section>
+        </main>
+
+    <!-- Prev / Next Footer Navigation -->
+    <footer class="mt-6 flex items-center justify-between gap-3">
+      <button type="button" id="prevBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-[#0f172a] border border-slate-700 text-slate-200 hover:border-blue-400 hover:text-white text-sm font-medium transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2" disabled="">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+        Previous Question
+      </button>
+      <button type="button" id="nextBtn" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-900/30 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+        Next Question
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Toast Message Box (No alert()) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-200">
+    <div id="toastContent" class="px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-sm shadow-2xl flex items-center gap-2.5">
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Unicode combining overline for Wiyuththa (bar notation), e.g., "1\u0304" = "1̄"
+     */
+    const BAR = '\u0304';
+
+    /**
+     * Track currently focused input for clickable Wiyuththa toolbar buttons
+     */
+    let lastFocusedInput = null;
+    let currentQuestionIndex = 0;
+
+    /**
+     * Question definitions (exact, mathematically verified new questions)
+     */
+    const questions = [
+      {
+        id: 'q1',
+        number: 1,
+        title: 'QUESTION 1',
+        marks: 8,
+        level: 'Easy',
+        levelColor: 'text-emerald-300',
+        displayNumHTML: '18.4 &times; 5.26',
+        displayDenHTML: '2.48',
+        checked: false,
+        lastCorrect: 0,
+        lastTotal: 0,
+        lines: [
+          {
+            label: 'LINE 1',
+            type: 'fraction'
+          },
+          {
+            label: 'LINE 2',
+            type: 'lgFraction'
+          },
+          {
+            label: 'LINE 3',
+            items: [
+              { kind: 'text', html: 'lg(' },
+              { kind: 'input', id: 'q1_l3_a', answer: '18.4', width: 'w-24', mode: 'exactNum' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span> lg(' },
+              { kind: 'input', id: 'q1_l3_b', answer: '5.26', width: 'w-24', mode: 'exactNum' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span> lg(' },
+              { kind: 'input', id: 'q1_l3_c', answer: '2.48', width: 'w-24', mode: 'exactNum' },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 5',
+            items: [
+              { kind: 'input', id: 'q1_l5_a', answer: '1.2648', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: '<span class="text-blue-400 font-bold mx-1.5">+</span>' },
+              { kind: 'input', id: 'q1_l5_b', answer: '0.7210', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: '<span class="text-blue-400 font-bold mx-1.5">-</span>' },
+              { kind: 'input', id: 'q1_l5_c', answer: '0.3945', width: 'w-28', mode: 'tol', tol: 0.0005 }
+            ]
+          },
+          {
+            label: 'LINE 6',
+            items: [
+              { kind: 'input', id: 'q1_l6_a', answer: '1.5913', width: 'w-32', mode: 'tol', tol: 0.0008 }
+            ]
+          },
+          {
+            label: 'LINE 7',
+            items: [
+              { kind: 'text', html: 'antilog(' },
+              { kind: 'input', id: 'q1_l7_a', answer: '1.5913', width: 'w-32', mode: 'tol', tol: 0.0008 },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 8',
+            items: [
+              { kind: 'text', html: 'Answer <span class="text-slate-400 mx-1">=</span>' },
+              { kind: 'input', id: 'q1_l8_a', answer: '39.02', width: 'w-32', mode: 'tol', tol: 0.1 }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'q2',
+        number: 2,
+        title: 'QUESTION 2',
+        marks: 12,
+        level: 'Medium',
+        levelColor: 'text-sky-300',
+        displayNumHTML: '24.5<sup>2</sup> &times; 0.425',
+        displayDenHTML: '6.18',
+        checked: false,
+        lastCorrect: 0,
+        lastTotal: 0,
+        lines: [
+          { label: 'LINE 1', type: 'fraction' },
+          { label: 'LINE 2', type: 'lgFraction' },
+          {
+            label: 'LINE 3',
+            items: [
+              { kind: 'text', html: 'lg(' },
+              { kind: 'input', id: 'q2_l3_a', answer: '24.5', width: 'w-24', mode: 'exactNum' },
+              { kind: 'input', id: 'q2_l3_pa', answer: '2', width: 'pow-input', mode: 'pow', placeholder: 'pow' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span> lg(' },
+              { kind: 'input', id: 'q2_l3_b', answer: '0.425', width: 'w-24', mode: 'exactNum' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span> lg(' },
+              { kind: 'input', id: 'q2_l3_c', answer: '6.18', width: 'w-24', mode: 'exactNum' },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 4',
+            items: [
+              { kind: 'input', id: 'q2_l4_pa', answer: '2', width: 'w-16', mode: 'pow', syncTarget: 'q2_l4b_pa_disp' },
+              { kind: 'text', html: '<span class="text-slate-300 mx-1">&times;</span> lg(' },
+              { kind: 'input', id: 'q2_l4_a', answer: '24.5', width: 'w-24', mode: 'exactNum' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span> lg(' },
+              { kind: 'input', id: 'q2_l4_b', answer: '0.425', width: 'w-24', mode: 'exactNum' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span> lg(' },
+              { kind: 'input', id: 'q2_l4_c', answer: '6.18', width: 'w-24', mode: 'exactNum' },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 4B',
+            items: [
+              { kind: 'text', html: '<span id="q2_l4b_pa_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">2</span> <span class="text-slate-300 mx-1">&times;</span> (' },
+              { kind: 'input', id: 'q2_l4b_a', answer: '1.3892', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span> (' },
+              { kind: 'input', id: 'q2_l4b_b', answer: `1${BAR}.6284`, alts: [`1${BAR}.6284`, '-1+0.6284', `1${BAR}+0.6284`], numericVal: -0.3716, width: 'w-32', mode: 'barOrExpr', tol: 0.0005 },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span> (' },
+              { kind: 'input', id: 'q2_l4b_c', answer: '0.7910', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 5',
+            items: [
+              { kind: 'input', id: 'q2_l5_a', answer: '2.7784', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: '<span class="text-blue-400 font-bold mx-1.5">+</span>' },
+              { kind: 'input', id: 'q2_l5_b', answer: `1${BAR}.6284`, alts: [`1${BAR}.6284`, '-1+0.6284', `1${BAR}+0.6284`], numericVal: -0.3716, width: 'w-32', mode: 'barOrExpr', tol: 0.0005 },
+              { kind: 'text', html: '<span class="text-blue-400 font-bold mx-1.5">-</span>' },
+              { kind: 'input', id: 'q2_l5_c', answer: '0.7910', width: 'w-28', mode: 'tol', tol: 0.0005 }
+            ]
+          },
+          {
+            label: 'LINE 6',
+            items: [
+              { kind: 'input', id: 'q2_l6_a', answer: '1.6158', width: 'w-32', mode: 'tol', tol: 0.0008 }
+            ]
+          },
+          {
+            label: 'LINE 7',
+            items: [
+              { kind: 'text', html: 'antilog(' },
+              { kind: 'input', id: 'q2_l7_a', answer: '1.6158', width: 'w-32', mode: 'tol', tol: 0.0008 },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 8',
+            items: [
+              { kind: 'text', html: 'Answer <span class="text-slate-400 mx-1">=</span>' },
+              { kind: 'input', id: 'q2_l8_a', answer: '41.29', width: 'w-32', mode: 'tol', tol: 0.1 }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'q3',
+        number: 3,
+        title: 'QUESTION 3',
+        marks: 16,
+        level: 'Intermediate',
+        levelColor: 'text-indigo-300',
+        displayNumHTML: '16.8<sup>3</sup> &times; <span class="math-root"><span class="rad-index">3</span><span class="rad-sign">&radic;</span><span class="rad-body">215.6</span></span>',
+        displayDenHTML: '9.42<sup>2</sup>',
+        checked: false,
+        lastCorrect: 0,
+        lastTotal: 0,
+        lines: [
+          { label: 'LINE 1', type: 'fraction' },
+          { label: 'LINE 2', type: 'lgFraction' },
+          {
+            label: 'LINE 3',
+            items: [
+              { kind: 'text', html: 'lg(' },
+              { kind: 'input', id: 'q3_l3_a', answer: '16.8', width: 'w-24', mode: 'exactNum' },
+              { kind: 'input', id: 'q3_l3_pa', answer: '3', width: 'pow-input', mode: 'pow', placeholder: 'pow' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span> lg(' },
+              { kind: 'input', id: 'q3_l3_b', answer: '215.6', width: 'w-24', mode: 'exactNum' },
+              { kind: 'input', id: 'q3_l3_pb', answer: '1/3', width: 'pow-input', mode: 'pow', placeholder: 'pow' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span> lg(' },
+              { kind: 'input', id: 'q3_l3_c', answer: '9.42', width: 'w-24', mode: 'exactNum' },
+              { kind: 'input', id: 'q3_l3_pc', answer: '2', width: 'pow-input', mode: 'pow', placeholder: 'pow' },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 4',
+            items: [
+              { kind: 'input', id: 'q3_l4_pa', answer: '3', width: 'w-16', mode: 'pow', syncTarget: 'q3_l4b_pa_disp' },
+              { kind: 'text', html: '<span class="text-slate-300 mx-0.5">&times;</span> lg(' },
+              { kind: 'input', id: 'q3_l4_a', answer: '16.8', width: 'w-20', mode: 'exactNum' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span>' },
+              { kind: 'input', id: 'q3_l4_pb', answer: '1/3', width: 'w-16', mode: 'pow', syncTarget: 'q3_l4b_pb_disp' },
+              { kind: 'text', html: '<span class="text-slate-300 mx-0.5">&times;</span> lg(' },
+              { kind: 'input', id: 'q3_l4_b', answer: '215.6', width: 'w-20', mode: 'exactNum' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span>' },
+              { kind: 'input', id: 'q3_l4_pc', answer: '2', width: 'w-16', mode: 'pow', syncTarget: 'q3_l4b_pc_disp' },
+              { kind: 'text', html: '<span class="text-slate-300 mx-0.5">&times;</span> lg(' },
+              { kind: 'input', id: 'q3_l4_c', answer: '9.42', width: 'w-20', mode: 'exactNum' },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 4B',
+            items: [
+              { kind: 'text', html: '<span id="q3_l4b_pa_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">3</span> <span class="text-slate-300 mx-1">&times;</span> (' },
+              { kind: 'input', id: 'q3_l4b_a', answer: '1.2253', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span> <span id="q3_l4b_pb_disp" class="text-blue-300 font-bold mono-num min-w-[1.6rem] inline-block text-center">1/3</span> <span class="text-slate-300 mx-1">&times;</span> (' },
+              { kind: 'input', id: 'q3_l4b_b', answer: '2.3336', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span> <span id="q3_l4b_pc_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">2</span> <span class="text-slate-300 mx-1">&times;</span> (' },
+              { kind: 'input', id: 'q3_l4b_c', answer: '0.9741', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 5',
+            items: [
+              { kind: 'input', id: 'q3_l5_a', answer: '3.6759', width: 'w-28', mode: 'tol', tol: 0.0006 },
+              { kind: 'text', html: '<span class="text-blue-400 font-bold mx-1.5">+</span>' },
+              { kind: 'input', id: 'q3_l5_b', answer: '0.7779', width: 'w-28', mode: 'tol', tol: 0.0006 },
+              { kind: 'text', html: '<span class="text-blue-400 font-bold mx-1.5">-</span>' },
+              { kind: 'input', id: 'q3_l5_c', answer: '1.9482', width: 'w-28', mode: 'tol', tol: 0.0006 }
+            ]
+          },
+          {
+            label: 'LINE 6',
+            items: [
+              { kind: 'input', id: 'q3_l6_a', answer: '2.5056', width: 'w-32', mode: 'tol', tol: 0.0008 }
+            ]
+          },
+          {
+            label: 'LINE 7',
+            items: [
+              { kind: 'text', html: 'antilog(' },
+              { kind: 'input', id: 'q3_l7_a', answer: '2.5056', width: 'w-32', mode: 'tol', tol: 0.0008 },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 8',
+            items: [
+              { kind: 'text', html: 'Answer <span class="text-slate-400 mx-1">=</span>' },
+              { kind: 'input', id: 'q3_l8_a', answer: '320.3', width: 'w-32', mode: 'tol', tol: 0.3 }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'q4',
+        number: 4,
+        title: 'QUESTION 4',
+        marks: 20,
+        level: 'Advanced',
+        levelColor: 'text-amber-300',
+        displayNumHTML: '32.4<sup>2</sup> &times; 0.542<sup>3</sup>',
+        displayDenHTML: '<span class="math-root"><span class="rad-sign">&radic;</span><span class="rad-body">64.8</span></span>',
+        checked: false,
+        lastCorrect: 0,
+        lastTotal: 0,
+        lines: [
+          { label: 'LINE 1', type: 'fraction' },
+          { label: 'LINE 2', type: 'lgFraction' },
+          {
+            label: 'LINE 3',
+            items: [
+              { kind: 'text', html: 'lg(' },
+              { kind: 'input', id: 'q4_l3_a', answer: '32.4', width: 'w-24', mode: 'exactNum' },
+              { kind: 'input', id: 'q4_l3_pa', answer: '2', width: 'pow-input', mode: 'pow', placeholder: 'pow' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span> lg(' },
+              { kind: 'input', id: 'q4_l3_b', answer: '0.542', width: 'w-24', mode: 'exactNum' },
+              { kind: 'input', id: 'q4_l3_pb', answer: '3', width: 'pow-input', mode: 'pow', placeholder: 'pow' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span> lg(' },
+              { kind: 'input', id: 'q4_l3_c', answer: '64.8', width: 'w-24', mode: 'exactNum' },
+              { kind: 'input', id: 'q4_l3_pc', answer: '1/2', width: 'pow-input', mode: 'pow', placeholder: 'pow' },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 4',
+            items: [
+              { kind: 'input', id: 'q4_l4_pa', answer: '2', width: 'w-16', mode: 'pow', syncTarget: 'q4_l4b_pa_disp' },
+              { kind: 'text', html: '<span class="text-slate-300 mx-0.5">&times;</span> lg(' },
+              { kind: 'input', id: 'q4_l4_a', answer: '32.4', width: 'w-20', mode: 'exactNum' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span>' },
+              { kind: 'input', id: 'q4_l4_pb', answer: '3', width: 'w-16', mode: 'pow', syncTarget: 'q4_l4b_pb_disp' },
+              { kind: 'text', html: '<span class="text-slate-300 mx-0.5">&times;</span> lg(' },
+              { kind: 'input', id: 'q4_l4_b', answer: '0.542', width: 'w-20', mode: 'exactNum' },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span>' },
+              { kind: 'input', id: 'q4_l4_pc', answer: '1/2', width: 'w-16', mode: 'pow', syncTarget: 'q4_l4b_pc_disp' },
+              { kind: 'text', html: '<span class="text-slate-300 mx-0.5">&times;</span> lg(' },
+              { kind: 'input', id: 'q4_l4_c', answer: '64.8', width: 'w-20', mode: 'exactNum' },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 4B',
+            items: [
+              { kind: 'text', html: '<span id="q4_l4b_pa_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">2</span> <span class="text-slate-300 mx-1">&times;</span> (' },
+              { kind: 'input', id: 'q4_l4b_a', answer: '1.5105', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">+</span> <span id="q4_l4b_pb_disp" class="text-blue-300 font-bold mono-num min-w-[1.2rem] inline-block text-center">3</span> <span class="text-slate-300 mx-1">&times;</span> (' },
+              { kind: 'input', id: 'q4_l4b_b', answer: `1${BAR}.7340`, alts: [`1${BAR}.7340`, '-1+0.7340', `1${BAR}+0.7340`], numericVal: -0.2660, width: 'w-32', mode: 'barOrExpr', tol: 0.0005 },
+              { kind: 'text', html: ') <span class="text-blue-400 font-bold mx-1">-</span> <span id="q4_l4b_pc_disp" class="text-blue-300 font-bold mono-num min-w-[1.6rem] inline-block text-center">1/2</span> <span class="text-slate-300 mx-1">&times;</span> (' },
+              { kind: 'input', id: 'q4_l4b_c', answer: '1.8116', width: 'w-28', mode: 'tol', tol: 0.0005 },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 5',
+            items: [
+              { kind: 'input', id: 'q4_l5_a', answer: '3.0210', width: 'w-28', mode: 'tol', tol: 0.0006 },
+              { kind: 'text', html: '<span class="text-blue-400 font-bold mx-1.5">+</span>' },
+              { kind: 'input', id: 'q4_l5_b', answer: `1${BAR}.2020`, alts: [`1${BAR}.2020`, '-1+0.2020', '-2+1.2020', '-3+2.2020', `1${BAR}+0.2020`], numericVal: -0.7980, width: 'w-32', mode: 'barOrExpr', tol: 0.0006 },
+              { kind: 'text', html: '<span class="text-blue-400 font-bold mx-1.5">-</span>' },
+              { kind: 'input', id: 'q4_l5_c', answer: '0.9058', width: 'w-28', mode: 'tol', tol: 0.0006 }
+            ]
+          },
+          {
+            label: 'LINE 6',
+            items: [
+              { kind: 'input', id: 'q4_l6_a', answer: '1.3172', width: 'w-32', mode: 'tol', tol: 0.0008 }
+            ]
+          },
+          {
+            label: 'LINE 7',
+            items: [
+              { kind: 'text', html: 'antilog(' },
+              { kind: 'input', id: 'q4_l7_a', answer: '1.3172', width: 'w-32', mode: 'tol', tol: 0.0008 },
+              { kind: 'text', html: ')' }
+            ]
+          },
+          {
+            label: 'LINE 8',
+            items: [
+              { kind: 'text', html: 'Answer <span class="text-slate-400 mx-1">=</span>' },
+              { kind: 'input', id: 'q4_l8_a', answer: '20.76', width: 'w-32', mode: 'tol', tol: 0.1 }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * Store user input values so switching questions preserves work
+     */
+    const savedValues = {};
+    const savedStates = {};
+
+    /**
+     * Render all questions into the DOM (only active one is visible)
+     */
+    function renderAllQuestions() {
+      const container = document.getElementById('questionContainer');
+      container.innerHTML = questions.map((q, qIdx) => {
+        const linesHTML = q.lines.map(line => {
+          if (line.type === 'fraction') {
+            return `
+              <div class="flex items-center py-2.5 overflow-x-auto math-scroll">
+                <div class="line-label">${line.label}</div>
+                <div class="text-xl sm:text-2xl font-bold text-white tracking-wide">
+                  <span class="math-frac">
+                    <span class="num">${q.displayNumHTML}</span>
+                    <span class="den">${q.displayDenHTML}</span>
+                  </span>
+                </div>
+              </div>`;
+          }
+          if (line.type === 'lgFraction') {
+            return `
+              <div class="flex items-center py-2 overflow-x-auto math-scroll">
+                <div class="line-label">${line.label}</div>
+                <div class="text-lg sm:text-xl font-semibold text-white flex items-center">
+                  <span class="mr-0.5">lg</span>
+                  <span class="lg-paren">(</span>
+                  <span class="math-frac math-frac-sm">
+                    <span class="num">${q.displayNumHTML}</span>
+                    <span class="den">${q.displayDenHTML}</span>
+                  </span>
+                  <span class="lg-paren">)</span>
+                </div>
+              </div>`;
+          }
+
+          const itemsHTML = line.items.map(item => {
+            if (item.kind === 'text') {
+              return `<span class="text-slate-100 text-base sm:text-lg font-medium whitespace-nowrap">${item.html}</span>`;
+            }
+            const val = savedValues[item.id] || '';
+            const stateClass = savedStates[item.id] === 'correct' ? 'is-correct' : (savedStates[item.id] === 'wrong' ? 'is-wrong' : '');
+            const syncAttr = item.syncTarget ? `data-sync="${item.syncTarget}"` : '';
+            const ph = item.placeholder ? `placeholder="${item.placeholder}"` : '';
+            return `<input
+              type="text"
+              id="${item.id}"
+              value="${val}"
+              ${syncAttr}
+              ${ph}
+              autocomplete="off"
+              spellcheck="false"
+              class="blank-input ${item.width} ${stateClass}"
+              onfocus="lastFocusedInput = this"
+              oninput="handleInput(this)"
+              onkeydown="handleWiyuththaKey(event, this)"
+            />`;
+          }).join('');
+
+          return `
+            <div class="flex items-center py-2 overflow-x-auto math-scroll">
+              <div class="line-label">${line.label}</div>
+              <div class="flex items-center flex-nowrap gap-1">${itemsHTML}</div>
+            </div>`;
+        }).join('');
+
+        return `
+          <section id="card-${qIdx}" class="${qIdx === currentQuestionIndex ? '' : 'hidden'} bg-[#0f172a] border border-[#1e2d4a] rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Card Header -->
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#0d1629] border-b border-[#1e2d4a]">
+              <div class="flex items-center gap-2">
+                <span class="text-sm sm:text-base font-bold text-blue-300 tracking-wide">${q.title}</span>
+                <span class="text-slate-500">&bull;</span>
+                <span class="text-xs sm:text-sm font-semibold text-blue-200/80">${q.marks} marks</span>
+              </div>
+              <span class="text-xs sm:text-sm font-semibold ${q.levelColor} tracking-wide">${q.level}</span>
+            </div>
+
+            <!-- Card Body: Inner Rounded Slate Box -->
+            <div class="p-3 sm:p-5">
+              <div class="bg-[#0b1325] border border-[#1c2b47] rounded-xl px-4 sm:px-6 py-4 space-y-1">
+                ${linesHTML}
+              </div>
+
+              <!-- Action Bar & Score Feedback -->
+              <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" onclick="checkQuestion(${qIdx})" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-950/40 transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    Check Answer
+                  </button>
+                  <button type="button" onclick="showAnswers(${qIdx})" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-medium transition-all">
+                    Show Answers
+                  </button>
+                  <button type="button" onclick="clearQuestion(${qIdx})" class="px-4 py-2.5 rounded-xl bg-transparent hover:bg-slate-800/70 border border-slate-700 text-slate-400 hover:text-slate-200 text-sm font-medium transition-all">
+                    Clear
+                  </button>
+                </div>
+
+                <!-- Per-question Score Display -->
+                <div id="result-${qIdx}" class="text-sm font-semibold mono-num text-slate-400">
+                  Fill in the blanks and click Check Answer
+                </div>
+              </div>
+
+              <!-- Screenshot-style Tip Footer -->
+              <p class="mt-3 text-[11px] sm:text-xs text-slate-400/90 leading-relaxed">
+                Tip: In Line 3, write the power in the small box (e.g., 2, 3, 1/2 for &radic;, 1/3 for &#x221B;). The power in Line 4 auto-fills into Line 4B where you enter the log table value.
+              </p>
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      updateTabs();
+    }
+
+    /**
+     * Handle typing inside any blank input (save state & auto-fill Line 4 -> Line 4B)
+     */
+    function handleInput(el) {
+      savedValues[el.id] = el.value;
+      // Clear previous validation styling when user edits
+      el.classList.remove('is-correct', 'is-wrong');
+      delete savedStates[el.id];
+
+      // Auto-fill Line 4 power into Line 4B display span
+      const syncId = el.getAttribute('data-sync');
+      if (syncId) {
+        const target = document.getElementById(syncId);
+        if (target) {
+          target.textContent = el.value.trim() || '?';
+        }
+      }
+    }
+
+    /**
+     * Keyboard shortcut: Shift + 1..9 inserts bar notation (Wiyuththa), e.g., 1̄, 2̄, 3̄
+     */
+    function handleWiyuththaKey(event, input) {
+      // Use event.code (Digit1..Digit9) so it works regardless of keyboard layout symbols (!, @, #)
+      if (event.shiftKey && event.code && event.code.startsWith('Digit')) {
+        const digit = event.code.replace('Digit', '');
+        if (digit >= '1' && digit <= '9') {
+          event.preventDefault();
+          insertTextAtCursor(input, digit + BAR);
+        }
+      }
+    }
+
+    /**
+     * Toolbar click handler to insert bar digit into currently focused box
+     */
+    function insertBarDigit(digit) {
+      if (!lastFocusedInput) {
+        showToast('Click inside an input box first, then click ' + digit + BAR);
+        return;
+      }
+      lastFocusedInput.focus();
+      insertTextAtCursor(lastFocusedInput, digit + BAR);
+    }
+
+    /**
+     * Helper to insert text cleanly at cursor position inside an input
+     */
+    function insertTextAtCursor(input, text) {
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      const before = input.value.substring(0, start);
+      const after = input.value.substring(end);
+      input.value = before + text + after;
+      const newPos = start + text.length;
+      input.setSelectionRange(newPos, newPos);
+      handleInput(input);
+    }
+
+    /**
+     * Parse bar notation or simple split expression (e.g., "1̄.6284" -> -0.3716, "-1+0.6284" -> -0.3716)
+     */
+    function parseBarOrExpr(raw) {
+      let s = raw.replace(/\s+/g, '');
+      // Check bar notation like 1̄.6284 or 2̄.1234
+      const barMatch = s.match(/^([0-9])\u0304(\.[0-9]+)$/);
+      if (barMatch) {
+        const ch = parseInt(barMatch[1], 10);
+        const mant = parseFloat('0' + barMatch[2]);
+        return -ch + mant;
+      }
+      // Check bar plus expression like 1̄+0.6284
+      const barPlusMatch = s.match(/^([0-9])\u0304\+([0-9]*\.?[0-9]+)$/);
+      if (barPlusMatch) {
+        const ch = parseInt(barPlusMatch[1], 10);
+        const mant = parseFloat(barPlusMatch[2]);
+        return -ch + mant;
+      }
+      // Check negative integer + positive decimal like -1+0.6284 or -2+1.2020
+      const exprMatch = s.match(/^-([0-9]+)\+([0-9]*\.?[0-9]+)$/);
+      if (exprMatch) {
+        const ch = parseInt(exprMatch[1], 10);
+        const mant = parseFloat(exprMatch[2]);
+        return -ch + mant;
+      }
+      // Fallback: plain number
+      const n = Number(s);
+      return Number.isNaN(n) ? null : n;
+    }
+
+    /**
+     * Validate a single input item against its expected answer
+     */
+    function isAnswerCorrect(item, rawVal) {
+      const cleaned = rawVal.trim().replace(/\s+/g, '');
+      if (!cleaned) return false;
+
+      if (item.mode === 'pow') {
+        if (cleaned === item.answer) return true;
+        // Also accept decimal equivalents like 0.5 for 1/2 or 0.33 for 1/3
+        if (item.answer === '1/2' && (cleaned === '0.5' || cleaned === '0.50')) return true;
+        if (item.answer === '1/3' && (cleaned === '0.33' || cleaned === '0.333')) return true;
+        return false;
+      }
+
+      if (item.mode === 'exactNum') {
+        const a = parseFloat(cleaned);
+        const b = parseFloat(item.answer);
+        return !Number.isNaN(a) && Math.abs(a - b) < 1e-6;
+      }
+
+      if (item.mode === 'tol') {
+        const a = parseFloat(cleaned);
+        const b = parseFloat(item.answer);
+        return !Number.isNaN(a) && Math.abs(a - b) <= (item.tol ?? 0.0005);
+      }
+
+      if (item.mode === 'barOrExpr') {
+        if (item.alts && item.alts.some(alt => alt.replace(/\s+/g, '') === cleaned)) {
+          return true;
+        }
+        const parsed = parseBarOrExpr(cleaned);
+        if (parsed !== null && typeof item.numericVal === 'number') {
+          return Math.abs(parsed - item.numericVal) <= (item.tol ?? 0.0005);
+        }
+        return false;
+      }
+
+      return cleaned === item.answer;
+    }
+
+    /**
+     * Check all inputs in a given question
+     */
+    function checkQuestion(qIdx) {
+      const q = questions[qIdx];
+      let total = 0;
+      let correct = 0;
+
+      q.lines.forEach(line => {
+        if (!line.items) return;
+        line.items.forEach(item => {
+          if (item.kind !== 'input') return;
+          total++;
+          const el = document.getElementById(item.id);
+          const val = el ? el.value : '';
+          savedValues[item.id] = val;
+
+          const ok = isAnswerCorrect(item, val);
+          if (el) {
+            el.classList.remove('is-correct', 'is-wrong');
+            el.classList.add(ok ? 'is-correct' : 'is-wrong');
+          }
+          savedStates[item.id] = ok ? 'correct' : 'wrong';
+          if (ok) correct++;
+        });
+      });
+
+      q.checked = true;
+      q.lastCorrect = correct;
+      q.lastTotal = total;
+
+      const resultEl = document.getElementById(`result-${qIdx}`);
+      if (resultEl) {
+        if (correct === total) {
+          resultEl.className = 'text-sm font-bold mono-num text-emerald-400';
+          resultEl.textContent = `Perfect! ${correct} / ${total} correct`;
+        } else {
+          resultEl.className = 'text-sm font-bold mono-num text-rose-400';
+          resultEl.textContent = `${correct} / ${total} correct — review red boxes`;
+        }
+      }
+
+      updateOverallProgress();
+      updateTabs();
+    }
+
+    /**
+     * Reveal correct answers for a given question
+     */
+    function showAnswers(qIdx) {
+      const q = questions[qIdx];
+      q.lines.forEach(line => {
+        if (!line.items) return;
+        line.items.forEach(item => {
+          if (item.kind !== 'input') return;
+          const el = document.getElementById(item.id);
+          if (el) {
+            el.value = item.answer;
+            savedValues[item.id] = item.answer;
+            el.classList.remove('is-wrong');
+            el.classList.add('is-correct');
+            savedStates[item.id] = 'correct';
+            const syncId = el.getAttribute('data-sync');
+            if (syncId) {
+              const target = document.getElementById(syncId);
+              if (target) target.textContent = item.answer;
+            }
+          }
+        });
+      });
+      const resultEl = document.getElementById(`result-${qIdx}`);
+      if (resultEl) {
+        resultEl.className = 'text-sm font-semibold mono-num text-blue-300';
+        resultEl.textContent = 'Answers revealed — study each step carefully';
+      }
+      showToast(`Answers shown for ${q.title}`);
+    }
+
+    /**
+     * Clear all inputs in a given question
+     */
+    function clearQuestion(qIdx) {
+      const q = questions[qIdx];
+      q.checked = false;
+      q.lastCorrect = 0;
+      q.lastTotal = 0;
+      q.lines.forEach(line => {
+        if (!line.items) return;
+        line.items.forEach(item => {
+          if (item.kind !== 'input') return;
+          const el = document.getElementById(item.id);
+          if (el) {
+            el.value = '';
+            el.classList.remove('is-correct', 'is-wrong');
+          }
+          delete savedValues[item.id];
+          delete savedStates[item.id];
+        });
+      });
+      const resultEl = document.getElementById(`result-${qIdx}`);
+      if (resultEl) {
+        resultEl.className = 'text-sm font-semibold mono-num text-slate-400';
+        resultEl.textContent = 'Fill in the blanks and click Check Answer';
+      }
+      updateOverallProgress();
+      updateTabs();
+    }
+
+    /**
+     * Update header total progress & marks
+     */
+    function updateOverallProgress() {
+      let checkedCount = 0;
+      let totalMarks = 0;
+      let earnedMarks = 0;
+
+      questions.forEach(q => {
+        totalMarks += q.marks;
+        if (q.checked && q.lastTotal > 0) {
+          checkedCount++;
+          earnedMarks += Math.round((q.lastCorrect / q.lastTotal) * q.marks);
+        }
+      });
+
+      document.getElementById('overallScoreText').textContent = `${checkedCount} / ${questions.length} checked`;
+      document.getElementById('overallMarksText').textContent = `${earnedMarks} / ${totalMarks}`;
+    }
+
+    /**
+     * Navigation between questions
+     */
+    function goToQuestion(idx) {
+      currentQuestionIndex = idx;
+      questions.forEach((_, i) => {
+        const card = document.getElementById(`card-${i}`);
+        if (card) card.classList.toggle('hidden', i !== idx);
+      });
+      updateTabs();
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').disabled = idx === questions.length - 1;
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) goToQuestion(currentQuestionIndex - 1);
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < questions.length - 1) goToQuestion(currentQuestionIndex + 1);
+    }
+
+    function updateTabs() {
+      questions.forEach((q, i) => {
+        const tab = document.getElementById(`tab-${i}`);
+        const badge = document.getElementById(`badge-${i}`);
+        if (!tab) return;
+
+        if (i === currentQuestionIndex) {
+          tab.className = 'q-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-2 bg-blue-600/20 border-blue-400 text-blue-200 shadow-lg shadow-blue-950/30';
+        } else {
+          tab.className = 'q-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-2 bg-[#0f172a] border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200';
+        }
+
+        if (badge) {
+          if (q.checked && q.lastCorrect === q.lastTotal && q.lastTotal > 0) {
+            badge.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          } else if (q.checked) {
+            badge.className = 'w-2 h-2 rounded-full bg-rose-400';
+          } else {
+            badge.className = 'w-2 h-2 rounded-full bg-slate-600';
+          }
+        }
+      });
+    }
+
+    /**
+     * Non-blocking toast notification
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastText');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2400);
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllQuestions();
+      goToQuestion(0);
+      updateOverallProgress();
+    });
+  </script>
+
+</body></html>
