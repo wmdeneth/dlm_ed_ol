@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11 ශ්‍රේණිය – දර්ශක හා ලඝුගණක | MCQ ප්‍රශ්න පත්‍රය (1–45)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(30, 58, 138, 0.2);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+
+    /* Start Screen */
+    .start-screen {
+      max-width: 600px;
+      margin: 40px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .start-screen h2 {
+      margin: 0 0 12px;
+      color: #1e3a8a;
+    }
+
+    .start-info {
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+
+    .start-info ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .time-select-wrap {
+      margin: 18px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 600;
+    }
+
+    .time-select-wrap select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-size: 1.05rem;
+      padding: 12px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Main Layout */
+    .layout {
+      display: none;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .layout.active {
+      display: flex;
+    }
+
+    .main-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nav-col {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 16px;
+    }
+
+    /* Navigator Card */
+    .nav-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #1e3a8a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .nav-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s ease;
+      padding: 0;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-btn.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .nav-btn.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .nav-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .nav-btn.current {
+      outline: 2px solid #f59e0b;
+      outline-offset: 1px;
+    }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: sticky;
+      top: 16px;
+      z-index: 20;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .badge.timer {
+      background: #fff7ed;
+      color: #c2410c;
+      border-color: #fed7aa;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.95rem;
+    }
+
+    .badge.timer.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .badge.score {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    button.ctrl {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tab {
+      font-family: inherit;
+      cursor: pointer;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid transparent;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .section-header {
+      margin: 24px 0 12px;
+      padding: 11px 16px;
+      background: #e0e7ff;
+      border-left: 5px solid #1d4ed8;
+      border-radius: 8px;
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 1.02rem;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 150px;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.correct { border-color: #86efac; background: #fcfffd; }
+    .q-card.wrong { border-color: #fca5a5; background: #fffcfc; }
+
+    .q-title {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-weight: 600;
+      font-size: 1.01rem;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: 0.15s ease;
+    }
+
+    .opt:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .opt input[type="radio"] {
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt.correct-ans {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .opt.wrong-ans {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .explanation.show { display: block; }
+    .explanation.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn);
+    }
+
+    .result-banner {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--success);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-banner.show { display: block; }
+    .result-banner h2 { margin: 0 0 8px; color: #15803d; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .layout.active {
+        flex-direction: column-reverse;
+      }
+      .nav-col {
+        width: 100%;
+        position: static;
+      }
+      .nav-grid {
+        grid-template-columns: repeat(9, 1fr);
+      }
+      .toolbar {
+        position: static;
+      }
+      .q-card {
+        scroll-margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>11 ශ්‍රේණිය – දර්ශක හා ලඝුගණක</h1>
+    <p>MCQ ප්‍රශ්න පත්‍රය (ප්‍රශ්න 1–45 | මුළු ලකුණු 45)</p>
+  </header>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="start-screen">
+    <h2>ප්‍රශ්න පත්‍රය ආරම්භ කිරීමට සූදානම්ද?</h2>
+    <p style="color: var(--muted); margin-top: 0;">කාලය තෝරා <strong>Start</strong> බොත්තම ඔබන්න.</p>
+    <div class="start-info">
+      <strong>විස්තර:</strong>
+      <ul>
+        <li>මුළු ප්‍රශ්න ගණන: <strong>45</strong> (කොටස A – G)</li>
+        <li>එක් නිවැරදි පිළිතුරකට ලකුණු <strong>1</strong> බැගින්</li>
+        <li>ප්‍රශ්නයකට පිළිතුරු දුන් විට <strong>Navigator</strong> එකේ එම අංකය ස්වයංක්‍රීයව <strong>Mark</strong> වේ.</li>
+        <li>කාලය අවසන් වූ විට ප්‍රශ්න පත්‍රය ස්වයංක්‍රීයව පරීක්ෂා කෙරේ.</li>
+      </ul>
+    </div>
+    <div class="time-select-wrap">
+      <label for="durationSelect">කාලය තෝරන්න:</label>
+      <select id="durationSelect">
+        <option value="30">මිනිත්තු 30</option>
+        <option value="45" selected>මිනිත්තු 45</option>
+        <option value="60">මිනිත්තු 60 (පැය 1)</option>
+        <option value="90">මිනිත්තු 90</option>
+      </select>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">▶ Start Quiz (ආරම්භ කරන්න)</button>
+  </div>
+
+  <!-- Main Quiz Layout -->
+  <div id="quizLayout" class="layout">
+    <div class="main-col">
+      <div id="resultBanner" class="result-banner">
+        <h2 id="resultTitle">ප්‍රතිඵලය</h2>
+        <p id="resultText"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <div class="stats">
+            <span class="badge timer" id="timerBadge">⏱ 45:00</span>
+            <span class="badge" id="answeredCount">පිළිතුරු: 0 / 45</span>
+            <span class="badge score" id="scoreBadge" style="display:none;">ලකුණු: 0 / 45</span>
+          </div>
+          <div class="actions">
+            <button class="ctrl btn-success" onclick="checkAnswers(false)">පිළිතුරු පරීක්ෂා කරන්න</button>
+            <button class="ctrl btn-primary" id="toggleAnsBtn" onclick="toggleAllExplanations()">පිළිතුරු පෙන්වන්න</button>
+            <button class="ctrl btn-outline" onclick="resetQuiz()">නැවත ආරම්භ කරන්න</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab active" onclick="filterSection('ALL', this)">සියල්ල (45)</button>
+          <button class="tab" onclick="filterSection('A', this)">A (1–8)</button>
+          <button class="tab" onclick="filterSection('B', this)">B (9–15)</button>
+          <button class="tab" onclick="filterSection('C', this)">C (16–29)</button>
+          <button class="tab" onclick="filterSection('D', this)">D (30)</button>
+          <button class="tab" onclick="filterSection('E', this)">E (31–35)</button>
+          <button class="tab" onclick="filterSection('F', this)">F (36–40)</button>
+          <button class="tab" onclick="filterSection('G', this)">G (41–45)</button>
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <footer>
+        ලකුණු ලබාදීම: එක් නිවැරදි පිළිතුරකට ලකුණු 1 බැගින් (මුළු ලකුණු 45).<br>
+        41–45 ප්‍රශ්නවලදී පාද සමාන කිරීමෙන් දර්ශක සමාන කරලා විසඳන්න.
+      </footer>
+    </div>
+
+    <!-- Question Navigator Sidebar -->
+    <aside class="nav-col">
+      <div class="nav-card">
+        <h3>
+          <span>ප්‍රශ්න Navigator</span>
+          <span id="navProgress" style="font-size:0.82rem; color:var(--muted);">0/45</span>
+        </h3>
+        <div id="navGrid" class="nav-grid"></div>
+        <div class="nav-legend">
+          <span class="legend-item"><span class="dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></span>නොකළ</span>
+          <span class="legend-item"><span class="dot" style="background:#2563eb;"></span>කළ</span>
+          <span class="legend-item"><span class="dot" style="background:#16a34a;"></span>නිවැරදි</span>
+          <span class="legend-item"><span class="dot" style="background:#dc2626;"></span>වැරදි</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const sections = {
+      A: "කොටස A – දර්ශක නීති භාවිතයෙන් ගණනය කිරීම් (ප්‍රශ්න 1–8)",
+      B: "කොටස B – වීජීය දර්ශක සහ ප්‍රකාශන සුළු කිරීම (ප්‍රශ්න 9–15)",
+      C: "කොටස C – ඍණ හා භාගීය දර්ශක සහ සමීකරණ (ප්‍රශ්න 16–29)",
+      D: "කොටස D – ලඝුගණක ගණනය කිරීම (ප්‍රශ්නය 30)",
+      E: "කොටස E – භාගීය හා සෘණ දර්ශක (ප්‍රශ්න 31–35)",
+      F: "කොටස F – වීජීය දර්ශක ප්‍රකාශන (ප්‍රශ්න 36–40)",
+      G: "කොටස G – දර්ශක සහිත සමීකරණ (ප්‍රශ්න 41–45)"
+    };
+
+    const questions = [
+      // Section A
+      { id: 1, sec: 'A', q: "\\(\\dfrac{2^5\\times2^3}{2^4}\\) හි අගය සොයන්න.", opts: ["8", "16", "32", "64"], ans: 1, exp: "\\(2^{5+3-4} = 2^4 = 16\\)" },
+      { id: 2, sec: 'A', q: "\\(\\dfrac{(3^2)^3}{3^4}\\) හි අගය සොයන්න.", opts: ["3", "6", "9", "27"], ans: 2, exp: "\\(\\dfrac{3^6}{3^4} = 3^{6-4} = 3^2 = 9\\)" },
+      { id: 3, sec: 'A', q: "\\(\\dfrac{5^{-2}\\times5^5}{5}\\) හි අගය සොයන්න.", opts: ["5", "10", "25", "125"], ans: 2, exp: "\\(5^{-2+5-1} = 5^2 = 25\\)" },
+      { id: 4, sec: 'A', q: "\\((2^3)^2\\times2^{-4}\\) හි අගය සොයන්න.", opts: ["2", "4", "8", "16"], ans: 1, exp: "\\(2^6 \\times 2^{-4} = 2^{6-4} = 2^2 = 4\\)" },
+      { id: 5, sec: 'A', q: "\\(\\dfrac{3^5\\times3^{-2}}{3^1}\\) හි අගය සොයන්න.", opts: ["3", "9", "27", "81"], ans: 1, exp: "\\(3^{5-2-1} = 3^2 = 9\\)" },
+      { id: 6, sec: 'A', q: "\\(\\dfrac{4^3\\times2^{-2}}{2^2}\\) හි අගය සොයන්න.", opts: ["2", "4", "8", "16"], ans: 1, exp: "\\(\\dfrac{(2^2)^3 \\times 2^{-2}}{2^2} = \\dfrac{2^6 \\times 2^{-2}}{2^2} = 2^{6-2-2} = 2^2 = 4\\)" },
+      { id: 7, sec: 'A', q: "\\(\\dfrac{(2^2)^3\\times4^2}{2^5}\\) හි අගය සොයන්න.", opts: ["16", "32", "64", "128"], ans: 1, exp: "\\(\\dfrac{2^6 \\times (2^2)^2}{2^5} = \\dfrac{2^6 \\times 2^4}{2^5} = 2^5 = 32\\)" },
+      { id: 8, sec: 'A', q: "\\(\\dfrac{3^4\\times9^2}{27^2}\\) හි අගය සොයන්න.", opts: ["3", "9", "27", "81"], ans: 1, exp: "\\(\\dfrac{3^4 \\times (3^2)^2}{(3^3)^2} = \\dfrac{3^4 \\times 3^4}{3^6} = 3^2 = 9\\)" },
+
+      // Section B
+      { id: 9, sec: 'B', q: "\\((a^3\\times a^{-2})^2\\) සුළු කරන්න.", opts: ["\\(a^1\\)", "\\(a^2\\)", "\\(a^3\\)", "\\(a^4\\)"], ans: 1, exp: "\\((a^{3-2})^2 = (a^1)^2 = a^2\\)" },
+      { id: 10, sec: 'B', q: "\\(\\dfrac{x^5\\times x^{-2}}{x^1}\\) සුළු කරන්න.", opts: ["\\(x\\)", "\\(x^2\\)", "\\(x^3\\)", "\\(x^4\\)"], ans: 1, exp: "\\(x^{5-2-1} = x^2\\)" },
+      { id: 11, sec: 'B', q: "\\(\\dfrac{(3a^2)^2}{9a}\\) සුළු කරන්න.", opts: ["\\(a^2\\)", "\\(a^3\\)", "\\(3a^3\\)", "\\(9a^3\\)"], ans: 1, exp: "\\(\\dfrac{9a^4}{9a} = a^{4-1} = a^3\\)" },
+      { id: 12, sec: 'B', q: "\\(2x^{-2}y^3\\times3x^4y^{-1}\\) ධන දර්ශක භාවිතයෙන් ලියන්න.", opts: ["\\(6x^2y^2\\)", "\\(6x^6y^2\\)", "\\(5x^2y^4\\)", "\\(6x^2y^4\\)"], ans: 0, exp: "\\((2\\times3)x^{-2+4}y^{3-1} = 6x^2y^2\\)" },
+      { id: 13, sec: 'B', q: "\\(\\dfrac{a^2b^{-1}\\times a^3b^2}{a^{-1}b^2}\\) ධන දර්ශක භාවිතයෙන් ලියන්න.", opts: ["\\(\\dfrac{a^4}{b}\\)", "\\(\\dfrac{a^5}{b}\\)", "\\(\\dfrac{a^6}{b}\\)", "\\(a^6b\\)"], ans: 2, exp: "\\(\\dfrac{a^5b^1}{a^{-1}b^2} = a^{5-(-1)}b^{1-2} = a^6b^{-1} = \\dfrac{a^6}{b}\\)" },
+      { id: 14, sec: 'B', q: "\\(\\dfrac{(2x^3y^2)^2}{4xy^3}\\) සුළු කරන්න.", opts: ["\\(x^4y\\)", "\\(x^5y\\)", "\\(x^5y^2\\)", "\\(x^6y\\)"], ans: 1, exp: "\\(\\dfrac{4x^6y^4}{4xy^3} = x^{6-1}y^{4-3} = x^5y\\)" },
+      { id: 15, sec: 'B', q: "\\(\\dfrac{(a^2b^3)^2}{a^3b^4}\\) සුළු කරන්න.", opts: ["\\(ab^2\\)", "\\(a^2b^2\\)", "\\(ab^3\\)", "\\(a^4b^2\\)"], ans: 0, exp: "\\(\\dfrac{a^4b^6}{a^3b^4} = a^{4-3}b^{6-4} = ab^2\\)" },
+
+      // Section C
+      { id: 16, sec: 'C', q: "\\(27^{\\frac{2}{3}}\\) හි අගය සොයන්න.", opts: ["3", "6", "9", "18"], ans: 2, exp: "\\((3^3)^{\\frac{2}{3}} = 3^2 = 9\\)" },
+      { id: 17, sec: 'C', q: "\\(16^{\\frac{3}{4}}\\) හි අගය සොයන්න.", opts: ["4", "6", "8", "12"], ans: 2, exp: "\\((2^4)^{\\frac{3}{4}} = 2^3 = 8\\)" },
+      { id: 18, sec: 'C', q: "\\(32^{-\\frac{2}{5}}\\) හි අගය සොයන්න.", opts: ["\\(\\frac{1}{2}\\)", "\\(\\frac{1}{4}\\)", "\\(\\frac{1}{8}\\)", "4"], ans: 1, exp: "\\((2^5)^{-\\frac{2}{5}} = 2^{-2} = \\frac{1}{4}\\)" },
+      { id: 19, sec: 'C', q: "\\(\\sqrt[3]{\\dfrac{125}{216}}\\) හි අගය සොයන්න.", opts: ["\\(\\frac{2}{3}\\)", "\\(\\frac{3}{2}\\)", "\\(\\frac{5}{4}\\)", "\\(\\frac{5}{6}\\)"], ans: 3, exp: "\\(\\dfrac{\\sqrt[3]{125}}{\\sqrt[3]{216}} = \\dfrac{5}{6}\\)" },
+      { id: 20, sec: 'C', q: "\\((\\sqrt{x})^3\\) දර්ශක ආකාරයෙන් ලියන්න.", opts: ["\\(x^{1/3}\\)", "\\(x^{2/3}\\)", "\\(x^{3/2}\\)", "\\(x^3\\)"], ans: 2, exp: "\\((x^{1/2})^3 = x^{3/2}\\)" },
+      { id: 21, sec: 'C', q: "\\((\\sqrt[3]{a})^{-\\frac{1}{2}}\\) ධන දර්ශක භාවිතයෙන් ලියන්න.", opts: ["\\(a^{1/6}\\)", "\\(\\dfrac{1}{a^{1/6}}\\)", "\\(\\dfrac{1}{a^{1/3}}\\)", "\\(a^{3/2}\\)"], ans: 1, exp: "\\((a^{1/3})^{-1/2} = a^{-1/6} = \\dfrac{1}{a^{1/6}}\\)" },
+      { id: 22, sec: 'C', q: "\\(\\left(\\dfrac{1}{9}\\right)^{-\\frac{1}{2}}\\) හි අගය සොයන්න.", opts: ["\\(\\frac{1}{3}\\)", "3", "9", "27"], ans: 1, exp: "\\(9^{\\frac{1}{2}} = \\sqrt{9} = 3\\)" },
+      { id: 23, sec: 'C', q: "\\(4^x=64\\) නම් \\(x\\) සොයන්න.", opts: ["2", "3", "4", "6"], ans: 1, exp: "\\(4^x = 4^3 \\Rightarrow x = 3\\)" },
+      { id: 24, sec: 'C', q: "\\(3^{2x-1}=81\\) නම් \\(x\\) සොයන්න.", opts: ["1", "2", "\\(\\frac{5}{2}\\)", "3"], ans: 2, exp: "\\(3^{2x-1} = 3^4 \\Rightarrow 2x-1 = 4 \\Rightarrow 2x = 5 \\Rightarrow x = \\frac{5}{2}\\)" },
+      { id: 25, sec: 'C', q: "\\(5^{x-1}=\\dfrac{1}{25}\\) නම් \\(x\\) සොයන්න.", opts: ["-2", "-1", "1", "2"], ans: 1, exp: "\\(5^{x-1} = 5^{-2} \\Rightarrow x-1 = -2 \\Rightarrow x = -1\\)" },
+      { id: 26, sec: 'C', q: "\\(4^x=8\\) නම් \\(x\\) සොයන්න.", opts: ["1", "\\(\\frac{3}{2}\\)", "2", "3"], ans: 1, exp: "\\(2^{2x} = 2^3 \\Rightarrow 2x = 3 \\Rightarrow x = \\frac{3}{2}\\)" },
+      { id: 27, sec: 'C', q: "\\(9^{x+1}=27^{x-1}\\) නම් \\(x\\) සොයන්න.", opts: ["2", "3", "4", "5"], ans: 3, exp: "\\(3^{2(x+1)} = 3^{3(x-1)} \\Rightarrow 2x+2 = 3x-3 \\Rightarrow x = 5\\)" },
+      { id: 28, sec: 'C', q: "\\(8^x=4^{x+1}\\) නම් \\(x\\) සොයන්න.", opts: ["1", "2", "3", "4"], ans: 1, exp: "\\(2^{3x} = 2^{2(x+1)} \\Rightarrow 3x = 2x+2 \\Rightarrow x = 2\\)" },
+      { id: 29, sec: 'C', q: "\\(2^{x+2}+2^{x+1}=48\\) නම් \\(x\\) සොයන්න.", opts: ["2", "3", "4", "5"], ans: 1, exp: "\\(2^x(2^2 + 2^1) = 48 \\Rightarrow 2^x(6) = 48 \\Rightarrow 2^x = 8 = 2^3 \\Rightarrow x = 3\\)" },
+
+      // Section D
+      { id: 30, sec: 'D', q: "පහත ප්‍රකාශනයේ අගය සොයන්න.<br>\\[\\lg\\frac{1}{256}+2\\lg4+\\lg16\\]", opts: ["-2", "-1", "0", "1"], ans: 2, exp: "\\(\\lg\\frac{1}{256} + \\lg 4^2 + \\lg 16 = \\lg\\left(\\frac{1}{256}\\times 16\\times 16\\right) = \\lg 1 = 0\\)" },
+
+      // Section E
+      { id: 31, sec: 'E', q: "\\(\\left(\\frac{125}{216}\\right)^{-\\frac{2}{3}}\\) හි අගය කුමක්ද?", opts: ["\\(\\frac{25}{36}\\)", "\\(\\frac{36}{25}\\)", "\\(\\frac{6}{5}\\)", "\\(\\frac{5}{6}\\)"], ans: 1, exp: "\\(\\left(\\frac{216}{125}\\right)^{\\frac{2}{3}} = \\left(\\frac{6}{5}\\right)^2 = \\frac{36}{25}\\)" },
+      { id: 32, sec: 'E', q: "\\(\\left(\\frac{1}{16}\\right)^{-\\frac{3}{4}}\\times\\left(\\frac{27}{8}\\right)^{\\frac{2}{3}}\\) හි අගය කුමක්ද?", opts: ["12", "16", "18", "24"], ans: 2, exp: "\\(16^{\\frac{3}{4}}\\times\\left(\\frac{3}{2}\\right)^2 = 8 \\times \\frac{9}{4} = 18\\)" },
+      { id: 33, sec: 'E', q: "\\(\\sqrt[3]{\\frac{64x^6}{125y^3}}\\) සරල කළ විට ලැබෙන්නේ කුමක්ද?", opts: ["\\(\\frac{4x^2}{5y}\\)", "\\(\\frac{4x^3}{5y}\\)", "\\(\\frac{8x^2}{5y}\\)", "\\(\\frac{4x^2}{25y}\\)"], ans: 0, exp: "\\(\\dfrac{4x^{6/3}}{5y^{3/3}} = \\dfrac{4x^2}{5y}\\)" },
+      { id: 34, sec: 'E', q: "\\(\\sqrt{a^{-3}}\\div\\sqrt[3]{a^2}\\) ධන දර්ශකවලින් ලියූ විට ලැබෙන්නේ කුමක්ද?", opts: ["\\(a^{-\\frac{13}{6}}\\)", "\\(\\frac{1}{a^{\\frac{13}{6}}}\\)", "\\(\\frac{1}{a^{\\frac{5}{6}}}\\)", "\\(a^{\\frac{13}{6}}\\)"], ans: 1, exp: "\\(a^{-\\frac{3}{2}} \\div a^{\\frac{2}{3}} = a^{-\\frac{9}{6}-\\frac{4}{6}} = a^{-\\frac{13}{6}} = \\dfrac{1}{a^{\\frac{13}{6}}}\\)" },
+      { id: 35, sec: 'E', q: "\\((x^{\\frac{1}{2}}-x^{-\\frac{1}{2}})(x^{\\frac{1}{2}}+x^{-\\frac{1}{2}})\\) සරල කරන්න.", opts: ["\\(x+1\\)", "\\(x-\\frac{1}{x}\\)", "\\(x+\\frac{1}{x}\\)", "\\(x^2-1\\)"], ans: 1, exp: "\\((x^{\\frac{1}{2}})^2 - (x^{-\\frac{1}{2}})^2 = x - x^{-1} = x - \\frac{1}{x}\\)" },
+
+      // Section F
+      { id: 36, sec: 'F', q: "\\(\\frac{(a^{\\frac{3}{2}}b^{-\\frac{1}{2}})^2}{a^{-1}b^2}\\) සරල කරන්න.", opts: ["\\(\\frac{a^2}{b^3}\\)", "\\(\\frac{a^4}{b^3}\\)", "\\(a^4b^3\\)", "\\(\\frac{a^3}{b^4}\\)"], ans: 1, exp: "\\(\\dfrac{a^3b^{-1}}{a^{-1}b^2} = a^{3-(-1)}b^{-1-2} = a^4b^{-3} = \\dfrac{a^4}{b^3}\\)" },
+      { id: 37, sec: 'F', q: "\\(\\frac{(\\sqrt{x})^{-2}}{\\sqrt[3]{x^{-1}}}\\) ධන දර්ශකවලින් ලියන්න.", opts: ["\\(x^{\\frac{2}{3}}\\)", "\\(\\frac{1}{x^{\\frac{2}{3}}}\\)", "\\(\\frac{1}{x^{\\frac{1}{3}}}\\)", "\\(x^{\\frac{1}{3}}\\)"], ans: 1, exp: "\\(\\dfrac{x^{-1}}{x^{-\\frac{1}{3}}} = x^{-1+\\frac{1}{3}} = x^{-\\frac{2}{3}} = \\dfrac{1}{x^{\\frac{2}{3}}}\\)" },
+      { id: 38, sec: 'F', q: "\\(\\frac{\\sqrt[3]{343x^{\\frac{3}{2}}}}{x}\\) සරල කළ විට ලැබෙන්නේ කුමක්ද?", opts: ["\\(7x^{\\frac{1}{2}}\\)", "\\(\\frac{7}{x^{\\frac{1}{2}}}\\)", "\\(\\frac{7}{x^{\\frac{3}{2}}}\\)", "\\(7x^{\\frac{3}{2}}\\)"], ans: 1, exp: "\\(\\dfrac{7x^{\\frac{1}{2}}}{x^1} = 7x^{-\\frac{1}{2}} = \\dfrac{7}{x^{\\frac{1}{2}}}\\)" },
+      { id: 39, sec: 'F', q: "\\(\\left\\{\\left(\\sqrt{a^3}\\right)^{-2}\\right\\}^{-\\frac{1}{2}}\\) සරල කරන්න.", opts: ["\\(a^{\\frac{3}{2}}\\)", "\\(a^{-\\frac{3}{2}}\\)", "\\(a^3\\)", "\\(a^{-3}\\)"], ans: 0, exp: "\\((a^{\\frac{3}{2}})^{(-2)\\times(-\\frac{1}{2})} = (a^{\\frac{3}{2}})^1 = a^{\\frac{3}{2}}\\)" },
+      { id: 40, sec: 'F', q: "\\(\\left(\\frac{xy^{-1}}{\\sqrt{x^5}}\\right)^{-2}\\) සරල කරන්න.", opts: ["\\(\\frac{x^3}{y^2}\\)", "\\(\\frac{y^2}{x^3}\\)", "\\(\\frac{y^2}{x^2}\\)", "\\(\\frac{x^2}{y^2}\\)"], ans: 0, warn: true, exp: "සැලකිල්ල: \\(\\left(\\frac{x^1 y^{-1}}{x^{5/2}}\\right)^{-2} = \\left(x^{-3/2}y^{-1}\\right)^{-2} = x^3 y^2\\) වේ. (මෙම ප්‍රශ්නයේ ලබා දුන් විකල්ප අතර නිවැරදිම පිළිතුර \\(x^3y^2\\) විය යුතුය.)" },
+
+      // Section G
+      { id: 41, sec: 'G', q: "\\(3\\times9^{2x-1}=27^{-x}\\) නම් \\(x\\) සොයන්න.", opts: ["\\(\\frac{1}{7}\\)", "\\(\\frac{1}{7}\\) නොවේ", "\\(\\frac{1}{3}\\)", "\\(-\\frac{1}{7}\\)"], ans: 0, exp: "\\(3^1\\times 3^{4x-2} = 3^{-3x} \\Rightarrow 4x-1 = -3x \\Rightarrow 7x = 1 \\Rightarrow x = \\frac{1}{7}\\)" },
+      { id: 42, sec: 'G', q: "\\(3^{2x}\\times9^{3x-2}=27^{-3x}\\) නම් \\(x\\) සොයන්න.", opts: ["\\(\\frac{4}{17}\\)", "\\(\\frac{4}{15}\\)", "\\(-\\frac{4}{17}\\)", "\\(\\frac{17}{4}\\)"], ans: 0, exp: "\\(3^{2x}\\times 3^{6x-4} = 3^{-9x} \\Rightarrow 8x-4 = -9x \\Rightarrow 17x = 4 \\Rightarrow x = \\frac{4}{17}\\)" },
+      { id: 43, sec: 'G', q: "\\(5\\times25^{2x-1}=125\\) නම් \\(x\\) සොයන්න.", opts: ["\\(\\frac{1}{2}\\)", "1", "2", "3"], ans: 1, exp: "\\(5^1\\times 5^{4x-2} = 5^3 \\Rightarrow 4x-1 = 3 \\Rightarrow 4x = 4 \\Rightarrow x = 1\\)" },
+      { id: 44, sec: 'G', q: "\\(8\\times2^{x-1}=4^{x-2}\\) නම් \\(x\\) සොයන්න.", opts: ["4", "5", "6", "8"], ans: 2, exp: "\\(2^3\\times 2^{x-1} = 2^{2x-4} \\Rightarrow x+2 = 2x-4 \\Rightarrow x = 6\\)" },
+      { id: 45, sec: 'G', q: "\\(2^x\\times8^x=256\\) නම් \\(x\\) සොයන්න.", opts: ["1", "2", "3", "4"], ans: 1, exp: "\\(2^x\\times 2^{3x} = 2^8 \\Rightarrow 4x = 8 \\Rightarrow x = 2\\)" }
+    ];
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const userAnswers = {};
+    let currentFilter = 'ALL';
+    let showExplanations = false;
+    let checked = false;
+    let activeQId = null;
+
+    let timerInterval = null;
+    let remainingSeconds = 45 * 60;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      const badge = document.getElementById('timerBadge');
+      badge.classList.remove('danger');
+      badge.textContent = `⏱ ${formatTime(remainingSeconds)}`;
+
+      timerInterval = setInterval(() => {
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          badge.textContent = "⏱ 00:00";
+          if (!checked) {
+            checkAnswers(true);
+          }
+          return;
+        }
+        remainingSeconds--;
+        badge.textContent = `⏱ ${formatTime(remainingSeconds)}`;
+        if (remainingSeconds <= 60) {
+          badge.classList.add('danger');
+        }
+      }, 1000);
+    }
+
+    function startQuiz() {
+      const mins = parseInt(document.getElementById('durationSelect').value, 10) || 45;
+      remainingSeconds = mins * 60;
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('quizLayout').classList.add('active');
+      renderNavigator();
+      renderQuiz();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavigator() {
+      const navGrid = document.getElementById('navGrid');
+      navGrid.innerHTML = '';
+      questions.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'nav-btn';
+        btn.id = `nav-btn-${item.id}`;
+        btn.textContent = item.id;
+        btn.onclick = () => jumpToQuestion(item.id);
+        navGrid.appendChild(btn);
+      });
+      updateNavigator();
+    }
+
+    function updateNavigator() {
+      let answered = 0;
+      questions.forEach(item => {
+        const btn = document.getElementById(`nav-btn-${item.id}`);
+        if (!btn) return;
+        btn.className = 'nav-btn';
+        const userChoice = userAnswers[item.id];
+        if (userChoice !== undefined) answered++;
+
+        if (checked) {
+          if (userChoice === item.ans) btn.classList.add('correct');
+          else btn.classList.add('wrong');
+        } else if (userChoice !== undefined) {
+          btn.classList.add('answered');
+        }
+
+        if (activeQId === item.id) {
+          btn.classList.add('current');
+        }
+      });
+      const navProg = document.getElementById('navProgress');
+      if (navProg) navProg.textContent = `${answered}/${questions.length}`;
+    }
+
+    function jumpToQuestion(id) {
+      activeQId = id;
+      if (currentFilter !== 'ALL') {
+        const q = questions.find(x => x.id === id);
+        if (q && q.sec !== currentFilter) {
+          currentFilter = 'ALL';
+          document.querySelectorAll('#filterTabs .tab').forEach((t, i) => {
+            t.classList.toggle('active', i === 0);
+          });
+          renderQuiz();
+        }
+      }
+      updateNavigator();
+      setTimeout(() => {
+        const el = document.getElementById(`q-card-${id}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 30);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      let lastSec = null;
+      questions.forEach(item => {
+        if (currentFilter !== 'ALL' && item.sec !== currentFilter) return;
+
+        if (item.sec !== lastSec) {
+          const secDiv = document.createElement('div');
+          secDiv.className = 'section-header';
+          secDiv.textContent = sections[item.sec];
+          container.appendChild(secDiv);
+          lastSec = item.sec;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = `q-card-${item.id}`;
+
+        const userChoice = userAnswers[item.id];
+        if (checked) {
+          if (userChoice === item.ans) card.classList.add('correct');
+          else card.classList.add('wrong');
+        }
+
+        const title = document.createElement('div');
+        title.className = 'q-title';
+        title.innerHTML = `<span class="q-num">${item.id}</span><div>${item.q}</div>`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'options';
+
+        item.opts.forEach((optText, idx) => {
+          const label = document.createElement('label');
+          label.className = 'opt';
+          if (userChoice === idx) label.classList.add('selected');
+
+          if (checked || showExplanations) {
+            if (idx === item.ans) label.classList.add('correct-ans');
+            else if (userChoice === idx && idx !== item.ans) label.classList.add('wrong-ans');
+          }
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `q${item.id}`;
+          radio.value = idx;
+          radio.checked = (userChoice === idx);
+          radio.onchange = () => {
+            userAnswers[item.id] = idx;
+            activeQId = item.id;
+            updateStats();
+            updateNavigator();
+            if (checked) renderQuiz();
+            else {
+              label.parentElement.querySelectorAll('.opt').forEach(el => el.classList.remove('selected'));
+              label.classList.add('selected');
+            }
+          };
+
+          const span = document.createElement('span');
+          span.innerHTML = `<strong>${letters[idx]}.</strong> ${optText}`;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optsDiv.appendChild(label);
+        });
+
+        card.appendChild(optsDiv);
+
+        const expDiv = document.createElement('div');
+        expDiv.className = 'explanation' + (item.warn ? ' warn' : '');
+        if (showExplanations || checked) expDiv.classList.add('show');
+        expDiv.innerHTML = `<strong>නිවැරදි පිළිතුර: ${letters[item.ans]}</strong> — ${item.exp}`;
+        card.appendChild(expDiv);
+
+        container.appendChild(card);
+      });
+
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([container]);
+      }
+      updateStats();
+      updateNavigator();
+    }
+
+    function updateStats() {
+      const answered = Object.keys(userAnswers).length;
+      document.getElementById('answeredCount').textContent = `පිළිතුරු: ${answered} / ${questions.length}`;
+      const pct = Math.round((answered / questions.length) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      if (checked) {
+        let score = 0;
+        questions.forEach(q => {
+          if (userAnswers[q.id] === q.ans) score++;
+        });
+        const badge = document.getElementById('scoreBadge');
+        badge.style.display = 'inline-block';
+        badge.textContent = `ලකුණු: ${score} / ${questions.length}`;
+      }
+    }
+
+    function checkAnswers(isTimeUp) {
+      checked = true;
+      clearInterval(timerInterval);
+      let score = 0;
+      questions.forEach(q => {
+        if (userAnswers[q.id] === q.ans) score++;
+      });
+      const pct = Math.round((score / questions.length) * 100);
+      const banner = document.getElementById('resultBanner');
+      banner.classList.add('show');
+      const prefix = isTimeUp ? "කාලය අවසන්! " : "";
+      document.getElementById('resultTitle').textContent = `${prefix}ඔබේ ලකුණු: ${score} / ${questions.length} (${pct}%)`;
+      document.getElementById('resultText').textContent =
+        pct >= 75 ? "විශිෂ්ටයි! දර්ශක සහ ලඝුගණක පිළිබඳ ඔබේ දැනුම ඉතා හොඳයි." :
+        pct >= 50 ? "හොඳයි! වැරදුණු ප්‍රශ්නවල විසඳුම් නැවත පරීක්ෂා කරන්න." :
+        "තවත් පුහුණු වන්න. පහත දැක්වෙන පියවරෙන් පියවර විසඳුම් හොඳින් අධ්‍යයනය කරන්න.";
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAllExplanations() {
+      showExplanations = !showExplanations;
+      document.getElementById('toggleAnsBtn').textContent =
+        showExplanations ? "පිළිතුරු සඟවන්න" : "පිළිතුරු පෙන්වන්න";
+      renderQuiz();
+    }
+
+    function filterSection(sec, btn) {
+      currentFilter = sec;
+      document.querySelectorAll('#filterTabs .tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      clearInterval(timerInterval);
+      for (const k in userAnswers) delete userAnswers[k];
+      checked = false;
+      showExplanations = false;
+      activeQId = null;
+      document.getElementById('toggleAnsBtn').textContent = "පිළිතුරු පෙන්වන්න";
+      document.getElementById('scoreBadge').style.display = 'none';
+      document.getElementById('resultBanner').classList.remove('show');
+      document.getElementById('quizLayout').classList.remove('active');
+      document.getElementById('startScreen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

@@ -9,8 +9,10 @@ A mobile-friendly, static Maths learning site for Sri Lankan students. It uses o
 - `script.js` — grade, section, and learning-resource data
 - `ol_logarithms_blanks-v4.html` — existing O/L Logarithms timed exam
 - `logarithm-exam-practice.html` — step-by-step Logarithms practice with 4 questions
+- `grade11_indices_logarithms_mcq-v2.html` — Grade 11 Indices and Logarithms MCQ paper (45 questions)
 
 Both Logarithms activities are listed under **Grade 11 (O/L) → Practice**. The timed exam remains unchanged; the added practice includes answer checking, answer reveal, and question navigation.
+The Indices and Logarithms MCQ paper is listed under **Grade 11 (O/L) → Exams**.
 
 ## Add a lesson, exam, or practice paper
 

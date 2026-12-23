@@ -10,7 +10,13 @@ const grades = [
     label: "Grade 11 (O/L)",
     sections: {
       Lessons: [],
-      Exams: [],
+      Exams: [
+        {
+          title: "Test 3 (Grade 11 – Indices and Logarithms | MCQ Paper (1–45))",
+          description: "Grade 11 (O/L) · 45 multiple-choice questions",
+          href: "grade11_indices_logarithms_mcq-v2.html"
+        }
+      ],
       Practice: [
         {
           title: "Logarithms",
