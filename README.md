@@ -48,4 +48,14 @@ Open `index.html` in a browser. Both Logarithms activities can also be opened di
 
 The exam's optional Google Sheets result collection remains configured in `ol_logarithms_blanks-v4.html`. To change its endpoint, edit `RESULTS_ENDPOINT` in that file. Students can still print or save their results as a PDF.
 
-The website and exam source are public. This is suitable for learning and practice, not a secure or high-stakes assessment.
+Grade 11 Test 3 asks each student for their name before starting and sends their name, score, and submission time to the `Test 3 Results` tab. The Apps Script source is in `apps-script/test-3-results.gs`.
+
+To enable named Test 3 results:
+
+1. Open the bound spreadsheet and choose **Extensions → Apps Script**.
+2. Replace the contents of `Code.gs` with `apps-script/test-3-results.gs`, then save.
+3. Choose **Deploy → Manage deployments**, edit the existing web-app deployment, select **New version**, and deploy it. Keep the existing web-app access settings.
+4. Confirm the deployment uses the same `/exec` URL configured as `RESULTS_ENDPOINT` in `grade11_indices_logarithms_mcq-v2.html`.
+5. After a student's first real submission, check for the automatically created `Test 3 Results` tab.
+
+The public website cannot verify who submitted a result, so names and scores can be falsified. Use this for practice, not a secure or high-stakes assessment.

@@ -84,6 +84,30 @@
       color: #1e3a8a;
     }
 
+    .student-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 380px;
+      margin: 18px auto;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .student-name-wrap input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    .sheet-note,
+    .sheet-status {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
     .start-info {
       text-align: left;
       background: #f8fafc;
@@ -559,7 +583,7 @@
   <!-- Start Screen -->
   <div id="startScreen" class="start-screen">
     <h2>ප්‍රශ්න පත්‍රය ආරම්භ කිරීමට සූදානම්ද?</h2>
-    <p style="color: var(--muted); margin-top: 0;">කාලය තෝරා <strong>Start</strong> බොත්තම ඔබන්න.</p>
+    <p style="color: var(--muted); margin-top: 0;">ඔබගේ නම ඇතුළත් කර, කාලය තෝරා <strong>Start</strong> බොත්තම ඔබන්න.</p>
     <div class="start-info">
       <strong>විස්තර:</strong>
       <ul>
@@ -569,6 +593,11 @@
         <li>කාලය අවසන් වූ විට ප්‍රශ්න පත්‍රය ස්වයංක්‍රීයව පරීක්ෂා කෙරේ.</li>
       </ul>
     </div>
+    <div class="student-name-wrap">
+      <label for="studentName">ඔබගේ නම:</label>
+      <input id="studentName" type="text" maxlength="100" autocomplete="name" required>
+    </div>
+    <p class="sheet-note">ඔබගේ නම සහ ලකුණු Google Spreadsheet හි “Test 3 Results” ටැබයට සුරැකේ.</p>
     <div class="time-select-wrap">
       <label for="durationSelect">කාලය තෝරන්න:</label>
       <select id="durationSelect">
@@ -587,6 +616,7 @@
       <div id="resultBanner" class="result-banner">
         <h2 id="resultTitle">ප්‍රතිඵලය</h2>
         <p id="resultText"></p>
+        <p id="sheetStatus" class="sheet-status" aria-live="polite"></p>
       </div>
 
       <div class="toolbar">
@@ -646,6 +676,8 @@
   </div>
 
   <script>
+    const RESULTS_ENDPOINT = "https://script.google.com/macros/s/AKfycbz8InvvKjsJxJxYgqA7qrAock-g9YRm4bm1c6F0OClEudecoApHjcS7LtKQotxvyC3sWww/exec";
+
     const sections = {
       A: "කොටස A – දර්ශක නීති භාවිතයෙන් ගණනය කිරීම් (ප්‍රශ්න 1–8)",
       B: "කොටස B – වීජීය දර්ශක සහ ප්‍රකාශන සුළු කිරීම (ප්‍රශ්න 9–15)",
@@ -723,6 +755,8 @@
     let showExplanations = false;
     let checked = false;
     let activeQId = null;
+    let currentStudentName = "";
+    let resultSubmitted = false;
 
     let timerInterval = null;
     let remainingSeconds = 45 * 60;
@@ -757,6 +791,18 @@
     }
 
     function startQuiz() {
+      const nameInput = document.getElementById('studentName');
+      const studentName = nameInput.value.trim();
+      if (!studentName) {
+        nameInput.setCustomValidity("කරුණාකර ඔබගේ නම ඇතුළත් කරන්න.");
+        nameInput.reportValidity();
+        return;
+      }
+      nameInput.setCustomValidity("");
+      currentStudentName = studentName;
+      resultSubmitted = false;
+      document.getElementById('sheetStatus').textContent = "";
+
       const mins = parseInt(document.getElementById('durationSelect').value, 10) || 45;
       remainingSeconds = mins * 60;
       document.getElementById('startScreen').style.display = 'none';
@@ -944,8 +990,35 @@
         pct >= 75 ? "විශිෂ්ටයි! දර්ශක සහ ලඝුගණක පිළිබඳ ඔබේ දැනුම ඉතා හොඳයි." :
         pct >= 50 ? "හොඳයි! වැරදුණු ප්‍රශ්නවල විසඳුම් නැවත පරීක්ෂා කරන්න." :
         "තවත් පුහුණු වන්න. පහත දැක්වෙන පියවරෙන් පියවර විසඳුම් හොඳින් අධ්‍යයනය කරන්න.";
+      saveResultToSheet(score);
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveResultToSheet(score) {
+      if (resultSubmitted) return;
+      resultSubmitted = true;
+      const status = document.getElementById('sheetStatus');
+      status.textContent = "ලකුණු Spreadsheet එකට යවමින්...";
+      const payload = {
+        exam: "test-3",
+        studentName: currentStudentName,
+        score,
+        total: questions.length
+      };
+
+      fetch(RESULTS_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams({ payload: JSON.stringify(payload) })
+      }).then(() => {
+        status.textContent = "ලකුණු යැවීමට ඉල්ලීම යැව්වා. තහවුරු කිරීමට “Test 3 Results” ටැබය පරීක්ෂා කරන්න.";
+      }).catch(error => {
+        console.error("Could not send Test 3 result to the spreadsheet.", error);
+        resultSubmitted = false;
+        status.textContent = "ලකුණු යැවීමට නොහැකි විය. නැවත උත්සාහ කරන්න.";
+      });
     }
 
     function toggleAllExplanations() {
@@ -968,6 +1041,10 @@
       checked = false;
       showExplanations = false;
       activeQId = null;
+      currentStudentName = "";
+      resultSubmitted = false;
+      document.getElementById('studentName').value = "";
+      document.getElementById('sheetStatus').textContent = "";
       document.getElementById('toggleAnsBtn').textContent = "පිළිතුරු පෙන්වන්න";
       document.getElementById('scoreBadge').style.display = 'none';
       document.getElementById('resultBanner').classList.remove('show');
