@@ -1,28 +1,48 @@
-# O/L Logarithms Exam
+# WM Deneth Maths
 
-The student exam is a standalone HTML page. Students can complete it on a phone, see their score out of 100 and the correct total log and final answer for each question, and save a clean answer report as a PDF after submitting. It never asks for email. Results are sent to the teacher's Google Sheet only after the Apps Script endpoint is configured.
+A mobile-friendly, static Maths learning site for Sri Lankan students. It uses only HTML, CSS, and JavaScript and can be hosted on GitHub Pages.
 
-To save the PDF, submit the exam, tap **Print / Save as PDF**, then choose **Save as PDF** in the browser's print options. The PDF contains the student's score, each question's marks, and the correct total log and final answer without the exam's blank working fields.
+## Site files
 
-## Automatically collect scores in Google Sheets
+- `index.html` — home page and grade navigation
+- `style.css` — site styles
+- `script.js` — grade, section, and learning-resource data
+- `ol_logarithms_blanks-v4.html` — existing O/L Logarithms timed exam
 
-The exam can send the student's name, submission status, time taken, overall mark, and per-question marks to a Google Sheet. It does not send their working entries or answers. All attempts are recorded as separate rows; sort by **Submitted At** to identify a student's first recorded attempt.
+The Logarithms exam is listed under **Grade 11 (O/L) → Practice**. Its questions, timer, marking, and result/report behavior are kept in the standalone exam page.
 
-Automatic saving remains off until the deployed web app URL is added to `RESULTS_ENDPOINT` in `index.html` and the page is republished. Until then, students can save and send the PDF manually.
+## Add a lesson, exam, or practice paper
 
-1. Create a Google Sheet and copy its ID from the URL (`/spreadsheets/d/<ID>/edit`).
-2. Open **Extensions → Apps Script**. Replace the script with [`apps-script.gs`](./apps-script.gs), set `SPREADSHEET_ID` to your sheet ID, then save.
-3. In Apps Script, choose **Deploy → New deployment → Web app**. Set **Execute as** to you and **Who has access** to **Anyone**, then deploy and authorize it.
-4. Copy the web app URL ending in `/exec`. In both `index.html` and `ol_logarithms_blanks-v4.html`, set `RESULTS_ENDPOINT` to that URL. Republish `index.html` to GitHub Pages.
+Open `script.js` and add a resource to the relevant grade and section in the `grades` list. For example:
 
-The web app URL is public, not a secret. Because this is a public client-side practice exam, submissions can be forged or spammed; do not rely on it for secure/high-stakes assessments. The page cannot confirm whether Google accepted a no-CORS submission, so students should save and send the PDF as a backup until the sheet is checked.
+```js
+Practice: [
+  {
+    title: "Fractions",
+    description: "Grade 6 · Practice questions",
+    href: "grade-6/practice/fractions.html"
+  }
+]
+```
+
+Upload the linked HTML file too. Sections with no resources automatically show “Coming Soon”.
+
+## Publish or update on GitHub Pages
+
+1. Open the GitHub repository used for your site.
+2. Upload or replace `index.html`, `style.css`, `script.js`, and this `README.md`.
+3. Keep `ol_logarithms_blanks-v4.html` in the repository so the Grade 11 practice link continues to work. Do not replace it with the site homepage.
+4. In the repository, open **Settings → Pages**. Set the source to the branch you use (usually `main`) and the repository root (`/`), then save.
+5. Wait for GitHub Pages to publish, then open your site URL and check the grade links and the Logarithms exam.
+
+For the existing site, the homepage URL remains `https://wmdeneth.github.io/ol-logarithms-exam/`.
 
 ## Run locally
 
-Open `ol_logarithms_blanks-v4.html` in a browser.
+Open `index.html` in a browser. The Logarithms exam is also available directly by opening `ol_logarithms_blanks-v4.html`.
 
-## Publish for students
+## Exam result collection
 
-GitHub Pages can host a static copy for free. Put the student-facing page in a public repository as `index.html`, then enable Pages in the repository's **Settings → Pages**. The resulting `https://<owner>.github.io/<repository>/` link can be shared with students.
+The exam's optional Google Sheets result collection remains configured in `ol_logarithms_blanks-v4.html`. To change its endpoint, edit `RESULTS_ENDPOINT` in that file. Students can still print or save their results as a PDF.
 
-The website and its HTML source are public. This is suitable for practice, not a secure exam; students can inspect the page source and answer data.
+The website and exam source are public. This is suitable for learning and practice, not a secure or high-stakes assessment.

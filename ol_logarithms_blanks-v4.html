@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O/L Logarithms – Timed Exam & Report</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1020;--panel:#151d31;--panel2:#10182a;--text:#edf2ff;
+  --muted:#aab6ce;--line:#2b3854;--accent:#8db5ff;--good:#4ade80;--bad:#fb7185;--warn:#fbbf24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:24px 18px 16px;text-align:center;background:linear-gradient(135deg,#111b33,#172744);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(22px,4vw,30px);margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:15px}
+main{max-width:960px;margin:20px auto;padding:0 14px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #0003}
+.hidden{display:none !important}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+label.field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted);font-weight:600}
+input.text-inp{
+  padding:10px 12px;border-radius:10px;border:1px solid #475b82;background:#0c1324;
+  color:var(--text);font-size:16px;outline:none
+}
+input.text-inp:focus{border-color:var(--accent)}
+.btn{border:1px solid var(--line);background:#233454;color:var(--text);padding:10px 18px;border-radius:10px;font-weight:650;cursor:pointer;font-size:15px}
+.btn:hover{background:#2d4268}
+.btn.primary{background:#2563eb;border-color:#3b82f6;color:#fff}
+.btn.primary:hover{background:#1d4ed8}
+.btn.wa{background:#16a34a;border-color:#22c55e;color:#fff}
+.btn.wa:hover{background:#15803d}
+.toolbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:rgba(11,16,32,.95);backdrop-filter:blur(6px);
+  padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:16px
+}
+.timer{font-family:ui-monospace,Consolas,monospace;font-size:20px;font-weight:800;color:var(--good);padding:4px 12px;border-radius:8px;background:#0c1324;border:1px solid var(--line)}
+.timer.warn{color:var(--warn)}
+.timer.danger{color:var(--bad)}
+.progress{color:var(--muted);font-size:14px}
+.question{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 8px 24px #0003}
+.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--accent);font-weight:800;letter-spacing:.06em;font-size:13px;margin-bottom:10px}
+.steps{display:grid;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:Cambria,Georgia,serif;font-size:18px}
+.tag{min-width:66px;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.expr{font-size:clamp(19px,2.8vw,24px);font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:6px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}
+.frac .num{padding:0 8px 3px;border-bottom:2px solid #edf2ff;line-height:1.2}
+.frac .den{padding:3px 8px 0;line-height:1.2}
+.lg-wrap{display:inline-flex;align-items:center;gap:4px;font-size:20px;color:#edf2ff}
+.paren{font-size:36px;font-weight:300;line-height:1;color:var(--accent)}
+.blank{
+  width:118px;padding:5px 8px;border-radius:8px;border:1px solid #475b82;
+  background:#0c1324;color:var(--text);font-family:Cambria,Georgia,serif;font-size:17px;text-align:center;
+}
+.blank.sm{width:76px}
+.blank.pow{width:46px;padding:2px 4px;font-size:13px;vertical-align:super;margin-left:2px}
+.blank.synced{border-color:var(--accent);background:#12203b}
+.blank.ok{border-color:var(--good)}
+.blank.err{border-color:var(--bad)}
+.op{color:var(--accent);font-weight:700;padding:0 2px}
+.pow-wrap{display:inline-flex;align-items:flex-start}
+.auto-mult{color:var(--accent);font-weight:700;padding:0 2px}
+.feedback{margin-top:12px;font-weight:700;min-height:24px}
+.correct{color:var(--good)}
+.incorrect{color:var(--bad)}
+.hint{color:var(--muted);font-size:13px;margin-top:4px}
+.summary-box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.pdf-report{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#111;font:11pt/1.45 Arial,Helvetica,sans-serif}
+  header,.toolbar,#start-screen,#exam-screen,.action-row,.hint,
+  #result-screen>h2,#summary-content,#result-screen>.note{display:none !important}
+  main{max-width:none;margin:0;padding:0}
+  #result-screen{display:block !important}
+  #result-screen{margin:0;padding:0;background:#fff !important;border:0 !important;box-shadow:none !important}
+  .pdf-report{display:block !important}
+  .pdf-header{border-bottom:2px solid #1d4ed8;padding-bottom:12px;margin-bottom:16px}
+  .pdf-kicker{color:#1d4ed8;font-size:10pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .pdf-header h1{font-size:23pt;margin:4px 0}
+  .pdf-header p{margin:0;color:#4b5563}
+  .pdf-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .pdf-meta-item{padding:9px 11px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px}
+  .pdf-meta-item span{display:block;color:#4b5563;font-size:9pt}
+  .pdf-meta-item strong{display:block;margin-top:2px}
+  .pdf-report h2{font-size:15pt;margin:0 0 9px}
+  .pdf-answer-card{border:1px solid #cbd5e1;border-left:4px solid #2563eb;border-radius:6px;padding:10px 12px;margin:8px 0;break-inside:avoid;page-break-inside:avoid}
+  .pdf-answer-head{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+  .pdf-question{margin:4px 0 8px;color:#4b5563}
+  .pdf-answer-row{display:flex;justify-content:space-between;gap:12px;padding-top:5px;border-top:1px solid #e5e7eb}
+  .pdf-answer-row strong{text-align:right}
+  .pdf-footer{margin-top:14px;padding-top:8px;border-top:1px solid #cbd5e1;color:#4b5563;font-size:9pt}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>O/L Mathematics – Logarithms (1-Hour Timed Exam)</h1>
+  <p>Enter your name to start the 60-minute timer.</p>
+</header>
+
+<main>
+  <!-- START SCREEN -->
+  <section class="card" id="start-screen">
+    <h2 style="margin-top:0">Student Registration</h2>
+    <p style="color:var(--muted);margin-top:0">
+      Time allowed: <strong>1 Hour (60 minutes)</strong> &nbsp;|&nbsp; Questions: <strong>4</strong> &nbsp;|&nbsp; Total Score: <strong>100</strong> (scaled from 66 blank marks)
+    </p>
+    <div class="form-grid">
+      <label class="field">
+        Student Name *
+        <input class="text-inp" id="student-name" type="text" placeholder="e.g. Kasun Perera" required>
+      </label>
+    </div>
+    <p id="start-err" style="color:var(--bad);font-weight:600;margin:4px 0 12px"></p>
+    <button class="btn primary" type="button" onclick="startExam()">Start Exam (60:00)</button>
+  </section>
+
+  <!-- EXAM SCREEN -->
+  <div id="exam-screen" class="hidden">
+    <div class="toolbar">
+      <div>
+        <strong id="hdr-student"></strong>
+        <div class="progress" id="progress">0 of 4 completed</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="timer" id="timer">60:00</div>
+        <button class="btn primary" type="button" onclick="submitExam(false)">Finish &amp; Submit</button>
+      </div>
+    </div>
+    <div id="quiz"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <section class="card hidden" id="result-screen">
+    <h2 style="margin-top:0">Results &amp; Answers</h2>
+    <div class="summary-box" id="summary-content"></div>
+    <div class="pdf-report" id="print-report"></div>
+    <div class="action-row">
+      <button class="btn primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+      <button class="btn" type="button" onclick="resetExam()">New Attempt</button>
+    </div>
+    <p class="note" id="upload-status" role="status" aria-live="polite"></p>
+    <p class="note">Each working blank is marked, and the total is scaled to 100. Your name and marks are sent only if your teacher's sheet is connected; nothing is emailed. To save a PDF, choose “Save as PDF” in the print options.</p>
+  </section>
+</main>
+
+<script>
+const RESULTS_ENDPOINT = "https://script.google.com/macros/s/AKfycby3nCNYJ7ox30nZ96r7XD4IP7fi7QzRbOtJtH6ZPl1Y3oF38KJuHKhWNMfK43qwDDP_/exec";
+const EXAM_SECONDS = 60 * 60; // 1 hour
+let timeLeft = EXAM_SECONDS;
+let timerId = null;
+let examSubmitted = false;
+let studentInfo = { name: "" };
+
+const QUESTIONS = [
+  {
+    num: 1,
+    level: "Easy",
+    numExpr: "12.45 × 8.32",
+    denExpr: "3.24",
+    hideLine4: true,
+    terms: [
+      { mult: "1", num: "12.45", sign: "" },
+      { mult: "1", num: "8.32",  sign: "+" },
+      { mult: "1", num: "3.24",  sign: "-" }
+    ],
+    logVal: 1.5048,
+    logTol: 0.015,
+    ansVal: 31.97,
+    ansTol: 0.35
+  },
+  {
+    num: 2,
+    level: "Easy / Intermediate",
+    numExpr: "23.45² × 6.82",
+    denExpr: "√45.21",
+    hideLine4: false,
+    terms: [
+      { mult: "2",   num: "23.45", sign: "" },
+      { mult: "1",   num: "6.82",  sign: "+" },
+      { mult: "1/2", num: "45.21", sign: "-" }
+    ],
+    logVal: 2.7465,
+    logTol: 0.02,
+    ansVal: 557.8,
+    ansTol: 5
+  },
+  {
+    num: 3,
+    level: "Intermediate",
+    numExpr: "34.56³ × ∛125.4",
+    denExpr: "8.245²",
+    hideLine4: false,
+    terms: [
+      { mult: "3",   num: "34.56", sign: "" },
+      { mult: "1/3", num: "125.4", sign: "+" },
+      { mult: "2",   num: "8.245", sign: "-" }
+    ],
+    logVal: 3.4827,
+    logTol: 0.02,
+    ansVal: 3039,
+    ansTol: 30
+  },
+  {
+    num: 4,
+    level: "Advanced",
+    numExpr: "45.62² × 0.3456³",
+    denExpr: "√78.54",
+    hideLine4: false,
+    terms: [
+      { mult: "2",   num: "45.62",  sign: "" },
+      { mult: "3",   num: "0.3456", sign: "+" },
+      { mult: "1/2", num: "78.54",  sign: "-" }
+    ],
+    logVal: 0.9865,
+    logTol: 0.02,
+    ansVal: 9.694,
+    ansTol: 0.15
+  },
+];
+
+function startExam() {
+  const name = document.getElementById("student-name").value.trim();
+  const err = document.getElementById("start-err");
+
+  if (!name) {
+    err.textContent = "Please enter your name.";
+    return;
+  }
+  err.textContent = "";
+  studentInfo = { name };
+  document.getElementById("hdr-student").textContent = name;
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("exam-screen").classList.remove("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+
+  renderQuiz();
+  timeLeft = EXAM_SECONDS;
+  examSubmitted = false;
+  updateTimerDisplay();
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerId);
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(Math.max(0, timeLeft) / 60);
+  const s = Math.max(0, timeLeft) % 60;
+  const el = document.getElementById("timer");
+  el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  el.classList.toggle("warn", timeLeft <= 600 && timeLeft > 120);
+  el.classList.toggle("danger", timeLeft <= 120);
+}
+
+function fracHTML(num, den) {
+  return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+}
+
+function evalMult(multStr) {
+  const s = String(multStr || "1").replace(/\s+/g, "");
+  if (s.includes("/")) {
+    const [a, b] = s.split("/").map(Number);
+    return b ? a / b : NaN;
+  }
+  return parseFloat(s);
+}
+
+// Accepts normal decimals (e.g. -0.4614, 1.0952) and Sri Lankan O/L bar notation
+// (e.g. 1̄.5386, bar1.5386, b1.5386 -> -1 + 0.5386 = -0.4614).
+function parseLogInput(raw) {
+  const s = String(raw || "").trim().replace(/\s+/g, "");
+  if (!s) return NaN;
+  const barMatch = s.match(/^(?:bar|b|_)(\d+)\.(\d+)$/i) || s.match(/^(\d)[\u0304\u0305\u00AF](\.\d+)$/);
+  if (barMatch) {
+    const negInt = parseInt(barMatch[1], 10);
+    const mantissa = barMatch[2].startsWith(".") ? parseFloat(`0${barMatch[2]}`) : parseFloat(`0.${barMatch[2]}`);
+    return -negInt + mantissa;
+  }
+  return parseFloat(s);
+}
+
+function matchExpectedBlank(raw, expected) {
+  const val = String(raw || "").trim().replace(/\s+/g, "");
+  const exp = String(expected || "").trim().replace(/\s+/g, "");
+  if (!val) return false;
+  if (val === exp) return true;
+  if (exp.includes("/") || val.includes("/")) {
+    const valNum = evalMult(val);
+    const expNum = evalMult(exp);
+    if (!Number.isNaN(valNum) && !Number.isNaN(expNum)) {
+      return Math.abs(valNum - expNum) <= 0.005;
+    }
+  }
+  const valNum = parseFloat(val);
+  const expNum = parseFloat(exp);
+  if (!Number.isNaN(valNum) && !Number.isNaN(expNum)) {
+    return Math.abs(valNum - expNum) <= 0.0001;
+  }
+  return false;
+}
+
+function formatLogDisplay(val) {
+  return Number(val).toFixed(4);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderSupHtml(raw) {
+  return escapeHtml(raw).replace(/\[\[sup:([^\]]+)\]\]/g, "<sup>$1</sup>");
+}
+
+function countQuestionMarks(q) {
+  const termCount = q.terms.length;
+  const powCount = q.terms.filter(t => t.mult !== "1").length;
+  let marks = 0;
+  marks += termCount + powCount; // Line 3 (num + pow)
+  if (!q.hideLine4) {
+    marks += termCount + powCount; // Line 4 (num + mult)
+    marks += termCount; // Line 4b (log table values)
+  }
+  marks += termCount; // Line 5 (term values)
+  marks += 1; // Line 6 (total log)
+  marks += 1; // Line 8 (final answer)
+  return marks;
+}
+
+function renderQuiz() {
+  const root = document.getElementById("quiz");
+  root.innerHTML = QUESTIONS.map((q, qi) => {
+    const f = fracHTML(q.numExpr, q.denExpr);
+    const qMaxMarks = countQuestionMarks(q);
+
+    const line3 = q.terms.map((t, ti) => {
+      const prefix = ti ? `<span class="op">${t.sign}</span>` : "";
+      const baseInp = `<input class="blank sm" data-q="${qi}" data-role="num" data-exp="${t.num}" placeholder="...">`;
+      if (t.mult !== "1") {
+        const powInp = `<input class="blank pow" data-q="${qi}" data-t="${ti}" data-role="pow" data-exp="${t.mult}" placeholder="pow" title="Power (e.g. 2, 3, 1/2, 1/3)">`;
+        return `${prefix}lg(<span class="pow-wrap">${baseInp}${powInp}</span>)`;
+      }
+      return `${prefix}lg(${baseInp})`;
+    }).join(" ");
+
+    const line4HTML = q.hideLine4 ? "" : `
+          <div class="line"><span class="tag">Line 4</span>${
+            q.terms.map((t, ti) => {
+              const prefix = ti ? `<span class="op">${t.sign}</span>` : "";
+              const numInput = `<input class="blank sm" data-q="${qi}" data-role="num2" data-exp="${t.num}" placeholder="...">`;
+              if (t.mult === "1") {
+                return `${prefix}lg(${numInput})`;
+              }
+              return `${prefix}<input class="blank sm" data-q="${qi}" data-t="${ti}" data-role="mult" data-exp="${t.mult}" placeholder="mult"> × lg(${numInput})`;
+            }).join(" ")
+          }</div>`;
+
+    const line4bHTML = q.hideLine4 ? "" : `
+          <div class="line"><span class="tag">Line 4b</span>${
+            q.terms.map((t, ti) => {
+              const prefix = ti ? `<span class="op">${t.sign}</span>` : "";
+              const logTableInp = `<input class="blank" data-q="${qi}" data-t="${ti}" data-role="logtable" placeholder="log value">`;
+              if (t.mult === "1") {
+                return `${prefix}${logTableInp}`;
+              }
+              return `${prefix}<span class="auto-mult" id="am-${qi}-${ti}">_</span> × (${logTableInp})`;
+            }).join(" ")
+          }</div>`;
+
+    const line5 = q.terms.map((t, ti) =>
+      `${ti ? `<span class="op">${t.sign}</span>` : ""}<input class="blank" data-q="${qi}" data-t="${ti}" data-role="termval" placeholder="value">`
+    ).join(" ");
+
+    return `
+      <section class="question" id="q${qi}">
+        <div class="qhead"><span>QUESTION ${q.num} • ${qMaxMarks} marks</span><span>${q.level}</span></div>
+        <div class="steps">
+          <div class="line"><span class="tag">Line 1</span><span class="expr">${f}</span></div>
+          <div class="line"><span class="tag">Line 2</span><span class="lg-wrap">lg <span class="paren">(</span>${f}<span class="paren">)</span></span></div>
+          <div class="line"><span class="tag">Line 3</span>${line3}</div>
+          ${line4HTML}
+          ${line4bHTML}
+          <div class="line"><span class="tag">Line 5</span>${line5}</div>
+          <div class="line"><span class="tag">Line 6</span><span><input class="blank step6" id="s6-${qi}" data-q="${qi}" data-role="log" placeholder="e.g. 1.5048"></span></div>
+          <div class="line"><span class="tag">Line 7</span><span>antilog( <input class="blank synced step7" id="s7-${qi}" data-q="${qi}" data-role="antilog" placeholder="auto from Line 6"> )</span></div>
+          <div class="line"><span class="tag">Line 8</span><span>Answer = <input class="blank" data-q="${qi}" data-role="ans" placeholder="final answer"></span></div>
+        </div>
+        <div class="hint">Tip: In Line 3, write the power in the small box (e.g., 2, 3, 1/2 for √, 1/3 for ∛). The power in Line 4 auto-fills into Line 4b where you enter the log table value. For a bar over a characteristic digit (e.g., 2̄.9089), press Shift+2, then type .9089.</div>
+        <div class="feedback" id="fb-${qi}"></div>
+      </section>
+    `;
+  }).join("");
+
+  document.querySelectorAll('input[data-role="mult"]').forEach(inp => {
+    inp.addEventListener("input", () => {
+      const target = document.getElementById(`am-${inp.dataset.q}-${inp.dataset.t}`);
+      if (target) target.textContent = inp.value.trim() || "_";
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll(".step6").forEach(inp => {
+    inp.addEventListener("input", () => {
+      document.getElementById("s7-" + inp.dataset.q).value = inp.value;
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll(
+    'input[data-role="logtable"], input[data-role="termval"], input[data-role="log"]'
+  ).forEach(inp => {
+    inp.addEventListener("keydown", event => {
+      const digitMatch = event.code.match(/^(?:Digit|Numpad)(\d)$/);
+      if (!event.shiftKey || !digitMatch) return;
+
+      event.preventDefault();
+      const start = inp.selectionStart;
+      const end = inp.selectionEnd;
+      const barredDigit = `${digitMatch[1]}\u0304`;
+      inp.setRangeText(barredDigit, start, end, "end");
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
+
+  document.querySelectorAll("input.blank").forEach(inp => {
+    inp.addEventListener("input", updateProgress);
+  });
+}
+
+function updateProgress() {
+  let done = 0;
+  QUESTIONS.forEach((_, qi) => {
+    const logInp = document.getElementById("s6-" + qi);
+    const ansInp = document.querySelector(`input[data-q="${qi}"][data-role="ans"]`);
+    if (logInp && ansInp && logInp.value.trim() !== "" && ansInp.value.trim() !== "") done++;
+  });
+  document.getElementById("progress").textContent = `${done} of ${QUESTIONS.length} completed`;
+}
+
+function submitExam(autoTimeUp) {
+  if (examSubmitted) return;
+  examSubmitted = true;
+  clearInterval(timerId);
+
+  const timeUsed = EXAM_SECONDS - Math.max(0, timeLeft);
+  const usedMin = Math.floor(timeUsed / 60);
+  const usedSec = timeUsed % 60;
+
+  let score = 0;
+  let totalMarks = 0;
+  const details = [];
+
+  QUESTIONS.forEach((q, qi) => {
+    const sec = document.getElementById("q" + qi);
+    const fb = document.getElementById("fb-" + qi);
+    let qScore = 0;
+    let qTotal = 0;
+    // Line 3 (num, pow) and Line 4 (num2, mult) — 1 mark per blank
+    sec.querySelectorAll("input[data-exp]").forEach(inp => {
+      qTotal++;
+      const match = matchExpectedBlank(inp.value, inp.dataset.exp);
+      inp.classList.toggle("ok", match);
+      inp.classList.toggle("err", !match);
+      if (match) {
+        qScore++;
+      } else {
+      }
+    });
+
+    // Line 4b (log table values) — 1 mark per blank
+    if (!q.hideLine4) {
+      sec.querySelectorAll('input[data-role="logtable"]').forEach(inp => {
+        qTotal++;
+        const ti = Number(inp.dataset.t);
+        const term = q.terms[ti];
+        const expectedLog = Math.log10(parseFloat(term.num));
+        const val = parseLogInput(inp.value);
+        const match = !Number.isNaN(val) && Math.abs(val - expectedLog) <= 0.005;
+        inp.classList.toggle("ok", match);
+        inp.classList.toggle("err", !match);
+        if (match) {
+          qScore++;
+        }
+      });
+    }
+
+    // Line 5 (term values) — 1 mark per blank
+    sec.querySelectorAll('input[data-role="termval"]').forEach(inp => {
+      qTotal++;
+      const ti = Number(inp.dataset.t);
+      const term = q.terms[ti];
+      const expectedTerm = evalMult(term.mult) * Math.log10(parseFloat(term.num));
+      const val = parseLogInput(inp.value);
+      const match = !Number.isNaN(val) && Math.abs(val - expectedTerm) <= 0.015;
+      inp.classList.toggle("ok", match);
+      inp.classList.toggle("err", !match);
+      if (match) {
+        qScore++;
+      }
+    });
+
+    const logInp = document.getElementById("s6-" + qi);
+    const s7Inp = document.getElementById("s7-" + qi);
+    const ansInp = sec.querySelector('input[data-role="ans"]');
+
+    // Line 6 (total log) — 1 mark
+    qTotal++;
+    const logNum = parseLogInput(logInp.value);
+    const logOk = !Number.isNaN(logNum) && Math.abs(logNum - q.logVal) <= q.logTol;
+    logInp.classList.toggle("ok", logOk);
+    logInp.classList.toggle("err", !logOk);
+    s7Inp.classList.toggle("ok", logOk);
+    s7Inp.classList.toggle("err", !logOk);
+    if (logOk) {
+      qScore++;
+    }
+
+    // Line 8 (final answer) — 1 mark
+    qTotal++;
+    const ansNum = parseFloat(ansInp.value);
+    const ansOk = !Number.isNaN(ansNum) && Math.abs(ansNum - q.ansVal) <= q.ansTol;
+    ansInp.classList.toggle("ok", ansOk);
+    ansInp.classList.toggle("err", !ansOk);
+    if (ansOk) {
+      qScore++;
+    }
+
+    // Collect student's submitted working steps using [[sup:...]] markers (no ^ anywhere).
+    const steps = [];
+    sec.querySelectorAll(".steps .line").forEach(lineEl => {
+      const tag = lineEl.querySelector(".tag") ? lineEl.querySelector(".tag").textContent.trim() : "";
+      if (!tag || tag === "Line 1" || tag === "Line 2") return;
+      const clone = lineEl.cloneNode(true);
+      clone.querySelectorAll(".tag").forEach(el => el.remove());
+      const origInputs = Array.from(lineEl.querySelectorAll("input"));
+      Array.from(clone.querySelectorAll("input")).forEach((inpClone, idx) => {
+        const origInput = origInputs[idx] || null;
+        const val = origInput ? (origInput.value.trim() || "_") : "_";
+        const span = document.createElement("span");
+        span.textContent = origInput && origInput.classList.contains("pow") ? `[[sup:${val}]]` : val;
+        inpClone.replaceWith(span);
+      });
+      const text = clone.textContent.replace(/\s+/g, " ").trim();
+      steps.push({ label: tag, value: text });
+    });
+
+    const fullCorrect = qScore === qTotal;
+    score += qScore;
+    totalMarks += qTotal;
+
+    if (fullCorrect) {
+      fb.textContent = `Perfect! ${qScore}/${qTotal} marks (lg ≈ ${q.logVal}, Answer ≈ ${q.ansVal})`;
+      fb.className = "feedback correct";
+    } else {
+      fb.textContent = `Marks: ${qScore}/${qTotal} — Check highlighted blanks. Expected lg ≈ ${q.logVal} and Answer ≈ ${q.ansVal}.`;
+      fb.className = "feedback incorrect";
+    }
+
+    details.push({
+      num: q.num,
+      level: q.level,
+      question: `${q.numExpr} / ${q.denExpr}`,
+      correct: fullCorrect,
+      qScore,
+      qTotal,
+      logEntered: logInp.value.trim() || "-",
+      logExpected: String(q.logVal),
+      logOk,
+      ansEntered: ansInp.value.trim() || "-",
+      ansExpected: String(q.ansVal),
+      ansOk,
+      steps
+    });
+  });
+
+  // Lock all inputs after submit
+  document.querySelectorAll("#quiz input.blank").forEach(inp => inp.disabled = true);
+
+  const scoreOutOf100 = totalMarks > 0 ? Math.round((score / totalMarks) * 100) : 0;
+  const detailsHtml = details.map(q => {
+    const color = q.correct ? "var(--good)" : "var(--bad)";
+    const stepsHtml = q.steps.map(s => `<div><span style="color:var(--muted)">${escapeHtml(s.label)}:</span> ${renderSupHtml(s.value)}</div>`).join("");
+    return `
+      <div style="padding:10px 12px;margin:8px 0;border-left:3px solid ${color};background:#0c1324;border-radius:8px">
+        <div style="display:flex;justify-content:space-between;gap:8px;font-weight:700">
+          <span>Q${q.num}: ${escapeHtml(q.question)}</span>
+          <span style="color:${color}">${q.qScore} / ${q.qTotal}</span>
+        </div>
+        <div style="font-size:13px;line-height:1.65;margin-top:4px">${stepsHtml}</div>
+        <div style="margin-top:8px;color:var(--good)"><strong>Correct total log:</strong> ${escapeHtml(formatLogDisplay(q.logExpected))} &nbsp;|&nbsp; <strong>Final answer:</strong> ${escapeHtml(q.ansExpected)}</div>
+      </div>`;
+  }).join("");
+
+  const completedAt = new Date().toLocaleString();
+  const statusText = autoTimeUp ? "Time Up (Auto-Submitted)" : "Submitted";
+  document.getElementById("summary-content").innerHTML = `
+    <div><strong>Student:</strong> ${escapeHtml(studentInfo.name)}</div>
+    <div><strong>Status:</strong> ${statusText}</div>
+    <div><strong>Time Taken:</strong> ${usedMin}m ${usedSec}s / 60m</div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:12px 0">
+    ${detailsHtml}
+    <div style="font-size:22px;margin-top:14px;padding:12px 14px;border-radius:10px;background:#0c1324;border:1px solid var(--accent);display:flex;justify-content:space-between;align-items:center">
+      <strong>Overall Score (out of 100)</strong>
+      <strong style="color:var(--good)">${scoreOutOf100} / 100 (${scoreOutOf100}%)</strong>
+    </div>
+    <div class="note">Question marks are counted per blank, then scaled to 100.</div>
+  `;
+
+  const answerCards = details.map(q => `
+    <article class="pdf-answer-card">
+      <div class="pdf-answer-head"><span>Question ${q.num}</span><span>${q.qScore} / ${q.qTotal} marks</span></div>
+      <div class="pdf-question">${escapeHtml(q.question)}</div>
+      <div class="pdf-answer-row"><span>Correct total log</span><strong>${escapeHtml(formatLogDisplay(q.logExpected))}</strong></div>
+      <div class="pdf-answer-row"><span>Correct final answer</span><strong>${escapeHtml(q.ansExpected)}</strong></div>
+    </article>
+  `).join("");
+  document.getElementById("print-report").innerHTML = `
+    <div class="pdf-header">
+      <div class="pdf-kicker">O/L Mathematics • Logarithms</div>
+      <h1>Answer Report</h1>
+      <p>Submitted ${escapeHtml(completedAt)}</p>
+    </div>
+    <div class="pdf-meta">
+      <div class="pdf-meta-item"><span>Student</span><strong>${escapeHtml(studentInfo.name)}</strong></div>
+      <div class="pdf-meta-item"><span>Submission status</span><strong>${statusText}</strong></div>
+      <div class="pdf-meta-item"><span>Time taken</span><strong>${usedMin}m ${usedSec}s / 60m</strong></div>
+      <div class="pdf-meta-item"><span>Overall score</span><strong>${scoreOutOf100} / 100 (${scoreOutOf100}%)</strong></div>
+    </div>
+    <h2>Correct Answers</h2>
+    <div>${answerCards}</div>
+    <div class="pdf-footer">Correct logarithms and final answers are shown for review. Each question’s mark is shown out of its available working marks.</div>
+  `;
+
+  saveResultToTeacher({
+    studentName: studentInfo.name,
+    status: statusText,
+    elapsedSeconds: EXAM_SECONDS - timeLeft,
+    scoreOutOf100,
+    rawScore: score,
+    rawTotal: totalMarks,
+    questions: details.map(q => ({ num: q.num, score: q.qScore, total: q.qTotal }))
+  });
+
+  document.getElementById("result-screen").classList.remove("hidden");
+  document.getElementById("result-screen").scrollIntoView({ behavior: "smooth" });
+}
+
+function saveResultToTeacher(result) {
+  const status = document.getElementById("upload-status");
+  if (!RESULTS_ENDPOINT) {
+    status.textContent = "Teacher-sheet saving is not configured yet. Save this PDF and send it to your teacher.";
+    return;
+  }
+
+  status.textContent = "Sending your score to the teacher sheet...";
+  fetch(RESULTS_ENDPOINT, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: new URLSearchParams({ payload: JSON.stringify(result) })
+  }).then(() => {
+    status.textContent = "Result sent. This page cannot verify the sheet received it, so save the PDF as a backup.";
+  }).catch(error => {
+    console.error("Could not send exam result to the teacher sheet.", error);
+    status.textContent = "Could not send the result. Save the PDF and send it to your teacher.";
+  });
+}
+
+function resetExam() {
+  clearInterval(timerId);
+  examSubmitted = false;
+  document.getElementById("exam-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("start-screen").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
