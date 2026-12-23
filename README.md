@@ -35,7 +35,7 @@ Upload the linked HTML file too. Sections with no resources automatically show â
 4. In the repository, open **Settings â†’ Pages**. Set the source to the branch you use (usually `main`) and the repository root (`/`), then save.
 5. Wait for GitHub Pages to publish, then open your site URL and check the grade links and the Logarithms exam.
 
-For the existing site, the homepage URL remains `https://wmdeneth.github.io/ol-logarithms-exam/`.
+The homepage URL is `https://wmdeneth.github.io/dlm_ed_ol/`.
 
 ## Run locally
 
