@@ -602,8 +602,9 @@
       <label for="durationSelect">කාලය තෝරන්න:</label>
       <select id="durationSelect">
         <option value="30">මිනිත්තු 30</option>
-        <option value="45" selected>මිනිත්තු 45</option>
+        <option value="45">මිනිත්තු 45</option>
         <option value="60">මිනිත්තු 60 (පැය 1)</option>
+        <option value="70" selected>මිනිත්තු 70 (පැය 1 මිනිත්තු 10)</option>
         <option value="90">මිනිත්තු 90</option>
       </select>
     </div>
@@ -622,7 +623,7 @@
       <div class="toolbar">
         <div class="toolbar-top">
           <div class="stats">
-            <span class="badge timer" id="timerBadge">⏱ 45:00</span>
+            <span class="badge timer" id="timerBadge">⏱ 70:00</span>
             <span class="badge" id="answeredCount">පිළිතුරු: 0 / 45</span>
             <span class="badge score" id="scoreBadge" style="display:none;">ලකුණු: 0 / 45</span>
           </div>
@@ -759,7 +760,7 @@
     let resultSubmitted = false;
 
     let timerInterval = null;
-    let remainingSeconds = 45 * 60;
+    let remainingSeconds = 70 * 60;
 
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
@@ -803,7 +804,7 @@
       resultSubmitted = false;
       document.getElementById('sheetStatus').textContent = "";
 
-      const mins = parseInt(document.getElementById('durationSelect').value, 10) || 45;
+      const mins = parseInt(document.getElementById('durationSelect').value, 10) || 70;
       remainingSeconds = mins * 60;
       document.getElementById('startScreen').style.display = 'none';
       document.getElementById('quizLayout').classList.add('active');
