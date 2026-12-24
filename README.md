@@ -7,6 +7,7 @@ A mobile-friendly, static Maths learning site for Sri Lankan students. It uses o
 - `index.html` — home page and grade navigation
 - `style.css` — site styles
 - `script.js` — grade, section, and learning-resource data
+- `grade11_indices_logarithms_revision_45.html` — Grade 11 Indices and Logarithms revision with 45 worked questions
 - `ol_logarithms_blanks-v4.html` — existing O/L Logarithms timed exam
 - `logarithm-exam-practice.html` — step-by-step Logarithms practice with 4 questions
 - `grade11_indices_logarithms_mcq-v2.html` — Grade 11 Indices and Logarithms MCQ paper (45 questions)

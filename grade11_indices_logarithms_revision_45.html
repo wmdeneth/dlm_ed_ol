@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11 ශ්‍රේණිය – දර්ශක හා ලඝුගණක | ආදර්ශ ප්‍රශ්න සහ පියවරෙන් පියවර විසඳුම් (45)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-inner: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --border: #334155;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --accent: #f59e0b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b1120 0%, #1d4ed8 100%);
+      padding: 28px 20px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.96rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .formula-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .formula-box h3 {
+      margin: 0 0 10px;
+      color: #fbbf24;
+      font-size: 1.02rem;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .formula-item {
+      background: var(--card-inner);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab {
+      font-family: inherit;
+      cursor: pointer;
+      padding: 5px 11px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+      background: var(--card-inner);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      transition: 0.15s;
+    }
+
+    .tab.active, .tab:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .print-btn {
+      font-family: inherit;
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--success);
+      color: #052e16;
+      font-weight: 700;
+      border: none;
+      font-size: 0.86rem;
+    }
+
+    .section-header {
+      margin: 26px 0 12px;
+      padding: 12px 16px;
+      background: rgba(59, 130, 246, 0.15);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 700;
+      color: #93c5fd;
+      font-size: 1.05rem;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .q-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: #60a5fa;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.94rem;
+      flex-shrink: 0;
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .sol-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.96rem;
+    }
+
+    .sol-label {
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .steps {
+      margin: 4px 0 8px;
+      padding-left: 18px;
+      color: #cbd5e1;
+    }
+
+    .steps li {
+      margin-bottom: 4px;
+    }
+
+    .final-ans {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 14px;
+      background: var(--success-bg);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 30px;
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      header { background: none; color: #000; border-bottom: 2px solid #000; }
+      header h1, header p { color: #000; }
+      .toolbar { display: none; }
+      .formula-box, .q-card, .sol-box, .formula-item {
+        background: #fff;
+        color: #000;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+      .q-text, .steps, .sol-label, .section-header, .final-ans { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>11 ශ්‍රේණිය – දර්ශක හා ලඝුගණක</h1>
+    <p>විභාගයට පෙර බලාගැනීම සඳහා ආදර්ශ ප්‍රශ්න 45 සහ පියවරෙන් පියවර විසඳුම් (Revision Guide)</p>
+  </header>
+
+  <div class="container">
+    <div class="formula-box">
+      <h3>📌 මතක තබාගත යුතු ප්‍රධාන දර්ශක හා ලඝුගණක නීති</h3>
+      <div class="formula-grid">
+        <div class="formula-item">\(a^m \times a^n = a^{m+n}\)</div>
+        <div class="formula-item">\(\dfrac{a^m}{a^n} = a^{m-n}\)</div>
+        <div class="formula-item">\((a^m)^n = a^{mn}\)</div>
+        <div class="formula-item">\(a^0 = 1 \quad (a \neq 0)\)</div>
+        <div class="formula-item">\(a^{-n} = \dfrac{1}{a^n}\)</div>
+        <div class="formula-item">\(a^{\frac{m}{n}} = (\sqrt[n]{a})^m\)</div>
+        <div class="formula-item">\(\left(\dfrac{a}{b}\right)^{-n} = \left(\dfrac{b}{a}\right)^n\)</div>
+        <div class="formula-item">\(\lg a + \lg b = \lg(ab)\)</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab active" onclick="filterSection('ALL', this)">සියල්ල (45)</button>
+        <button class="tab" onclick="filterSection('A', this)">කොටස A (1–8)</button>
+        <button class="tab" onclick="filterSection('B', this)">කොටස B (9–15)</button>
+        <button class="tab" onclick="filterSection('C', this)">කොටස C (16–29)</button>
+        <button class="tab" onclick="filterSection('D', this)">කොටස D (30)</button>
+        <button class="tab" onclick="filterSection('E', this)">කොටස E (31–35)</button>
+        <button class="tab" onclick="filterSection('F', this)">කොටස F (36–40)</button>
+        <button class="tab" onclick="filterSection('G', this)">කොටස G (41–45)</button>
+      </div>
+      <button class="print-btn" onclick="window.print()">🖨 Print / PDF</button>
+    </div>
+
+    <div id="contentContainer"></div>
+
+    <footer>
+      11 ශ්‍රේණිය ගණිතය – දර්ශක හා ලඝුගණක ආදර්ශ විසඳුම් පත්‍රිකාව (විභාගයට පෙර පුනරීක්ෂණය සඳහා).
+    </footer>
+  </div>
+
+  <script>
+    const sections = {
+      A: "කොටස A – දර්ශක නීති භාවිතයෙන් සංඛ්‍යාත්මක ගණනය කිරීම් (1–8)",
+      B: "කොටස B – වීජීය දර්ශක සහ ප්‍රකාශන සුළු කිරීම (9–15)",
+      C: "කොටස C – ඍණ හා භාගීය දර්ශක සහ සරල සමීකරණ (16–29)",
+      D: "කොටස D – ලඝුගණක සංකීර්ණ ගණනය කිරීම (30)",
+      E: "කොටස E – භාගීය හා සෘණ දර්ශක මිශ්‍ර ගැටලු (31–35)",
+      F: "කොටස F – අභියෝගාත්මක වීජීය දර්ශක ප්‍රකාශන (36–40)",
+      G: "කොටස G – පාද සමාන කර විසඳන දර්ශක සමීකරණ (41–45)"
+    };
+
+    const items = [
+      // Section A
+      { id: 1, sec: 'A', q: "\\(\\dfrac{2^6\\times2^2}{2^5}\\) හි අගය සොයන්න.", steps: ["පාද සමාන නිසා ලවයේ දර්ශක එකතු කරන්න: \\(2^{6+2} = 2^8\\)", "බෙදීමේදී හරයේ දර්ශකය අඩු කරන්න: \\(\\dfrac{2^8}{2^5} = 2^{8-5} = 2^3\\)", "\\(2^3 = 2\\times2\\times2 = 8\\)"], ans: "8" },
+      { id: 2, sec: 'A', q: "\\(\\dfrac{(3^3)^2}{3^3}\\) හි අගය සොයන්න.", steps: ["බලයක බලය ගුණ කරන්න: \\((3^3)^2 = 3^{3\\times2} = 3^6\\)", "බෙදීමේදී දර්ශක අඩු කරන්න: \\(3^{6-3} = 3^3\\)", "\\(3^3 = 27\\)"], ans: "27" },
+      { id: 3, sec: 'A', q: "\\(\\dfrac{5^{-3}\\times5^6}{5^2}\\) හි අගය සොයන්න.", steps: ["ලවය සුළු කරන්න: \\(5^{-3+6} = 5^3\\)", "හරයෙන් බෙදන්න: \\(5^{3-2} = 5^1\\)"], ans: "5" },
+      { id: 4, sec: 'A', q: "\\((2^4)^2\\times2^{-5}\\) හි අගය සොයන්න.", steps: ["බලයක බලය: \\((2^4)^2 = 2^8\\)", "ගුණ කිරීමේදී දර්ශක එකතු කරන්න: \\(2^{8+(-5)} = 2^3\\)", "\\(2^3 = 8\\)"], ans: "8" },
+      { id: 5, sec: 'A', q: "\\(\\dfrac{4^4\\times4^{-1}}{4^2}\\) හි අගය සොයන්න.", steps: ["සියල්ලම එකම පාදය 4 නිසා: \\(4^{4+(-1)-2}\\)", "\\(4^{3-2} = 4^1\\)"], ans: "4" },
+      { id: 6, sec: 'A', q: "\\(\\dfrac{8^2\\times2^{-3}}{2^1}\\) හි අගය සොයන්න.", steps: ["8 යනු \\(2^3\\) ලෙස ලියන්න: \\((2^3)^2 = 2^6\\)", "\\(\\dfrac{2^6\\times2^{-3}}{2^1} = 2^{6-3-1} = 2^2\\)", "\\(2^2 = 4\\)"], ans: "4" },
+      { id: 7, sec: 'A', q: "\\(\\dfrac{(3^2)^2\\times9^1}{3^3}\\) හි අගය සොයන්න.", steps: ["\\((3^2)^2 = 3^4\\) සහ \\(9 = 3^2\\)", "\\(\\dfrac{3^4\\times3^2}{3^3} = 3^{4+2-3} = 3^3\\)", "\\(3^3 = 27\\)"], ans: "27" },
+      { id: 8, sec: 'A', q: "\\(\\dfrac{2^5\\times4^3}{8^2}\\) හි අගය සොයන්න.", steps: ["පාදය 2 ලෙස ලියන්න: \\(4^3 = (2^2)^3 = 2^6\\), \\(8^2 = (2^3)^2 = 2^6\\)", "\\(\\dfrac{2^5\\times2^6}{2^6} = 2^{5+6-6} = 2^5\\)", "\\(2^5 = 32\\)"], ans: "32" },
+
+      // Section B
+      { id: 9, sec: 'B', q: "\\((m^4\\times m^{-1})^2\\) සුළු කරන්න.", steps: ["වරහන ඇතුළත සුළු කරන්න: \\(m^{4-1} = m^3\\)", "පිටත බලයෙන් ගුණ කරන්න: \\((m^3)^2 = m^{3\\times2}\\)"], ans: "\\(m^6\\)" },
+      { id: 10, sec: 'B', q: "\\(\\dfrac{y^7\\times y^{-3}}{y^2}\\) සුළු කරන්න.", steps: ["ලවය: \\(y^{7-3} = y^4\\)", "හරයෙන් බෙදන්න: \\(y^{4-2} = y^2\\)"], ans: "\\(y^2\\)" },
+      { id: 11, sec: 'B', q: "\\(\\dfrac{(2b^3)^3}{4b^2}\\) සුළු කරන්න.", steps: ["ලවය ප්‍රසාරණය කරන්න: \\(2^3 b^{3\\times3} = 8b^9\\)", "සංඛ්‍යා සහ වීජීය පද වෙන වෙනම බෙදන්න: \\(\\dfrac{8}{4}\\times b^{9-2}\\)"], ans: "\\(2b^7\\)" },
+      { id: 12, sec: 'B', q: "\\(4p^{-3}q^4\\times2p^5q^{-2}\\) ධන දර්ශක භාවිතයෙන් ලියන්න.", steps: ["සංඛ්‍යා ගුණ කරන්න: \\(4\\times2 = 8\\)", "p හි දර්ශක: \\(p^{-3+5} = p^2\\)", "q හි දර්ශක: \\(q^{4-2} = q^2\\)"], ans: "\\(8p^2q^2\\)" },
+      { id: 13, sec: 'B', q: "\\(\\dfrac{x^3y^{-2}\\times x^2y^1}{x^{-1}y^3}\\) ධන දර්ශක භාවිතයෙන් ලියන්න.", steps: ["ලවය: \\(x^{3+2}y^{-2+1} = x^5y^{-1}\\)", "බෙදන්න: \\(x^{5-(-1)}y^{-1-3} = x^6y^{-4}\\)", "ඍණ දර්ශකය හරයට ගෙන යන්න: \\(\\dfrac{x^6}{y^4}\\)"], ans: "\\(\\dfrac{x^6}{y^4}\\)" },
+      { id: 14, sec: 'B', q: "\\(\\dfrac{(3a^2b^4)^2}{9ab^5}\\) සුළු කරන්න.", steps: ["ලවය: \\(9a^4b^8\\)", "බෙදන්න: \\(\\dfrac{9}{9}\\times a^{4-1}\\times b^{8-5}\\)"], ans: "\\(a^3b^3\\)" },
+      { id: 15, sec: 'B', q: "\\(\\dfrac{(x^3y^2)^3}{x^5y^4}\\) සුළු කරන්න.", steps: ["ලවය: \\(x^9y^6\\)", "බෙදන්න: \\(x^{9-5}y^{6-4}\\)"], ans: "\\(x^4y^2\\)" },
+
+      // Section C
+      { id: 16, sec: 'C', q: "\\(8^{\\frac{2}{3}}\\) හි අගය සොයන්න.", steps: ["8 යනු \\(2^3\\) ලෙස ලියන්න.", "\\((2^3)^{\\frac{2}{3}} = 2^{3\\times\\frac{2}{3}} = 2^2 = 4\\)"], ans: "4" },
+      { id: 17, sec: 'C', q: "\\(81^{\\frac{3}{4}}\\) හි අගය සොයන්න.", steps: ["81 යනු \\(3^4\\) ලෙස ලියන්න.", "\\((3^4)^{\\frac{3}{4}} = 3^3 = 27\\)"], ans: "27" },
+      { id: 18, sec: 'C', q: "\\(64^{-\\frac{2}{3}}\\) හි අගය සොයන්න.", steps: ["64 යනු \\(4^3\\) ලෙස ලියන්න.", "\\((4^3)^{-\\frac{2}{3}} = 4^{-2} = \\dfrac{1}{4^2} = \\dfrac{1}{16}\\)"], ans: "\\(\\dfrac{1}{16}\\)" },
+      { id: 19, sec: 'C', q: "\\(\\sqrt[3]{\\dfrac{27}{343}}\\) හි අගය සොයන්න.", steps: ["\\(\\sqrt[3]{27} = 3\\) සහ \\(\\sqrt[3]{343} = 7\\)", "එබැවින් \\(\\dfrac{3}{7}\\)"], ans: "\\(\\dfrac{3}{7}\\)" },
+      { id: 20, sec: 'C', q: "\\((\\sqrt[3]{y})^4\\) දර්ශක ආකාරයෙන් ලියන්න.", steps: ["ඝන මූලය යනු \\(\\frac{1}{3}\\) බලයයි: \\((y^{\\frac{1}{3}})^4\\)", "බල ගුණ කරන්න: \\(y^{\\frac{4}{3}}\\)"], ans: "\\(y^{\\frac{4}{3}}\\)" },
+      { id: 21, sec: 'C', q: "\\((\\sqrt{x})^{-\\frac{1}{3}}\\) ධන දර්ශක භාවිතයෙන් ලියන්න.", steps: ["\\((x^{\\frac{1}{2}})^{-\\frac{1}{3}} = x^{-\\frac{1}{6}}\\)", "ධන දර්ශකයෙන්: \\(\\dfrac{1}{x^{\\frac{1}{6}}}\\)"], ans: "\\(\\dfrac{1}{x^{\\frac{1}{6}}}\\)" },
+      { id: 22, sec: 'C', q: "\\(\\left(\\dfrac{1}{25}\\right)^{-\\frac{1}{2}}\\) හි අගය සොයන්න.", steps: ["ඍණ දර්ශකය නිසා භාගය උඩුයටිකුරු කරන්න: \\(25^{\\frac{1}{2}}\\)", "\\(\\sqrt{25} = 5\\)"], ans: "5" },
+      { id: 23, sec: 'C', q: "\\(3^x = 81\\) නම් \\(x\\) සොයන්න.", steps: ["81 යනු \\(3^4\\) ලෙස ලියන්න: \\(3^x = 3^4\\)", "පාද සමාන නිසා දර්ශක සමාන කරන්න."], ans: "\\(x = 4\\)" },
+      { id: 24, sec: 'C', q: "\\(2^{3x-1} = 32\\) නම් \\(x\\) සොයන්න.", steps: ["\\(32 = 2^5 \\Rightarrow 2^{3x-1} = 2^5\\)", "\\(3x - 1 = 5 \\Rightarrow 3x = 6 \\Rightarrow x = 2\\)"], ans: "\\(x = 2\\)" },
+      { id: 25, sec: 'C', q: "\\(4^{x+1} = \\dfrac{1}{16}\\) නම් \\(x\\) සොයන්න.", steps: ["\\(\\dfrac{1}{16} = \\dfrac{1}{4^2} = 4^{-2}\\)", "\\(x + 1 = -2 \\Rightarrow x = -3\\)"], ans: "\\(x = -3\\)" },
+      { id: 26, sec: 'C', q: "\\(9^x = 27\\) නම් \\(x\\) සොයන්න.", steps: ["දෙපැත්තම 3 පාදයෙන් ලියන්න: \\((3^2)^x = 3^3\\)", "\\(2x = 3 \\Rightarrow x = \\dfrac{3}{2}\\)"], ans: "\\(x = \\dfrac{3}{2}\\)" },
+      { id: 27, sec: 'C', q: "\\(4^{x+2} = 8^{x-1}\\) නම් \\(x\\) සොයන්න.", steps: ["පාදය 2 ලෙස ලියන්න: \\(2^{2(x+2)} = 2^{3(x-1)}\\)", "\\(2x + 4 = 3x - 3 \\Rightarrow x = 7\\)"], ans: "\\(x = 7\\)" },
+      { id: 28, sec: 'C', q: "\\(27^x = 9^{x+1}\\) නම් \\(x\\) සොයන්න.", steps: ["පාදය 3 ලෙස ලියන්න: \\(3^{3x} = 3^{2(x+1)}\\)", "\\(3x = 2x + 2 \\Rightarrow x = 2\\)"], ans: "\\(x = 2\\)" },
+      { id: 29, sec: 'C', q: "\\(3^{x+1} + 3^x = 36\\) නම් \\(x\\) සොයන්න.", steps: ["\\(3^x\\) පොදු සාධකයක් ලෙස ගන්න: \\(3^x(3^1 + 1) = 36\\)", "\\(3^x(4) = 36 \\Rightarrow 3^x = 9 = 3^2\\)", "\\(x = 2\\)"], ans: "\\(x = 2\\)" },
+
+      // Section D
+      { id: 30, sec: 'D', q: "පහත ප්‍රකාශනයේ අගය සොයන්න: \\(\\lg\\dfrac{1}{125} + 3\\lg 5 + \\lg 100\\)", steps: ["\\(3\\lg 5 = \\lg 5^3 = \\lg 125\\)", "එකතු කිරීමේදී ගුණ කරන්න: \\(\\lg\\left(\\dfrac{1}{125}\\times 125\\times 100\\right) = \\lg 100\\)", "\\(\\lg 100 = \\lg 10^2 = 2\\)"], ans: "2" },
+
+      // Section E
+      { id: 31, sec: 'E', q: "\\(\\left(\\dfrac{27}{64}\\right)^{-\\frac{2}{3}}\\) හි අගය සොයන්න.", steps: ["ඍණ දර්ශකය ඉවත් කිරීමට උඩුයටිකුරු කරන්න: \\(\\left(\\dfrac{64}{27}\\right)^{\\frac{2}{3}}\\)", "ඝන මූලය ගන්න: \\(\\left(\\dfrac{4}{3}\\right)^2 = \\dfrac{16}{9}\\)"], ans: "\\(\\dfrac{16}{9}\\)" },
+      { id: 32, sec: 'E', q: "\\(\\left(\\dfrac{1}{8}\\right)^{-\\frac{2}{3}}\\times\\left(\\dfrac{16}{9}\\right)^{\\frac{1}{2}}\\) හි අගය සොයන්න.", steps: ["\\(\\left(\\dfrac{1}{8}\\right)^{-\\frac{2}{3}} = 8^{\\frac{2}{3}} = 2^2 = 4\\)", "\\(\\left(\\dfrac{16}{9}\\right)^{\\frac{1}{2}} = \\dfrac{\\sqrt{16}}{\\sqrt{9}} = \\dfrac{4}{3}\\)", "ගුණ කරන්න: \\(4\\times\\dfrac{4}{3} = \\dfrac{16}{3}\\)"], ans: "\\(\\dfrac{16}{3}\\)" },
+      { id: 33, sec: 'E', q: "\\(\\sqrt[3]{\\dfrac{27a^9}{8b^6}}\\) සරල කරන්න.", steps: ["\\(\\sqrt[3]{27} = 3\\), \\(\\sqrt[3]{8} = 2\\)", "වීජීය දර්ශක 3න් බෙදන්න: \\(a^{9/3} = a^3\\), \\(b^{6/3} = b^2\\)"], ans: "\\(\\dfrac{3a^3}{2b^2}\\)" },
+      { id: 34, sec: 'E', q: "\\(\\sqrt{x^{-1}}\\div\\sqrt[3]{x^2}\\) ධන දර්ශකවලින් ලියන්න.", steps: ["දර්ශක ආකාරයෙන්: \\(x^{-\\frac{1}{2}}\\div x^{\\frac{2}{3}}\\)", "දර්ශක අඩු කරන්න: \\(x^{-\\frac{3}{6}-\\frac{4}{6}} = x^{-\\frac{7}{6}}\\)", "ධන දර්ශකයෙන්: \\(\\dfrac{1}{x^{\\frac{7}{6}}}\\)"], ans: "\\(\\dfrac{1}{x^{\\frac{7}{6}}}\\)" },
+      { id: 35, sec: 'E', q: "\\((a^{\\frac{1}{2}} - a^{-\\frac{1}{2}})(a^{\\frac{1}{2}} + a^{-\\frac{1}{2}})\\) සරල කරන්න.", steps: ["වර්ග දෙකක අන්තරය: \\((p-q)(p+q) = p^2 - q^2\\)", "\\((a^{\\frac{1}{2}})^2 - (a^{-\\frac{1}{2}})^2 = a^1 - a^{-1}\\)"], ans: "\\(a - \\dfrac{1}{a}\\)" },
+
+      // Section F
+      { id: 36, sec: 'F', q: "\\(\\dfrac{(x^{\\frac{2}{3}}y^{-\\frac{1}{2}})^3}{x^{-1}y^{\\frac{1}{2}}}\\) සරල කරන්න.", steps: ["ලවය: \\(x^2 y^{-\\frac{3}{2}}\\)", "x සඳහා: \\(x^{2-(-1)} = x^3\\)", "y සඳහා: \\(y^{-\\frac{3}{2}-\\frac{1}{2}} = y^{-2} = \\dfrac{1}{y^2}\\)"], ans: "\\(\\dfrac{x^3}{y^2}\\)" },
+      { id: 37, sec: 'F', q: "\\(\\dfrac{(\\sqrt{a})^{-3}}{\\sqrt[4]{a^{-2}}}\\) ධන දර්ශකවලින් ලියන්න.", steps: ["ලවය: \\(a^{-\\frac{3}{2}}\\), හරය: \\(a^{-\\frac{2}{4}} = a^{-\\frac{1}{2}}\\)", "බෙදීම: \\(a^{-\\frac{3}{2}-(-\\frac{1}{2})} = a^{-1}\\)"], ans: "\\(\\dfrac{1}{a}\\)" },
+      { id: 38, sec: 'F', q: "\\(\\dfrac{\\sqrt[3]{125x^{\\frac{3}{2}}}}{x^2}\\) සරල කරන්න.", steps: ["\\(\\sqrt[3]{125} = 5\\), \\((x^{\\frac{3}{2}})^{\\frac{1}{3}} = x^{\\frac{1}{2}}\\)", "\\(\\dfrac{5x^{\\frac{1}{2}}}{x^2} = 5x^{\\frac{1}{2}-2} = 5x^{-\\frac{3}{2}}\\)"], ans: "\\(\\dfrac{5}{x^{\\frac{3}{2}}}\\)" },
+      { id: 39, sec: 'F', q: "\\(\\left\\{(\\sqrt[3]{b^2})^{-3}\\right\\}^{-\\frac{1}{2}}\\) සරල කරන්න.", steps: ["ඇතුළත සිට පිටතට දර්ශක ගුණ කරන්න.", "\\(b^{\\frac{2}{3} \\times (-3) \\times (-\\frac{1}{2})} = b^1 = b\\)"], ans: "\\(b\\)" },
+      { id: 40, sec: 'F', q: "\\(\\left(\\dfrac{a^2 b^{-1}}{\\sqrt{a^2}}\\right)^{-2}\\) සරල කරන්න.", steps: ["\\(\\sqrt{a^2} = a\\) නිසා වරහන ඇතුළත: \\(\\dfrac{a^2 b^{-1}}{a} = ab^{-1}\\)", "පිටත බලයෙන් ගුණ කරන්න: \\((ab^{-1})^{-2} = a^{-2}b^2\\)"], ans: "\\(\\dfrac{b^2}{a^2}\\)" },
+
+      // Section G
+      { id: 41, sec: 'G', q: "\\(2\\times 4^{2x-1} = 8^x\\) නම් \\(x\\) සොයන්න.", steps: ["සියල්ල පාදය 2 න් ලියන්න: \\(2^1\\times 2^{2(2x-1)} = 2^{3x}\\)", "\\(1 + 4x - 2 = 3x \\Rightarrow 4x - 1 = 3x\\)", "\\(x = 1\\)"], ans: "\\(x = 1\\)" },
+      { id: 42, sec: 'G', q: "\\(5^{2x}\\times 25^{x-1} = 125^2\\) නම් \\(x\\) සොයන්න.", steps: ["පාදය 5 න් ලියන්න: \\(5^{2x}\\times 5^{2(x-1)} = 5^{3\\times2}\\)", "\\(2x + 2x - 2 = 6 \\Rightarrow 4x = 8\\)", "\\(x = 2\\)"], ans: "\\(x = 2\\)" },
+      { id: 43, sec: 'G', q: "\\(3\\times 9^{x+1} = 27^2\\) නම් \\(x\\) සොයන්න.", steps: ["පාදය 3 න් ලියන්න: \\(3^1\\times 3^{2(x+1)} = 3^6\\)", "\\(1 + 2x + 2 = 6 \\Rightarrow 2x = 3\\)", "\\(x = \\dfrac{3}{2}\\)"], ans: "\\(x = \\dfrac{3}{2}\\)" },
+      { id: 44, sec: 'G', q: "\\(16\\times 2^{x-2} = 4^{x-1}\\) නම් \\(x\\) සොයන්න.", steps: ["පාදය 2 න් ලියන්න: \\(2^4\\times 2^{x-2} = 2^{2(x-1)}\\)", "\\(4 + x - 2 = 2x - 2 \\Rightarrow x + 2 = 2x - 2\\)", "\\(x = 4\\)"], ans: "\\(x = 4\\)" },
+      { id: 45, sec: 'G', q: "\\(3^x\\times 9^x = 243\\) නම් \\(x\\) සොයන්න.", steps: ["පාදය 3 න් ලියන්න: \\(3^x\\times 3^{2x} = 3^5\\)", "\\(3x = 5 \\Rightarrow x = \\dfrac{5}{3}\\)"], ans: "\\(x = \\dfrac{5}{3}\\)" }
+    ];
+
+    let currentFilter = 'ALL';
+
+    function render() {
+      const container = document.getElementById('contentContainer');
+      container.innerHTML = '';
+      let lastSec = null;
+
+      items.forEach(item => {
+        if (currentFilter !== 'ALL' && item.sec !== currentFilter) return;
+
+        if (item.sec !== lastSec) {
+          const secDiv = document.createElement('div');
+          secDiv.className = 'section-header';
+          secDiv.textContent = sections[item.sec];
+          container.appendChild(secDiv);
+          lastSec = item.sec;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        const stepsHtml = item.steps.map(s => `<li>${s}</li>`).join('');
+
+        card.innerHTML = `
+          <div class="q-top">
+            <span class="q-num">${item.id}</span>
+            <div class="q-text">${item.q}</div>
+          </div>
+          <div class="sol-box">
+            <span class="sol-label">විසඳුම (පියවරෙන් පියවර):</span>
+            <ul class="steps">${stepsHtml}</ul>
+            <div class="final-ans">පිළිතුර: ${item.ans}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([container]);
+      }
+    }
+
+    function filterSection(sec, btn) {
+      currentFilter = sec;
+      document.querySelectorAll('#filterTabs .tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    render();
+  </script>
+</body>
+</html>

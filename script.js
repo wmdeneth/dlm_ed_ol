@@ -9,7 +9,13 @@ const grades = [
     id: "grade-11",
     label: "Grade 11 (O/L)",
     sections: {
-      Lessons: [],
+      Lessons: [
+        {
+          title: "Indices and Logarithms – Revision (45 Questions)",
+          description: "Grade 11 (O/L) · worked questions with step-by-step solutions",
+          href: "grade11_indices_logarithms_revision_45.html"
+        }
+      ],
       Exams: [
         {
           title: "Test 3 (Grade 11 – Indices and Logarithms | MCQ Paper (1–45))",
