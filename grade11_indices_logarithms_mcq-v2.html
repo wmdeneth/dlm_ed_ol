@@ -538,6 +538,89 @@
     .result-banner.show { display: block; }
     .result-banner h2 { margin: 0 0 8px; color: #15803d; }
 
+    .fixed-time {
+      margin: 18px 0;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    .ctrl:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .result-screen {
+      display: none;
+      max-width: 900px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
+    }
+
+    .result-screen.active { display: block; }
+
+    .result-summary {
+      background: var(--card);
+      border: 2px solid var(--success);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .result-summary h2 {
+      margin: 0 0 8px;
+      color: #15803d;
+    }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .review-card.correct { border-left: 5px solid var(--success); }
+    .review-card.wrong { border-left: 5px solid var(--danger); }
+    .review-card.unanswered { border-left: 5px solid var(--warn); }
+
+    .review-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .review-status.correct { background: var(--success-bg); color: var(--success); }
+    .review-status.wrong { background: var(--danger-bg); color: var(--danger); }
+    .review-status.unanswered { background: var(--warn-bg); color: var(--warn); }
+
+    .review-answer {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .review-actions {
+      text-align: center;
+      margin-top: 18px;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -583,7 +666,7 @@
   <!-- Start Screen -->
   <div id="startScreen" class="start-screen">
     <h2>ප්‍රශ්න පත්‍රය ආරම්භ කිරීමට සූදානම්ද?</h2>
-    <p style="color: var(--muted); margin-top: 0;">ඔබගේ නම ඇතුළත් කර, කාලය තෝරා <strong>Start</strong> බොත්තම ඔබන්න.</p>
+    <p style="color: var(--muted); margin-top: 0;">ඔබගේ නම ඇතුළත් කර <strong>Start</strong> බොත්තම ඔබන්න.</p>
     <div class="start-info">
       <strong>විස්තර:</strong>
       <ul>
@@ -598,16 +681,7 @@
       <input id="studentName" type="text" maxlength="100" autocomplete="name" required>
     </div>
     <p class="sheet-note">ඔබගේ නම සහ ලකුණු Google Spreadsheet හි “Test 3 Results” ටැබයට සුරැකේ.</p>
-    <div class="time-select-wrap">
-      <label for="durationSelect">කාලය තෝරන්න:</label>
-      <select id="durationSelect">
-        <option value="30">මිනිත්තු 30</option>
-        <option value="45">මිනිත්තු 45</option>
-        <option value="60">මිනිත්තු 60 (පැය 1)</option>
-        <option value="70" selected>මිනිත්තු 70 (පැය 1 මිනිත්තු 10)</option>
-        <option value="90">මිනිත්තු 90</option>
-      </select>
-    </div>
+    <p class="fixed-time">⏱ කාලය: පැය 1 මිනිත්තු 10 (70:00)</p>
     <button class="btn-start" onclick="startQuiz()">▶ Start Quiz (ආරම්භ කරන්න)</button>
   </div>
 
@@ -628,7 +702,7 @@
             <span class="badge score" id="scoreBadge" style="display:none;">ලකුණු: 0 / 45</span>
           </div>
           <div class="actions">
-            <button class="ctrl btn-success" onclick="checkAnswers(false)">පිළිතුරු පරීක්ෂා කරන්න</button>
+            <button class="ctrl btn-success" id="submitBtn" onclick="checkAnswers(false)" disabled>Submit / ඉදිරිපත් කරන්න</button>
             <button class="ctrl btn-primary" id="toggleAnsBtn" onclick="toggleAllExplanations()">පිළිතුරු පෙන්වන්න</button>
             <button class="ctrl btn-outline" onclick="resetQuiz()">නැවත ආරම්භ කරන්න</button>
           </div>
@@ -674,6 +748,23 @@
         </div>
       </div>
     </aside>
+  </div>
+
+  <div id="resultScreen" class="result-screen">
+    <div class="result-summary">
+      <h2 id="finalResultTitle">ප්‍රතිඵලය</h2>
+      <p id="finalResultText"></p>
+      <p id="finalSheetStatus" class="sheet-status" aria-live="polite"></p>
+      <div class="result-stats">
+        <span class="badge" id="finalCorrect">නිවැරදි: 0</span>
+        <span class="badge" id="finalWrong">වැරදි: 0</span>
+        <span class="badge" id="finalUnanswered">නොකළ: 0</span>
+      </div>
+    </div>
+    <div id="reviewList" class="review-list"></div>
+    <div class="review-actions">
+      <button class="ctrl btn-outline" onclick="resetQuiz()">නැවත ආරම්භ කරන්න</button>
+    </div>
   </div>
 
   <script>
@@ -804,8 +895,7 @@
       resultSubmitted = false;
       document.getElementById('sheetStatus').textContent = "";
 
-      const mins = parseInt(document.getElementById('durationSelect').value, 10) || 70;
-      remainingSeconds = mins * 60;
+      remainingSeconds = 70 * 60;
       document.getElementById('startScreen').style.display = 'none';
       document.getElementById('quizLayout').classList.add('active');
       renderNavigator();
@@ -973,33 +1063,76 @@
         badge.style.display = 'inline-block';
         badge.textContent = `ලකුණු: ${score} / ${questions.length}`;
       }
+
+      const submitBtn = document.getElementById('submitBtn');
+      if (submitBtn && !checked) {
+        submitBtn.disabled = answered !== questions.length;
+      }
     }
 
     function checkAnswers(isTimeUp) {
+      const answered = Object.keys(userAnswers).length;
+      if (!isTimeUp && answered !== questions.length) {
+        alert(`Submit කිරීමට පෙර සෑම ප්‍රශ්නයටම පිළිතුරු දෙන්න. (${answered}/${questions.length})`);
+        return;
+      }
       checked = true;
       clearInterval(timerInterval);
       let score = 0;
+      let wrong = 0;
+      let unanswered = 0;
       questions.forEach(q => {
-        if (userAnswers[q.id] === q.ans) score++;
+        if (userAnswers[q.id] === undefined) unanswered++;
+        else if (userAnswers[q.id] === q.ans) score++;
+        else wrong++;
       });
       const pct = Math.round((score / questions.length) * 100);
-      const banner = document.getElementById('resultBanner');
-      banner.classList.add('show');
       const prefix = isTimeUp ? "කාලය අවසන්! " : "";
-      document.getElementById('resultTitle').textContent = `${prefix}ඔබේ ලකුණු: ${score} / ${questions.length} (${pct}%)`;
-      document.getElementById('resultText').textContent =
+      document.getElementById('finalResultTitle').textContent = `${prefix}ඔබේ ලකුණු: ${score} / ${questions.length} (${pct}%)`;
+      document.getElementById('finalResultText').textContent =
         pct >= 75 ? "විශිෂ්ටයි! දර්ශක සහ ලඝුගණක පිළිබඳ ඔබේ දැනුම ඉතා හොඳයි." :
         pct >= 50 ? "හොඳයි! වැරදුණු ප්‍රශ්නවල විසඳුම් නැවත පරීක්ෂා කරන්න." :
         "තවත් පුහුණු වන්න. පහත දැක්වෙන පියවරෙන් පියවර විසඳුම් හොඳින් අධ්‍යයනය කරන්න.";
+      document.getElementById('finalCorrect').textContent = `නිවැරදි: ${score}`;
+      document.getElementById('finalWrong').textContent = `වැරදි: ${wrong}`;
+      document.getElementById('finalUnanswered').textContent = `නොකළ: ${unanswered}`;
+      renderReview();
       saveResultToSheet(score);
-      renderQuiz();
+      document.getElementById('quizLayout').classList.remove('active');
+      document.getElementById('resultScreen').classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReview() {
+      const letters = ['A', 'B', 'C', 'D'];
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+      questions.forEach(q => {
+        const userChoice = userAnswers[q.id];
+        const isCorrect = userChoice === q.ans;
+        const isUnanswered = userChoice === undefined;
+        const card = document.createElement('div');
+        card.className = `review-card ${isUnanswered ? 'unanswered' : (isCorrect ? 'correct' : 'wrong')}`;
+        card.innerHTML = `
+          <span class="review-status ${isUnanswered ? 'unanswered' : (isCorrect ? 'correct' : 'wrong')}">
+            ${isUnanswered ? 'නොකළ' : (isCorrect ? 'නිවැරදි' : 'වැරදි')}
+          </span>
+          <div><strong>ප්‍රශ්නය ${q.id}:</strong> ${q.q}</div>
+          <p class="review-answer">${isUnanswered ? 'ඔබ පිළිතුරක් දෙනු නොලැබුණි.' : `ඔබේ පිළිතුර: ${letters[userChoice]}. ${q.opts[userChoice]}`}</p>
+          <p class="review-answer"><strong>නිවැරදි පිළිතුර:</strong> ${letters[q.ans]}. ${q.opts[q.ans]}</p>
+          <p class="review-answer">${q.exp}</p>
+        `;
+        reviewList.appendChild(card);
+      });
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([reviewList]);
+      }
     }
 
     function saveResultToSheet(score) {
       if (resultSubmitted) return;
       resultSubmitted = true;
-      const status = document.getElementById('sheetStatus');
+      const status = document.getElementById('finalSheetStatus');
       status.textContent = "ලකුණු Spreadsheet එකට යවමින්...";
       const payload = {
         exam: "test-3",
@@ -1049,7 +1182,9 @@
       document.getElementById('toggleAnsBtn').textContent = "පිළිතුරු පෙන්වන්න";
       document.getElementById('scoreBadge').style.display = 'none';
       document.getElementById('resultBanner').classList.remove('show');
+      document.getElementById('finalSheetStatus').textContent = "";
       document.getElementById('quizLayout').classList.remove('active');
+      document.getElementById('resultScreen').classList.remove('active');
       document.getElementById('startScreen').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
