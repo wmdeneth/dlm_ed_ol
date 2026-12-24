@@ -703,8 +703,6 @@
           </div>
           <div class="actions">
             <button class="ctrl btn-success" id="submitBtn" onclick="checkAnswers(false)" disabled>Submit / ඉදිරිපත් කරන්න</button>
-            <button class="ctrl btn-primary" id="toggleAnsBtn" onclick="toggleAllExplanations()">පිළිතුරු පෙන්වන්න</button>
-            <button class="ctrl btn-outline" onclick="resetQuiz()">නැවත ආරම්භ කරන්න</button>
           </div>
         </div>
 
@@ -1010,6 +1008,7 @@
           radio.name = `q${item.id}`;
           radio.value = idx;
           radio.checked = (userChoice === idx);
+          radio.disabled = checked;
           radio.onchange = () => {
             userAnswers[item.id] = idx;
             activeQId = item.id;
@@ -1078,6 +1077,7 @@
       }
       checked = true;
       clearInterval(timerInterval);
+      document.getElementById('submitBtn').disabled = true;
       let score = 0;
       let wrong = 0;
       let unanswered = 0;
@@ -1155,13 +1155,6 @@
       });
     }
 
-    function toggleAllExplanations() {
-      showExplanations = !showExplanations;
-      document.getElementById('toggleAnsBtn').textContent =
-        showExplanations ? "පිළිතුරු සඟවන්න" : "පිළිතුරු පෙන්වන්න";
-      renderQuiz();
-    }
-
     function filterSection(sec, btn) {
       currentFilter = sec;
       document.querySelectorAll('#filterTabs .tab').forEach(t => t.classList.remove('active'));
@@ -1179,7 +1172,6 @@
       resultSubmitted = false;
       document.getElementById('studentName').value = "";
       document.getElementById('sheetStatus').textContent = "";
-      document.getElementById('toggleAnsBtn').textContent = "පිළිතුරු පෙන්වන්න";
       document.getElementById('scoreBadge').style.display = 'none';
       document.getElementById('resultBanner').classList.remove('show');
       document.getElementById('finalSheetStatus').textContent = "";
