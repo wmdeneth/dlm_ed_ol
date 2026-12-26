@@ -236,20 +236,31 @@ document.querySelectorAll(".admin-tab").forEach((tab) => {
   tab.addEventListener("click", () => {
     document.querySelectorAll(".admin-tab").forEach((item) => item.classList.remove("active"));
     tab.classList.add("active");
-    const uploadMode = tab.dataset.mode === "upload";
-    const linkMode = tab.dataset.mode === "link";
-    const manageMode = tab.dataset.mode === "manage";
-    document.getElementById("admin-mode").value = tab.dataset.mode;
+    const mode = tab.dataset.mode;
+    const uploadMode = mode === "upload";
+    const linkMode = mode === "link";
+    const manageMode = mode === "manage";
+
+    document.getElementById("admin-mode").value = mode;
     document.getElementById("upload-field").hidden = !uploadMode;
     document.getElementById("link-field").hidden = !linkMode;
     document.getElementById("manage-field").hidden = !manageMode;
     document.querySelector(".admin-field-grid").hidden = manageMode;
-    document.querySelectorAll("#admin-content > label").forEach((label) => {
-      if (label.id !== "github-token-field") label.hidden = manageMode;
-    });
+    document.getElementById("github-token-field").hidden = manageMode ? true : !isGitHubPages;
+    document.getElementById("admin-title").closest("label").hidden = manageMode;
+    document.getElementById("admin-description").closest("label").hidden = manageMode;
     document.getElementById("admin-open-link").hidden = true;
     adminForm.querySelector('button[type="submit"]').hidden = manageMode;
-    if (manageMode) renderAdminResourceList();
+    adminForm.querySelector('button[type="submit"]').textContent =
+      document.getElementById("admin-edit-original").value ? "Save Changes" : "Add to Website";
+
+    if (manageMode) {
+      document.getElementById("admin-message").textContent =
+        isGitHubPages && !document.getElementById("admin-github-token").value.trim()
+          ? "Manage/Edit/Delete කිරීමට GitHub upload token එක දාන්න."
+          : "";
+      renderAdminResourceList();
+    }
   });
 });
 
