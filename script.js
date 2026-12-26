@@ -257,6 +257,88 @@ function saveLocalResource(resource) {
   localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(saved));
 }
 
+const GITHUB_OWNER = "wmdeneth";
+const GITHUB_REPO = "dlm_ed_ol";
+const GITHUB_BRANCH = "main";
+const isGitHubPages = window.location.hostname.endsWith("github.io");
+if (isGitHubPages) {
+  document.getElementById("github-token-field").hidden = false;
+  const savedToken = sessionStorage.getItem("wm-deneth-github-token");
+  if (savedToken) document.getElementById("admin-github-token").value = savedToken;
+}
+
+function utf8Base64(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+  return btoa(binary);
+}
+
+async function githubApi(path, token, options = {}) {
+  const response = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}${options.params || ""}`, {
+    method: options.method || "GET",
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.body ? { "Content-Type": "application/json" } : {})
+    },
+    body: options.body ? JSON.stringify(options.body) : undefined
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.message || `GitHub API error (${response.status}).`);
+  }
+  return data;
+}
+
+async function publishHtmlToGitHub(resource, html, token) {
+  let manifest = [];
+  let manifestSha;
+  try {
+    const manifestFile = await githubApi("resources.json", token, { params: `?ref=${GITHUB_BRANCH}` });
+    manifestSha = manifestFile.sha;
+    const manifestBinary = atob(manifestFile.content.replace(/\n/g, ""));
+    const manifestBytes = Uint8Array.from(manifestBinary, (char) => char.charCodeAt(0));
+    manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
+  } catch (error) {
+    if (!String(error.message).includes("404")) throw error;
+  }
+  if (!Array.isArray(manifest)) manifest = [];
+
+  let htmlSha;
+  try {
+    const htmlFile = await githubApi(resource.href, token, { params: `?ref=${GITHUB_BRANCH}` });
+    htmlSha = htmlFile.sha;
+  } catch (_) {}
+
+  const htmlBody = {
+    message: `Add website resource: ${resource.href}`,
+    content: utf8Base64(html),
+    branch: GITHUB_BRANCH
+  };
+  if (htmlSha) htmlBody.sha = htmlSha;
+
+  await githubApi(resource.href, token, {
+    method: "PUT",
+    body: htmlBody
+  });
+
+  const index = manifest.findIndex((item) => item.href === resource.href);
+  if (index >= 0) manifest[index] = resource;
+  else manifest.push(resource);
+
+  const manifestBody = {
+    message: `Update resource manifest: ${resource.href}`,
+    content: utf8Base64(`${JSON.stringify(manifest, null, 2)}\n`),
+    branch: GITHUB_BRANCH
+  };
+  if (manifestSha) manifestBody.sha = manifestSha;
+  await githubApi("resources.json", token, { method: "PUT", body: manifestBody });
+
+  return `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/${encodeURIComponent(resource.href)}`;
+}
+
 adminForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -318,35 +400,50 @@ adminForm.addEventListener("submit", async (event) => {
 
   try {
     if (mode === "upload") {
-      const response = await fetch("/api/admin/upload-html", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin: ADMIN_PIN, filename: href, html, title, description, grade, section })
-      });
-
-      if (response.ok) {
-        const result = await response.json();
+      if (isGitHubPages) {
+        const token = document.getElementById("admin-github-token").value.trim();
+        if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
+        sessionStorage.setItem("wm-deneth-github-token", token);
+        const liveUrl = await publishHtmlToGitHub(resource, html, token);
         saveLocalResource(resource);
-        if (result.liveUrl) {
+        const openLink = document.getElementById("admin-open-link");
+        openLink.href = liveUrl;
+        openLink.textContent = `Open live: ${liveUrl}`;
+        openLink.hidden = false;
+      } else {
+        const response = await fetch("/api/admin/upload-html", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pin: ADMIN_PIN, filename: href, html, title, description, grade, section })
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          saveLocalResource(resource);
           const openLink = document.getElementById("admin-open-link");
-          openLink.href = result.liveUrl;
-          openLink.textContent = `Open live: ${result.liveUrl}`;
+          if (result.liveUrl) {
+            openLink.href = result.liveUrl;
+            openLink.textContent = `Open live: ${result.liveUrl}`;
+          } else {
+            openLink.href = new URL(href, window.location.origin + "/").href;
+            openLink.textContent = `Open: ${openLink.href}`;
+          }
+          openLink.hidden = false;
+          if (result.publishMessage) {
+            message.className = "admin-message";
+            message.textContent = `${message.textContent} ${result.publishMessage}`;
+          }
+        } else if (response.status !== 404) {
+          const error = await response.json().catch(() => ({}));
+          throw new Error(error.error || "Upload එක අසාර්ථක විය.");
+        } else {
+          saveLocalResource(resource);
+          const directUrl = new URL(href, window.location.origin + "/").href;
+          const openLink = document.getElementById("admin-open-link");
+          openLink.href = directUrl;
+          openLink.textContent = `Open: ${directUrl}`;
           openLink.hidden = false;
         }
-        if (result.publishMessage) {
-          message.className = "admin-message";
-          message.textContent = `${message.textContent} ${result.publishMessage}`;
-        }
-      } else if (response.status !== 404) {
-        const error = await response.json().catch(() => ({}));
-        throw new Error(error.error || "Upload එක අසාර්ථක විය.");
-      } else {
-        saveLocalResource(resource);
-        const directUrl = new URL(href, window.location.origin + "/").href;
-        const openLink = document.getElementById("admin-open-link");
-        openLink.href = directUrl;
-        openLink.textContent = `Open: ${directUrl}`;
-        openLink.hidden = false;
       }
     } else {
       saveLocalResource(resource);

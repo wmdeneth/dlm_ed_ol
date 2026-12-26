@@ -7,7 +7,7 @@
   <meta name="description" content="Maths lessons, exams and practice for Sri Lankan students from Grade 6 to A/L.">
   <title>WM Deneth Maths</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=0f1df7d" defer></script>
+  <script src="script.js?v=admin-live-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -78,6 +78,10 @@
         </label>
         <label>Description
           <input id="admin-description" type="text" maxlength="180" placeholder="Grade and short description" required>
+        </label>
+
+        <label id="github-token-field" hidden>GitHub upload token
+          <input id="admin-github-token" type="password" autocomplete="off" placeholder="Fine-grained token with Contents write">
         </label>
 
         <label id="upload-field">HTML file
