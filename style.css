@@ -154,6 +154,19 @@ a:focus-visible, button:focus-visible {
 .admin-tab { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: #f8f9fc; color: var(--muted); cursor: pointer; font: inherit; font-weight: 700; }
 .admin-tab.active { border-color: var(--blue); background: #edf2ff; color: var(--blue); }
 
+.manage-field { margin-bottom: 14px; }
+.manage-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+.manage-refresh { border: 1px solid var(--line); border-radius: 8px; background: #f8f9fc; color: var(--blue); cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; padding: 7px 10px; }
+.admin-resource-list { max-height: 320px; overflow-y: auto; display: grid; gap: 8px; }
+.admin-resource-item { border: 1px solid var(--line); border-radius: 11px; background: #f8f9fc; padding: 10px; }
+.admin-resource-top { display: flex; justify-content: space-between; gap: 8px; }
+.admin-resource-name { min-width: 0; }
+.admin-resource-name strong { display: block; overflow-wrap: anywhere; }
+.admin-resource-name small { color: var(--muted); }
+.admin-resource-actions { display: flex; flex-shrink: 0; gap: 6px; }
+.resource-action { border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--blue); cursor: pointer; font: inherit; font-size: 12px; font-weight: 800; padding: 6px 8px; }
+.resource-action.delete { color: #b42318; }
+
 .nav-home span {
   display: none;
   font-size: 12px;

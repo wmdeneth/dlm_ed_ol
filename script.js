@@ -237,9 +237,19 @@ document.querySelectorAll(".admin-tab").forEach((tab) => {
     document.querySelectorAll(".admin-tab").forEach((item) => item.classList.remove("active"));
     tab.classList.add("active");
     const uploadMode = tab.dataset.mode === "upload";
+    const linkMode = tab.dataset.mode === "link";
+    const manageMode = tab.dataset.mode === "manage";
     document.getElementById("admin-mode").value = tab.dataset.mode;
     document.getElementById("upload-field").hidden = !uploadMode;
-    document.getElementById("link-field").hidden = uploadMode;
+    document.getElementById("link-field").hidden = !linkMode;
+    document.getElementById("manage-field").hidden = !manageMode;
+    document.querySelector(".admin-field-grid").hidden = manageMode;
+    document.querySelectorAll("#admin-content > label").forEach((label) => {
+      if (label.id !== "github-token-field") label.hidden = manageMode;
+    });
+    document.getElementById("admin-open-link").hidden = true;
+    adminForm.querySelector('button[type="submit"]').hidden = manageMode;
+    if (manageMode) renderAdminResourceList();
   });
 });
 
@@ -339,6 +349,183 @@ async function publishHtmlToGitHub(resource, html, token) {
   return `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/${encodeURIComponent(resource.href)}`;
 }
 
+async function fetchGitHubManifest(token) {
+  try {
+    const manifestFile = await githubApi("resources.json", token, { params: `?ref=${GITHUB_BRANCH}` });
+    const manifestBinary = atob(manifestFile.content.replace(/\n/g, ""));
+    const manifestBytes = Uint8Array.from(manifestBinary, (char) => char.charCodeAt(0));
+    const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
+    return { manifest: Array.isArray(manifest) ? manifest : [], manifestSha: manifestFile.sha };
+  } catch (error) {
+    if (String(error.message).includes("404")) return { manifest: [], manifestSha: undefined };
+    throw error;
+  }
+}
+
+async function updateGitHubResourceMetadata(originalHref, resource, token) {
+  const { manifest, manifestSha } = await fetchGitHubManifest(token);
+  const index = manifest.findIndex((item) => item.href === originalHref);
+  if (index >= 0) manifest[index] = resource;
+  else manifest.push(resource);
+
+  const manifestBody = {
+    message: `Edit resource: ${resource.href}`,
+    content: utf8Base64(`${JSON.stringify(manifest, null, 2)}\n`),
+    branch: GITHUB_BRANCH
+  };
+  if (manifestSha) manifestBody.sha = manifestSha;
+  await githubApi("resources.json", token, { method: "PUT", body: manifestBody });
+}
+
+async function deleteGitHubResource(resource, token) {
+  try {
+    const file = await githubApi(resource.href, token, { params: `?ref=${GITHUB_BRANCH}` });
+    await githubApi(resource.href, token, {
+      method: "DELETE",
+      body: {
+        message: `Delete website resource: ${resource.href}`,
+        sha: file.sha,
+        branch: GITHUB_BRANCH
+      }
+    });
+  } catch (error) {
+    if (!String(error.message).includes("404")) throw error;
+  }
+
+  const { manifest, manifestSha } = await fetchGitHubManifest(token);
+  const updated = manifest.filter((item) => item.href !== resource.href);
+  const manifestBody = {
+    message: `Remove resource: ${resource.href}`,
+    content: utf8Base64(`${JSON.stringify(updated, null, 2)}\n`),
+    branch: GITHUB_BRANCH
+  };
+  if (manifestSha) manifestBody.sha = manifestSha;
+  await githubApi("resources.json", token, { method: "PUT", body: manifestBody });
+}
+
+async function getAdminResources() {
+  let saved = [];
+  try {
+    saved = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "[]");
+  } catch (_) {}
+  if (!Array.isArray(saved)) saved = [];
+
+  const manifestMap = new Map(saved.map((item) => [item.href, item]));
+  if (isGitHubPages) {
+    const token = document.getElementById("admin-github-token").value.trim();
+    if (token) {
+      try {
+        const { manifest } = await fetchGitHubManifest(token);
+        manifest.forEach((item) => manifestMap.set(item.href, item));
+      } catch (_) {}
+    }
+  } else {
+    try {
+      const response = await fetch("resources.json", { cache: "no-store" });
+      if (response.ok) {
+        const manifest = await response.json();
+        if (Array.isArray(manifest)) manifest.forEach((item) => manifestMap.set(item.href, item));
+      }
+    } catch (_) {}
+  }
+  return [...manifestMap.values()];
+}
+
+async function renderAdminResourceList() {
+  const list = document.getElementById("admin-resource-list");
+  list.textContent = "Loading...";
+  const resources = await getAdminResources();
+  if (!resources.length) {
+    list.innerHTML = '<div class="admin-resource-item">Uploaded resources නැත.</div>';
+    return;
+  }
+
+  list.innerHTML = resources.map((resource, index) => `
+    <div class="admin-resource-item" data-resource-index="${index}">
+      <div class="admin-resource-top">
+        <div class="admin-resource-name">
+          <strong>${escapeHtml(resource.title)}</strong>
+          <small>${escapeHtml(resource.href)} · ${escapeHtml(resource.section)} · ${escapeHtml(resource.grade)}</small>
+        </div>
+        <div class="admin-resource-actions">
+          <button class="resource-action edit" type="button" data-action="edit" data-index="${index}">Edit</button>
+          <button class="resource-action delete" type="button" data-action="delete" data-index="${index}">Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  list.querySelectorAll("[data-action]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const resource = resources[Number(button.dataset.index)];
+      if (button.dataset.action === "edit") beginResourceEdit(resource);
+      else deleteResource(resource);
+    });
+  });
+}
+
+function beginResourceEdit(resource) {
+  document.getElementById("admin-edit-original").value = resource.href;
+  document.getElementById("admin-grade").value = resource.grade;
+  document.getElementById("admin-section").value = resource.section;
+  document.getElementById("admin-title").value = resource.title;
+  document.getElementById("admin-description").value = resource.description || "";
+  document.getElementById("admin-link").value = resource.href;
+  document.getElementById("admin-mode").value = "upload";
+  document.querySelectorAll(".admin-tab").forEach((item) => item.classList.remove("active"));
+  document.querySelector('.admin-tab[data-mode="upload"]').classList.add("active");
+  document.getElementById("upload-field").hidden = false;
+  document.getElementById("link-field").hidden = true;
+  document.getElementById("manage-field").hidden = true;
+  document.querySelector(".admin-field-grid").hidden = false;
+  document.querySelectorAll("#admin-content > label").forEach((label) => {
+    if (label.id !== "github-token-field") label.hidden = false;
+  });
+  document.querySelector("#admin-content label#link-field").hidden = false;
+  adminForm.querySelector('button[type="submit"]').hidden = false;
+  adminForm.querySelector('button[type="submit"]').textContent = "Save Changes";
+  document.getElementById("admin-title").focus();
+}
+
+async function deleteResource(resource) {
+  if (!window.confirm(`"${resource.title}" delete කරන්නද?`)) return;
+  const message = document.getElementById("admin-message");
+  message.className = "admin-message";
+  message.textContent = "Deleting...";
+
+  try {
+    if (isGitHubPages) {
+      const token = document.getElementById("admin-github-token").value.trim();
+      if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
+      await deleteGitHubResource(resource, token);
+    } else {
+      const response = await fetch("/api/admin/resource", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin: ADMIN_PIN, href: resource.href })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Delete නොවුණා.");
+    }
+
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "[]"); } catch (_) {}
+    localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(saved.filter((item) => item.href !== resource.href)));
+
+    const gradeObject = grades.find((item) => item.id === resource.grade);
+    if (gradeObject) gradeObject.sections[resource.section] = gradeObject.sections[resource.section].filter((item) => item.href !== resource.href);
+    message.className = "admin-message success";
+    message.textContent = "Resource එක delete කරන ලදි.";
+    renderAdminResourceList();
+    renderPage();
+  } catch (error) {
+    message.className = "admin-message";
+    message.textContent = error.message;
+  }
+}
+
+document.getElementById("refresh-resources").addEventListener("click", renderAdminResourceList);
+
 adminForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -349,6 +536,7 @@ adminForm.addEventListener("submit", async (event) => {
   const description = document.getElementById("admin-description").value.trim();
   const fileInput = document.getElementById("admin-file");
   const linkValue = document.getElementById("admin-link").value.trim();
+  const editingOriginal = document.getElementById("admin-edit-original").value;
   const message = document.getElementById("admin-message");
   document.getElementById("admin-open-link").hidden = true;
   const submitButton = adminForm.querySelector('button[type="submit"]');
@@ -363,24 +551,28 @@ adminForm.addEventListener("submit", async (event) => {
   let html = "";
 
   if (mode === "upload") {
-    if (!fileInput.files.length) {
+    if (!fileInput.files.length && !editingOriginal) {
       message.className = "admin-message";
       message.textContent = "HTML file එකක් තෝරන්න.";
       return;
     }
-    const file = fileInput.files[0];
-    if (!file.name.toLowerCase().endsWith(".html")) {
-      message.className = "admin-message";
-      message.textContent = "HTML (.html) file පමණක් upload කරන්න.";
-      return;
+    if (fileInput.files.length) {
+      const file = fileInput.files[0];
+      if (!file.name.toLowerCase().endsWith(".html")) {
+        message.className = "admin-message";
+        message.textContent = "HTML (.html) file පමණක් upload කරන්න.";
+        return;
+      }
+      if (file.size > 1024 * 1024) {
+        message.className = "admin-message";
+        message.textContent = "File size එක 1MB වඩා අඩු විය යුතුයි.";
+        return;
+      }
+      href = file.name;
+      html = await file.text();
+    } else {
+      href = editingOriginal;
     }
-    if (file.size > 1024 * 1024) {
-      message.className = "admin-message";
-      message.textContent = "File size එක 1MB වඩා අඩු විය යුතුයි.";
-      return;
-    }
-    href = file.name;
-    html = await file.text();
   } else if (!href) {
     message.className = "admin-message";
     message.textContent = "Link / file name ඇතුළත් කරන්න.";
@@ -399,7 +591,42 @@ adminForm.addEventListener("submit", async (event) => {
   message.textContent = "සුරකිමින්...";
 
   try {
-    if (mode === "upload") {
+    if (editingOriginal) {
+      if (isGitHubPages) {
+        const token = document.getElementById("admin-github-token").value.trim();
+        if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
+        sessionStorage.setItem("wm-deneth-github-token", token);
+        if (html) {
+          await publishHtmlToGitHub(resource, html, token);
+          if (resource.href !== editingOriginal) {
+            await updateGitHubResourceMetadata(editingOriginal, resource, token);
+            try {
+              const oldFile = await githubApi(editingOriginal, token, { params: `?ref=${GITHUB_BRANCH}` });
+              await githubApi(editingOriginal, token, {
+                method: "DELETE",
+                body: { message: `Delete replaced resource: ${editingOriginal}`, sha: oldFile.sha, branch: GITHUB_BRANCH }
+              });
+            } catch (_) {}
+          }
+        } else {
+          await updateGitHubResourceMetadata(editingOriginal, resource, token);
+        }
+        saveLocalResource(resource);
+        const openLink = document.getElementById("admin-open-link");
+        openLink.href = `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/${encodeURIComponent(resource.href)}`;
+        openLink.textContent = `Open live: ${openLink.href}`;
+        openLink.hidden = false;
+      } else {
+        const response = await fetch("/api/admin/resource", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pin: ADMIN_PIN, originalHref: editingOriginal, resource, html })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Edit නොවුණා.");
+        saveLocalResource(resource);
+      }
+    } else if (mode === "upload") {
       if (isGitHubPages) {
         const token = document.getElementById("admin-github-token").value.trim();
         if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
@@ -437,6 +664,19 @@ adminForm.addEventListener("submit", async (event) => {
           const error = await response.json().catch(() => ({}));
           throw new Error(error.error || "Upload එක අසාර්ථක විය.");
         } else {
+          if (isGitHubPages) {
+            const token = document.getElementById("admin-github-token").value.trim();
+            if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
+            await updateGitHubResourceMetadata(resource.href, resource, token);
+          } else {
+            const response = await fetch("/api/admin/resource", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ pin: ADMIN_PIN, resource })
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(result.error || "Link එක එකතු නොවුණා.");
+          }
           saveLocalResource(resource);
           const directUrl = new URL(href, window.location.origin + "/").href;
           const openLink = document.getElementById("admin-open-link");
@@ -462,6 +702,8 @@ adminForm.addEventListener("submit", async (event) => {
       document.getElementById("admin-open-link").hidden = true;
     }
     adminForm.reset();
+    document.getElementById("admin-edit-original").value = "";
+    adminForm.querySelector('button[type="submit"]').textContent = "Add to Website";
     document.getElementById("admin-mode").value = "upload";
     document.getElementById("upload-field").hidden = false;
     document.getElementById("link-field").hidden = true;

@@ -48,9 +48,19 @@
         <div class="admin-tabs" role="tablist">
           <button class="admin-tab active" type="button" data-mode="upload">Upload HTML</button>
           <button class="admin-tab" type="button" data-mode="link">Add Link</button>
+          <button class="admin-tab" type="button" data-mode="manage">Manage</button>
         </div>
 
         <input id="admin-mode" type="hidden" value="upload">
+        <input id="admin-edit-original" type="hidden" value="">
+
+        <section id="manage-field" class="manage-field" hidden>
+          <div class="manage-heading">
+            <strong>Website resources</strong>
+            <button class="manage-refresh" id="refresh-resources" type="button">Refresh</button>
+          </div>
+          <div id="admin-resource-list" class="admin-resource-list"></div>
+        </section>
 
         <div class="admin-field-grid">
           <label>Grade
