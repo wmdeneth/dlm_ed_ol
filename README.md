@@ -17,6 +17,15 @@ The Indices and Logarithms MCQ paper is listed under **Grade 11 (O/L) → Exams*
 
 ## Add a lesson, exam, or practice paper
 
+Open the website and click **Admin**, enter PIN `1962`, then choose **Upload HTML** or **Add Link**.
+
+- **Upload HTML**: When using the Node.js server, the selected `.html` file is saved in the website folder and the resource appears in the chosen grade and section.
+- **Add Link**: Adds an HTML file name or existing link to the selected grade and section.
+
+When hosted only as static GitHub Pages files, browser-added resources are saved in that browser with `localStorage`; upload a server copy to GitHub or use **Add Link** for a file already in the repository.
+
+The server also provides `/admin` and verifies the PIN again on the upload endpoint. To change the PIN, set `ADMIN_PIN` in `.env`.
+
 Open `script.js` and add a resource to the relevant grade and section in the `grades` list. For example:
 
 ```js

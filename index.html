@@ -16,13 +16,83 @@
         <span class="brand-mark" aria-hidden="true">∑</span>
         <span>WM Deneth <strong>Maths</strong></span>
       </a>
-      <a class="nav-home" href="#home">Home <span lang="si">මුල් පිටුව</span></a>
+      <div class="nav-actions">
+        <button class="admin-open-btn" id="open-admin" type="button">Admin</button>
+        <a class="nav-home" href="#home">Home <span lang="si">මුල් පිටුව</span></a>
+      </div>
     </nav>
   </header>
 
   <main id="app" class="page-content" tabindex="-1">
     <noscript>Please enable JavaScript to browse the lessons and practice papers.</noscript>
   </main>
+
+  <dialog class="admin-dialog" id="admin-dialog">
+    <form class="admin-form" id="admin-form">
+      <div class="admin-heading">
+        <div>
+          <span class="admin-kicker">Content manager</span>
+          <h2>Admin Panel</h2>
+        </div>
+        <button class="admin-close" id="close-admin" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div id="admin-pin-step">
+        <label for="admin-pin">PIN එක ඇතුළත් කරන්න</label>
+        <input id="admin-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4-digit PIN">
+        <p class="admin-message" id="pin-message"></p>
+        <button class="admin-primary" id="unlock-admin" type="button">Unlock Admin</button>
+      </div>
+
+      <div id="admin-content" hidden>
+        <div class="admin-tabs" role="tablist">
+          <button class="admin-tab active" type="button" data-mode="upload">Upload HTML</button>
+          <button class="admin-tab" type="button" data-mode="link">Add Link</button>
+        </div>
+
+        <input id="admin-mode" type="hidden" value="upload">
+
+        <div class="admin-field-grid">
+          <label>Grade
+            <select id="admin-grade">
+              <option value="grade-6">Grade 6</option>
+              <option value="grade-7">Grade 7</option>
+              <option value="grade-8">Grade 8</option>
+              <option value="grade-9">Grade 9</option>
+              <option value="grade-10">Grade 10</option>
+              <option value="grade-11" selected>Grade 11 (O/L)</option>
+              <option value="al">A/L</option>
+            </select>
+          </label>
+          <label>Section
+            <select id="admin-section">
+              <option value="Lessons">Lessons</option>
+              <option value="Exams">Exams</option>
+              <option value="Practice">Practice</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Title
+          <input id="admin-title" type="text" maxlength="100" placeholder="Lesson or exam title" required>
+        </label>
+        <label>Description
+          <input id="admin-description" type="text" maxlength="180" placeholder="Grade and short description" required>
+        </label>
+
+        <label id="upload-field">HTML file
+          <input id="admin-file" type="file" accept=".html,text/html">
+        </label>
+        <label id="link-field" hidden>Link / file name
+          <input id="admin-link" type="text" maxlength="200" placeholder="lesson-name.html">
+        </label>
+
+        <p class="admin-message" id="admin-message"></p>
+        <a class="admin-open-link" id="admin-open-link" href="#" target="_blank" hidden>Open uploaded HTML</a>
+        <button class="admin-primary" type="submit">Add to Website</button>
+      </div>
+    </form>
+  </dialog>
 
   <footer class="site-footer">
     <div class="footer-inner">

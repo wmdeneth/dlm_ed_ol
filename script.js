@@ -46,6 +46,36 @@ const sectionInfo = {
   Practice: { icon: "✏️", description: "Build confidence with practice." }
 };
 
+const ADMIN_STORAGE_KEY = "wm-deneth-admin-resources";
+const ADMIN_PIN = "1962";
+
+async function loadCustomResources() {
+  let customResources = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) customResources = saved;
+  } catch (_) {}
+
+  try {
+    const response = await fetch("resources.json", { cache: "no-store" });
+    if (response.ok) {
+      const manifestResources = await response.json();
+      if (Array.isArray(manifestResources)) {
+        const byHref = new Map(customResources.map((item) => [item.href, item]));
+        manifestResources.forEach((item) => byHref.set(item.href, item));
+        customResources = [...byHref.values()];
+      }
+    }
+  } catch (_) {}
+
+  customResources.forEach((item) => {
+    const grade = grades.find((entry) => entry.id === item.grade);
+    if (!grade || !grade.sections[item.section]) return;
+    const exists = grade.sections[item.section].some((entry) => entry.href === item.href);
+    if (!exists) grade.sections[item.section].push(item);
+  });
+}
+
 const app = document.getElementById("app");
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
@@ -167,4 +197,192 @@ function renderPage() {
 }
 
 window.addEventListener("hashchange", renderPage);
-renderPage();
+
+const adminDialog = document.getElementById("admin-dialog");
+const openAdminButton = document.getElementById("open-admin");
+const closeAdminButton = document.getElementById("close-admin");
+const unlockAdminButton = document.getElementById("unlock-admin");
+const adminPin = document.getElementById("admin-pin");
+const pinMessage = document.getElementById("pin-message");
+const adminForm = document.getElementById("admin-form");
+
+function openAdmin() {
+  if (!adminDialog.open) adminDialog.showModal();
+  adminPin.focus();
+}
+
+openAdminButton.addEventListener("click", openAdmin);
+closeAdminButton.addEventListener("click", () => adminDialog.close());
+adminDialog.addEventListener("click", (event) => {
+  if (event.target === adminDialog) adminDialog.close();
+});
+
+function unlockAdmin() {
+  if (adminPin.value.trim() === ADMIN_PIN) {
+    document.getElementById("admin-pin-step").hidden = true;
+    document.getElementById("admin-content").hidden = false;
+    pinMessage.textContent = "";
+  } else {
+    pinMessage.textContent = "PIN එක වැරදියි.";
+  }
+}
+
+unlockAdminButton.addEventListener("click", unlockAdmin);
+adminPin.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") unlockAdmin();
+});
+
+document.querySelectorAll(".admin-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".admin-tab").forEach((item) => item.classList.remove("active"));
+    tab.classList.add("active");
+    const uploadMode = tab.dataset.mode === "upload";
+    document.getElementById("admin-mode").value = tab.dataset.mode;
+    document.getElementById("upload-field").hidden = !uploadMode;
+    document.getElementById("link-field").hidden = uploadMode;
+  });
+});
+
+function saveLocalResource(resource) {
+  let saved = [];
+  try {
+    saved = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "[]");
+    if (!Array.isArray(saved)) saved = [];
+  } catch (_) {
+    saved = [];
+  }
+  const index = saved.findIndex((item) => item.href === resource.href);
+  if (index >= 0) saved[index] = resource;
+  else saved.push(resource);
+  localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(saved));
+}
+
+adminForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const mode = document.getElementById("admin-mode").value;
+  const grade = document.getElementById("admin-grade").value;
+  const section = document.getElementById("admin-section").value;
+  const title = document.getElementById("admin-title").value.trim();
+  const description = document.getElementById("admin-description").value.trim();
+  const fileInput = document.getElementById("admin-file");
+  const linkValue = document.getElementById("admin-link").value.trim();
+  const message = document.getElementById("admin-message");
+  document.getElementById("admin-open-link").hidden = true;
+  const submitButton = adminForm.querySelector('button[type="submit"]');
+
+  if (!title || !description) {
+    message.className = "admin-message";
+    message.textContent = "Title සහ description ඇතුළත් කරන්න.";
+    return;
+  }
+
+  let href = linkValue;
+  let html = "";
+
+  if (mode === "upload") {
+    if (!fileInput.files.length) {
+      message.className = "admin-message";
+      message.textContent = "HTML file එකක් තෝරන්න.";
+      return;
+    }
+    const file = fileInput.files[0];
+    if (!file.name.toLowerCase().endsWith(".html")) {
+      message.className = "admin-message";
+      message.textContent = "HTML (.html) file පමණක් upload කරන්න.";
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      message.className = "admin-message";
+      message.textContent = "File size එක 1MB වඩා අඩු විය යුතුයි.";
+      return;
+    }
+    href = file.name;
+    html = await file.text();
+  } else if (!href) {
+    message.className = "admin-message";
+    message.textContent = "Link / file name ඇතුළත් කරන්න.";
+    return;
+  }
+
+  if (!/^([A-Za-z0-9_-]+\.)*[A-Za-z0-9_-]+\.html$/i.test(href) && mode === "link") {
+    message.className = "admin-message";
+    message.textContent = "Link එක HTML file name විය යුතුයි (උදා: lesson.html).";
+    return;
+  }
+
+  const resource = { grade, section, title, description, href };
+  submitButton.disabled = true;
+  message.className = "admin-message";
+  message.textContent = "සුරකිමින්...";
+
+  try {
+    if (mode === "upload") {
+      const response = await fetch("/api/admin/upload-html", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin: ADMIN_PIN, filename: href, html, title, description, grade, section })
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        saveLocalResource(resource);
+        if (result.liveUrl) {
+          const openLink = document.getElementById("admin-open-link");
+          openLink.href = result.liveUrl;
+          openLink.textContent = `Open live: ${result.liveUrl}`;
+          openLink.hidden = false;
+        }
+        if (result.publishMessage) {
+          message.className = "admin-message";
+          message.textContent = `${message.textContent} ${result.publishMessage}`;
+        }
+      } else if (response.status !== 404) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.error || "Upload එක අසාර්ථක විය.");
+      } else {
+        saveLocalResource(resource);
+        const directUrl = new URL(href, window.location.origin + "/").href;
+        const openLink = document.getElementById("admin-open-link");
+        openLink.href = directUrl;
+        openLink.textContent = `Open: ${directUrl}`;
+        openLink.hidden = false;
+      }
+    } else {
+      saveLocalResource(resource);
+    }
+
+    const gradeObject = grades.find((entry) => entry.id === grade);
+    if (gradeObject) {
+      const exists = gradeObject.sections[section].some((entry) => entry.href === href);
+      if (!exists) gradeObject.sections[section].push(resource);
+    }
+
+    message.className = "admin-message success";
+    message.textContent = "සාර්ථකව website එකට එකතු කරන ලදි.";
+
+    if (mode !== "upload") {
+      document.getElementById("admin-open-link").hidden = true;
+    }
+    adminForm.reset();
+    document.getElementById("admin-mode").value = "upload";
+    document.getElementById("upload-field").hidden = false;
+    document.getElementById("link-field").hidden = true;
+    document.querySelectorAll(".admin-tab").forEach((item) => item.classList.remove("active"));
+    document.querySelector('.admin-tab[data-mode="upload"]').classList.add("active");
+    renderPage();
+  } catch (error) {
+    message.className = "admin-message";
+    message.textContent = error.message;
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+loadCustomResources().finally(() => {
+  const wantsAdmin = window.location.hash === "#admin";
+  renderPage();
+  if (wantsAdmin) {
+    openAdmin();
+  }
+});

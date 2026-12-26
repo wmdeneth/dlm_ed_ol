@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පිරමිඩ - 4.1 අභ්‍යාසය (ගැටලු 10)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #333;
+        }
+        header h1 {
+            font-size: 1.6rem;
+            color: #90caf9;
+        }
+        header p {
+            font-size: 0.95rem;
+            color: #b0bec5;
+        }
+        .print-btn {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        .print-btn:hover {
+            background-color: #1565c0;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        .card {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            page-break-inside: avoid;
+        }
+        .question-text {
+            flex: 1;
+            font-size: 1rem;
+        }
+        .q-num {
+            font-weight: 700;
+            color: #64b5f6;
+            margin-right: 6px;
+        }
+        .question-text ol {
+            margin-top: 8px;
+            margin-left: 24px;
+        }
+        .diagram-box {
+            width: 190px;
+            flex-shrink: 0;
+            background-color: #252525;
+            border-radius: 6px;
+            padding: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        svg text {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            fill: #ffeb3b;
+        }
+        @media (max-width: 600px) {
+            .card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .diagram-box {
+                width: 100%;
+            }
+        }
+        @media print {
+            body {
+                background-color: #ffffff;
+                color: #000000;
+                padding: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            header {
+                border-bottom: 2px solid #000;
+            }
+            header h1, header p {
+                color: #000;
+            }
+            .card {
+                background-color: #ffffff;
+                border: 1px solid #999;
+                margin-bottom: 12px;
+                padding: 12px;
+            }
+            .q-num {
+                color: #000;
+            }
+            .diagram-box {
+                background-color: #f9f9f9;
+                border: 1px solid #ddd;
+            }
+            svg path, svg line, svg polygon {
+                stroke: #000000 !important;
+            }
+            svg polygon.face {
+                fill: #e0e0e0 !important;
+            }
+            svg text {
+                fill: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>4. ඝන වස්තුවල පෘෂ්ඨ වර්ගඵලය - පිරමිඩ (4.1 අභ්‍යාසය)</h1>
+        <p>ආධාරකය සමචතුරස්‍රාකාර වන ඍජු පිරමිඩ සඳහා පුහුණු ගැටලු 10</p>
+        <button class="print-btn" onclick="window.print()">Print / PDF ලෙස සුරකින්න</button>
+    </header>
+
+    <div class="grid">
+
+        <!-- ගැටලුව 1 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">1.</span> සමචතුරස්‍රාකාර ආධාරකයේ පැත්තක දිග 20 cm වූ ඍජු පිරමිඩයක ත්‍රිකෝණාකාර මුහුණතක ලම්බ උස 15 cm නම් පිරමිඩයේ මුළු පෘෂ්ඨ වර්ගඵලය සොයන්න.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <polygon points="30,110 115,110 150,82 65,82" fill="none" stroke="#90caf9" stroke-width="1.5" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <polygon class="face" points="90,15 115,110 150,82" fill="rgba(144,202,249,0.18)" stroke="none"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <!-- ත්‍රිකෝණාකාර මුහුණතක ලම්බ උස -->
+                    <line x1="90" y1="15" x2="132.5" y2="96" stroke="#ffeb3b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                    <polyline points="127,99 124,93 129.5,90" fill="none" stroke="#ffeb3b" stroke-width="1"/>
+                    <text x="115" y="58" transform="rotate(62 115,58)">15 cm</text>
+                    <text x="58" y="128">20 cm</text>
+                    <text x="132" y="108">20 cm</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ගැටලුව 2 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">2.</span> පැත්තක දිග 8 cm වූ සමචතුරස්‍රාකාර ආධාරකයක් සහිත ඍජු පිරමිඩයක ත්‍රිකෝණාකාර මුහුණතක ලම්බ උස 20 cm නම් පිරමිඩයේ මුළු පෘෂ්ඨ වර්ගඵලය සොයන්න.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <line x1="30" y1="110" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="65" y1="82" x2="150" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <polygon class="face" points="90,15 115,110 150,82" fill="rgba(144,202,249,0.18)" stroke="none"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="90" y1="15" x2="132.5" y2="96" stroke="#ffeb3b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                    <polyline points="127,99 124,93 129.5,90" fill="none" stroke="#ffeb3b" stroke-width="1"/>
+                    <text x="115" y="58" transform="rotate(62 115,58)">20 cm</text>
+                    <text x="62" y="128">8 cm</text>
+                    <text x="135" y="108">8 cm</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ගැටලුව 3 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">3.</span> ආධාරකයේ පැත්තක දිග 16 cm වූ ඍජු පිරමිඩයක ඍජු උස 6 cm වේ.
+                <ol type="i">
+                    <li>ත්‍රිකෝණාකාර මුහුණතක ලම්බ උස සොයන්න.</li>
+                    <li>පිරමිඩයේ මුළු පෘෂ්ඨ වර්ගඵලය සොයන්න.</li>
+                </ol>
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <line x1="30" y1="110" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="65" y1="82" x2="150" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <!-- ඍජු උස -->
+                    <line x1="90" y1="15" x2="90" y2="96" stroke="#ffeb3b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                    <polyline points="90,89 97,89 97,96" fill="none" stroke="#ffeb3b" stroke-width="1"/>
+                    <line x1="90" y1="96" x2="132.5" y2="96" stroke="#90caf9" stroke-width="1" stroke-dasharray="2,2"/>
+                    <text x="54" y="66">6 cm</text>
+                    <text x="58" y="128">16 cm</text>
+                    <text x="132" y="108">16 cm</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ගැටලුව 4 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">4.</span> ආධාරකයේ පැත්තක දිග 20 cm වූ ද සමචතුරස්‍රාකාර ඍජු පිරමිඩයක ලම්බ උස 12 cm නම් පිරමිඩයේ මුළු පෘෂ්ඨ වර්ගඵලය සොයන්න.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <line x1="30" y1="110" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="65" y1="82" x2="150" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="90" y1="15" x2="90" y2="96" stroke="#ffeb3b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                    <polyline points="90,89 97,89 97,96" fill="none" stroke="#ffeb3b" stroke-width="1"/>
+                    <text x="50" y="66">12 cm</text>
+                    <text x="58" y="128">20 cm</text>
+                    <text x="132" y="108">20 cm</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ගැටලුව 5 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">5.</span> ආධාරකයේ පැත්තක දිග 6 cm වූ ඍජු පිරමිඩයක ඇල දාරයක දිග 5 cm නම් පිරමිඩයේ මුළු පෘෂ්ඨ වර්ගඵලය සොයන්න.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <line x1="30" y1="110" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="65" y1="82" x2="150" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <!-- ඇල දාරය highlight -->
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#ffeb3b" stroke-width="2.2"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <text x="125" y="45">5 cm</text>
+                    <text x="62" y="128">6 cm</text>
+                    <text x="135" y="108">6 cm</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ගැටලුව 6 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">6.</span> ආධාරකයේ පැත්තක දිග 10 cm වූ සමචතුරස්‍රාකාර ආධාරකයක් සහිත පිරමිඩයක ඇල දාරයක දිග 13 cm නම් එහි මුළු පෘෂ්ඨ වර්ගඵලය සොයන්න.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <line x1="30" y1="110" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="65" y1="82" x2="150" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#ffeb3b" stroke-width="2.2"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <text x="123" y="45">13 cm</text>
+                    <text x="58" y="128">10 cm</text>
+                    <text x="132" y="108">10 cm</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ගැටලුව 7 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">7.</span> පැත්තක දිග 30 cm වූ සමචතුරස්‍ර ආධාරකයක් සහිත ඍජු පිරමිඩයක මුළු පෘෂ්ඨ වර්ගඵලය 2400 cm<sup>2</sup> වේ.
+                <ol type="i">
+                    <li>එහි ශීර්ෂයේ සිට ආධාරකයේ පාදයකට ඇති ලම්බ දුර සොයන්න.</li>
+                    <li>පිරමිඩයේ උස සොයන්න.</li>
+                </ol>
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <line x1="30" y1="110" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="65" y1="82" x2="150" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="90" y1="15" x2="90" y2="96" stroke="#ffeb3b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                    <line x1="90" y1="15" x2="132.5" y2="96" stroke="#ffeb3b" stroke-width="1.2" stroke-dasharray="3,2"/>
+                    <text x="74" y="66">h</text>
+                    <text x="115" y="60">l</text>
+                    <text x="58" y="128">30 cm</text>
+                    <text x="132" y="108">30 cm</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ගැටලුව 8 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">8.</span> පැත්තක දිග 8 m වූ සමචතුරස්‍රාකාර ආධාරකයක් සහිත ඍජු පිරමිඩාකාර කූඩාරමක් සාදා ඇති රෙද්දක වර්ගඵලය 80 m<sup>2</sup> වේ. කූඩාරමේ පතුල සඳහා රෙදි භාවිතා කර නොමැති බව සලකා කූඩාරමේ උස සොයන්න.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <line x1="30" y1="110" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="65" y1="82" x2="150" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <polygon class="face" points="90,15 30,110 115,110" fill="rgba(144,202,249,0.12)" stroke="none"/>
+                    <polygon class="face" points="90,15 115,110 150,82" fill="rgba(144,202,249,0.2)" stroke="none"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="90" y1="15" x2="90" y2="96" stroke="#ffeb3b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                    <polyline points="90,89 97,89 97,96" fill="none" stroke="#ffeb3b" stroke-width="1"/>
+                    <text x="68" y="66">h = ?</text>
+                    <text x="62" y="128">8 m</text>
+                    <text x="135" y="108">8 m</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ගැටලුව 9 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">9.</span> උස 4 m ද ත්‍රිකෝණාකාර මුහුණතක ලම්බ උස 5 m ද වන සමචතුරස්‍රාකාර පතුලක් සහිත කූඩාරමක වහලය හා පතුල සඳහා රෙදි ඇතිරීමට නියමිත නම් අවශ්‍ය වන මුළු රෙදි ප්‍රමාණය සොයන්න.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <line x1="30" y1="110" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="65" y1="82" x2="150" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <!-- ඍජු උස -->
+                    <line x1="90" y1="15" x2="90" y2="96" stroke="#ffeb3b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                    <polyline points="90,89 97,89 97,96" fill="none" stroke="#ffeb3b" stroke-width="1"/>
+                    <!-- ත්‍රිකෝණාකාර මුහුණතක ලම්බ උස -->
+                    <line x1="90" y1="15" x2="132.5" y2="96" stroke="#ffeb3b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                    <line x1="90" y1="96" x2="132.5" y2="96" stroke="#90caf9" stroke-width="1" stroke-dasharray="2,2"/>
+                    <text x="64" y="66">4 m</text>
+                    <text x="115" y="58" transform="rotate(62 115,58)">5 m</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ගැටලුව 10 -->
+        <div class="card">
+            <div class="question-text">
+                <span class="q-num">10.</span> සමචතුරස්‍රාකාර පතුලේ පැත්තක දිග 16 m ද පිරමිඩයේ උස 6 m ද වන පරිදි වූ ඍජු පිරමිඩාකාර කූඩාරමක් තැනීමට අවශ්‍ය වේ. මෙහි පතුල ද ආවරණය වන පරිදි කූඩාරම සැකසීමට අවශ්‍ය වන රෙදි ප්‍රමාණය සොයන්න.
+            </div>
+            <div class="diagram-box">
+                <svg viewBox="0 0 180 140" width="180" height="140">
+                    <line x1="30" y1="110" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="65" y1="82" x2="150" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="30" y1="110" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="115" y1="110" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <polygon class="face" points="90,15 30,110 115,110" fill="rgba(144,202,249,0.12)" stroke="none"/>
+                    <polygon class="face" points="90,15 115,110 150,82" fill="rgba(144,202,249,0.2)" stroke="none"/>
+                    <line x1="90" y1="15" x2="30" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="115" y2="110" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="150" y2="82" stroke="#90caf9" stroke-width="1.5"/>
+                    <line x1="90" y1="15" x2="65" y2="82" stroke="#90caf9" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <line x1="90" y1="15" x2="90" y2="96" stroke="#ffeb3b" stroke-width="1.5" stroke-dasharray="4,2"/>
+                    <polyline points="90,89 97,89 97,96" fill="none" stroke="#ffeb3b" stroke-width="1"/>
+                    <text x="64" y="66">6 m</text>
+                    <text x="60" y="128">16 m</text>
+                    <text x="133" y="108">16 m</text>
+                </svg>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
