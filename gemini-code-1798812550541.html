@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 ශ්‍රේණිය ගණිතය - පයිතගරස් ප්‍රමේයය සහ කේතුව</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #4f8cff;
+            --accent-hover: #3a75e6;
+            --success: #00c853;
+            --warning: #ffb300;
+            --border: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.65;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--accent);
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+        }
+
+        .theory-box {
+            background-color: #252a34;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .theory-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .theory-diagram {
+            background-color: #161920;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #3a4150;
+            text-align: center;
+        }
+
+        .theory-box h2 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 1.3rem;
+        }
+
+        .formula {
+            background-color: #121212;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--warning);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+            border: 1px solid #444;
+        }
+
+        .section-title {
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .question-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .q-number {
+            background-color: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .q-body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .q-text {
+            flex: 1;
+            min-width: 260px;
+            font-size: 1.05rem;
+        }
+
+        .q-diagram {
+            background-color: #141414;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 245px;
+        }
+
+        .sym {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-style: italic;
+            color: #90caf9;
+            font-weight: bold;
+        }
+
+        .btn-reveal {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn-reveal:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .answer-box {
+            display: none;
+            margin-top: 15px;
+            padding: 18px 22px;
+            background-color: #16211a;
+            border-left: 4px solid var(--success);
+            border-radius: 6px;
+            color: #e2f3e8;
+        }
+
+        .answer-title {
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.02rem;
+            margin-bottom: 12px;
+        }
+
+        /* පොතේ ලියන ආකාරයේ සමීකරණ පේළි */
+        .work-table {
+            border-collapse: collapse;
+            font-family: 'Cambria Math', 'Segoe UI', serif;
+            font-size: 1.08rem;
+        }
+
+        .work-table td {
+            padding: 5px 6px;
+            vertical-align: middle;
+        }
+
+        .work-table td.label-col {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.98rem;
+            color: #c8d8e8;
+            padding-right: 10px;
+            white-space: nowrap;
+        }
+
+        .work-table td.eq-col {
+            color: var(--warning);
+            font-weight: bold;
+            padding: 5px 8px;
+        }
+
+        /* සැබෑ භාග ඉර (Stacked Fraction) */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 3px;
+            line-height: 1.1;
+            font-size: 0.92em;
+        }
+
+        .frac .num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 4px 2px 4px;
+        }
+
+        .frac .den {
+            padding: 2px 4px 0 4px;
+        }
+
+        .final-answer {
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(0, 200, 83, 0.35);
+            color: #7dffb0;
+            font-weight: bold;
+            font-size: 1.06rem;
+        }
+
+        svg text {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            fill: #e0e0e0;
+        }
+        .svg-label-unknown {
+            fill: #ffb300;
+            font-size: 13px;
+        }
+        .svg-label-val {
+            fill: #64b5f6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>10 ශ්‍රේණිය ගණිතය - රූපසටහන් සහිත පුහුණු පත්‍රිකාව</h1>
+        <p style="color: var(--text-muted); margin: 0;">පයිතගරස් ප්‍රමේයය සහ කේතුවක පෘෂ්ඨ වර්ගඵලය</p>
+    </header>
+
+    <!-- පයිතගරස් ප්‍රමේයය සූත්‍රය -->
+    <div class="theory-box">
+        <div class="theory-content">
+            <h2>1. පයිතගරස් ප්‍රමේයය (Pythagoras' Theorem)</h2>
+            <p>ඕනෑම <strong>සෘජුකෝණී ත්‍රිකෝණයක</strong> කර්ණය මත ඇඳි සමචතුරස්‍රයේ වර්ගඵලය, අනෙක් පාද දෙක මත ඇඳි සමචතුරස්‍රවල වර්ගඵලවල එකතුවට සමාන වේ.</p>
+            <div class="formula">කර්ණය² = පාදය₁² + පාදය₂²</div>
+        </div>
+        <div class="theory-diagram">
+            <svg width="200" height="140" viewBox="0 0 200 140">
+                <polygon points="35,110 155,110 35,25" fill="rgba(79, 140, 255, 0.15)" stroke="#4f8cff" stroke-width="2.5"/>
+                <polyline points="35,95 50,95 50,110" fill="none" stroke="#ffb300" stroke-width="2"/>
+                <text x="2" y="72" class="svg-label-val" font-size="11">පාදය</text>
+                <text x="75" y="130" class="svg-label-val" font-size="11">පාදය</text>
+                <text x="102" y="60" fill="#ffb300">කර්ණය</text>
+            </svg>
+        </div>
+    </div>
+
+    <h2 class="section-title">කොටස A: පයිතගරස් ප්‍රමේයය (ප්‍රශ්න 5)</h2>
+
+    <!-- Q1 -->
+    <div class="question-card" id="card-1">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 01</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                රූපයේ දැක්වෙන සෘජුකෝණී ත්‍රිකෝණයේ සෘජු කෝණය සාදන පාද දෙකෙහි දිග <strong>6 cm</strong> සහ <strong>8 cm</strong> වේ. එහි <strong>කර්ණයේ දිග</strong> සොයන්න.
+            </div>
+            <div class="q-diagram">
+                <svg width="210" height="140" viewBox="0 0 210 140">
+                    <polygon points="45,110 165,110 45,25" fill="rgba(79, 140, 255, 0.15)" stroke="#4f8cff" stroke-width="2.5"/>
+                    <polyline points="45,96 59,96 59,110" fill="none" stroke="#ffb300" stroke-width="2"/>
+                    <text x="6" y="72" class="svg-label-val">6 cm</text>
+                    <text x="90" y="130" class="svg-label-val">8 cm</text>
+                    <text x="112" y="60" class="svg-label-unknown">කර්ණය = ?</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(1, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-1">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">කර්ණය²</td><td class="eq-col">=</td><td>6² + 8²</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>36 + 64</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>100</td></tr>
+                <tr><td class="label-col">කර්ණය</td><td class="eq-col">=</td><td>√100</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>10 cm</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: කර්ණයේ දිග = 10 cm</div>
+        </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card" id="card-2">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 02</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                සෘජුකෝණී ත්‍රිකෝණයේ සෘජු කෝණය අඩංගු පාද <strong>5 cm</strong> සහ <strong>12 cm</strong> නම්, <strong>කර්ණයේ දිග</strong> කීයද?
+            </div>
+            <div class="q-diagram">
+                <svg width="210" height="140" viewBox="0 0 210 140">
+                    <polygon points="45,110 175,110 45,40" fill="rgba(79, 140, 255, 0.15)" stroke="#4f8cff" stroke-width="2.5"/>
+                    <polyline points="45,96 59,96 59,110" fill="none" stroke="#ffb300" stroke-width="2"/>
+                    <text x="6" y="80" class="svg-label-val">5 cm</text>
+                    <text x="90" y="130" class="svg-label-val">12 cm</text>
+                    <text x="118" y="65" class="svg-label-unknown">කර්ණය = ?</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(2, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-2">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">කර්ණය²</td><td class="eq-col">=</td><td>5² + 12²</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>25 + 144</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>169</td></tr>
+                <tr><td class="label-col">කර්ණය</td><td class="eq-col">=</td><td>√169</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>13 cm</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: කර්ණයේ දිග = 13 cm</div>
+        </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card" id="card-3">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 03</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                සෘජුකෝණී ත්‍රිකෝණයක <strong>කර්ණයේ දිග 15 cm</strong> වන අතර එක් පාදයක දිග <strong>9 cm</strong> වේ. අනෙක් පාදයේ දිග සොයන්න.
+            </div>
+            <div class="q-diagram">
+                <svg width="210" height="140" viewBox="0 0 210 140">
+                    <polygon points="45,110 160,110 45,25" fill="rgba(79, 140, 255, 0.15)" stroke="#4f8cff" stroke-width="2.5"/>
+                    <polyline points="45,96 59,96 59,110" fill="none" stroke="#ffb300" stroke-width="2"/>
+                    <text x="6" y="72" class="svg-label-val">9 cm</text>
+                    <text x="95" y="130" class="svg-label-unknown">?</text>
+                    <text x="112" y="60" class="svg-label-val">15 cm</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(3, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-3">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">15²</td><td class="eq-col">=</td><td>9² + (අනෙක් පාදය)²</td></tr>
+                <tr><td class="label-col">225</td><td class="eq-col">=</td><td>81 + (අනෙක් පාදය)²</td></tr>
+                <tr><td class="label-col">(අනෙක් පාදය)²</td><td class="eq-col">=</td><td>225 − 81</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>144</td></tr>
+                <tr><td class="label-col">අනෙක් පාදය</td><td class="eq-col">=</td><td>√144 = 12 cm</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: අනෙක් පාදයේ දිග = 12 cm</div>
+        </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card" id="card-4">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 04</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                සෘජුකෝණී ත්‍රිකෝණයක <strong>කර්ණය 17 cm</strong> ද, එක් පාදයක් <strong>8 cm</strong> ද වේ. අනෙක් පාදයේ දිග සොයන්න.
+            </div>
+            <div class="q-diagram">
+                <svg width="210" height="140" viewBox="0 0 210 140">
+                    <polygon points="45,110 170,110 45,35" fill="rgba(79, 140, 255, 0.15)" stroke="#4f8cff" stroke-width="2.5"/>
+                    <polyline points="45,96 59,96 59,110" fill="none" stroke="#ffb300" stroke-width="2"/>
+                    <text x="6" y="77" class="svg-label-val">8 cm</text>
+                    <text x="98" y="130" class="svg-label-unknown">?</text>
+                    <text x="115" y="62" class="svg-label-val">17 cm</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(4, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-4">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">17²</td><td class="eq-col">=</td><td>8² + (අනෙක් පාදය)²</td></tr>
+                <tr><td class="label-col">289</td><td class="eq-col">=</td><td>64 + (අනෙක් පාදය)²</td></tr>
+                <tr><td class="label-col">(අනෙක් පාදය)²</td><td class="eq-col">=</td><td>289 − 64</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>225</td></tr>
+                <tr><td class="label-col">අනෙක් පාදය</td><td class="eq-col">=</td><td>√225 = 15 cm</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: අනෙක් පාදයේ දිග = 15 cm</div>
+        </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card" id="card-5">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 05</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                බිත්තියකට හේත්තු කළ දිග <strong>25 m</strong> වූ ඉණිමගක (කර්ණය) පාදම, බිත්තියේ සිට <strong>7 m</strong> ඈතින් පිහිටයි. බිත්තියේ <strong>h (සෘජු උස)</strong> සොයන්න.
+            </div>
+            <div class="q-diagram">
+                <svg width="215" height="145" viewBox="0 0 215 145">
+                    <polygon points="75,115 135,115 75,15" fill="rgba(79, 140, 255, 0.15)" stroke="#4f8cff" stroke-width="2.5"/>
+                    <polyline points="75,101 89,101 89,115" fill="none" stroke="#ffb300" stroke-width="2"/>
+                    <text x="4" y="70" class="svg-label-unknown" font-size="11">h (සෘජු උස)?</text>
+                    <text x="95" y="135" class="svg-label-val">7 m</text>
+                    <text x="115" y="60" class="svg-label-val">25 m</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(5, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-5">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">25²</td><td class="eq-col">=</td><td>7² + h²</td></tr>
+                <tr><td class="label-col">625</td><td class="eq-col">=</td><td>49 + h²</td></tr>
+                <tr><td class="label-col">h²</td><td class="eq-col">=</td><td>625 − 49 = 576</td></tr>
+                <tr><td class="label-col">h (සෘජු උස)</td><td class="eq-col">=</td><td>√576 = 24 m</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: බිත්තියේ සෘජු උස (h) = 24 m</div>
+        </div>
+    </div>
+
+    <!-- කේතුව සූත්‍ර සහ රූපය -->
+    <div class="theory-box" style="margin-top: 50px;">
+        <div class="theory-content">
+            <h2>2. කේතුවක පෘෂ්ඨ වර්ගඵලය සහ උස සම්බන්ධය</h2>
+            <p>ආධාරකයේ අරය <span class="sym">r</span>, <span class="sym">l</span> (ඇල උස), <span class="sym">h</span> (සෘජු උස) සහ <span class="sym">π</span> = <span class="frac"><span class="num">22</span><span class="den">7</span></span> නම්:</p>
+            <div class="formula">වක්‍ර පෘෂ්ඨ වර්ගඵලය = πrl</div><br>
+            <div class="formula">මුළු පෘෂ්ඨ වර්ගඵලය = πrl + πr²</div><br>
+            <div class="formula">l² = r² + h²</div>
+        </div>
+        <div class="theory-diagram">
+            <svg width="215" height="150" viewBox="0 0 215 150">
+                <ellipse cx="98" cy="116" rx="52" ry="15" fill="rgba(79, 140, 255, 0.2)" stroke="#4f8cff" stroke-width="2"/>
+                <line x1="98" y1="20" x2="46" y2="116" stroke="#4f8cff" stroke-width="2.5"/>
+                <line x1="98" y1="20" x2="150" y2="116" stroke="#4f8cff" stroke-width="2.5"/>
+                <line x1="98" y1="20" x2="98" y2="116" stroke="#00c853" stroke-width="2" stroke-dasharray="4,3"/>
+                <line x1="98" y1="116" x2="150" y2="116" stroke="#ffb300" stroke-width="2" stroke-dasharray="4,3"/>
+                <polyline points="98,104 110,104 110,116" fill="none" stroke="#00c853" stroke-width="1.5"/>
+                <circle cx="98" cy="116" r="2.5" fill="#ffb300"/>
+                <text x="115" y="111" fill="#ffb300">r</text>
+                <text x="128" y="60" class="svg-label-val" font-size="11">l (ඇල උස)</text>
+                <text x="6" y="72" fill="#00c853" font-size="11">h (සෘජු උස)</text>
+            </svg>
+        </div>
+    </div>
+
+    <h2 class="section-title">කොටස B: කේතුවක පෘෂ්ඨ වර්ගඵලය (ප්‍රශ්න 5)</h2>
+
+    <!-- Q6 -->
+    <div class="question-card" id="card-6">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 06</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                ආධාරකයේ අරය (<span class="sym">r</span>) = <strong>7 cm</strong> සහ <span class="sym">l</span> (ඇල උස) = <strong>10 cm</strong> වන කේතුවක <strong>වක්‍ර පෘෂ්ඨ වර්ගඵලය</strong> සොයන්න. (<span class="sym">π</span> = <span class="frac"><span class="num">22</span><span class="den">7</span></span>)
+            </div>
+            <div class="q-diagram">
+                <svg width="225" height="145" viewBox="0 0 225 145">
+                    <ellipse cx="90" cy="112" rx="50" ry="15" fill="rgba(79, 140, 255, 0.2)" stroke="#4f8cff" stroke-width="2"/>
+                    <line x1="90" y1="20" x2="40" y2="112" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="90" y1="20" x2="140" y2="112" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="90" y1="112" x2="140" y2="112" stroke="#ffb300" stroke-width="2" stroke-dasharray="4,3"/>
+                    <circle cx="90" cy="112" r="2.5" fill="#ffb300"/>
+                    <text x="98" y="106" fill="#ffb300">7 cm</text>
+                    <text x="120" y="60" class="svg-label-val" font-size="11">l (ඇල උස) = 10 cm</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(6, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-6">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">වක්‍ර පෘෂ්ඨ වර්ගඵලය</td><td class="eq-col">=</td><td>πrl</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td><span class="frac"><span class="num">22</span><span class="den">7</span></span> × 7 × 10</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>22 × 10</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>220 cm²</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: වක්‍ර පෘෂ්ඨ වර්ගඵලය = 220 cm²</div>
+        </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card" id="card-7">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 07</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                ආධාරකයේ අරය (<span class="sym">r</span>) = <strong>7 cm</strong> සහ <span class="sym">l</span> (ඇල උස) = <strong>10 cm</strong> වන ඝන කේතුවක <strong>මුළු පෘෂ්ඨ වර්ගඵලය</strong> සොයන්න. (<span class="sym">π</span> = <span class="frac"><span class="num">22</span><span class="den">7</span></span>)
+            </div>
+            <div class="q-diagram">
+                <svg width="225" height="145" viewBox="0 0 225 145">
+                    <ellipse cx="90" cy="112" rx="50" ry="15" fill="rgba(0, 200, 83, 0.25)" stroke="#00c853" stroke-width="2"/>
+                    <line x1="90" y1="20" x2="40" y2="112" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="90" y1="20" x2="140" y2="112" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="90" y1="112" x2="140" y2="112" stroke="#ffb300" stroke-width="2" stroke-dasharray="4,3"/>
+                    <circle cx="90" cy="112" r="2.5" fill="#ffb300"/>
+                    <text x="98" y="106" fill="#ffb300">7 cm</text>
+                    <text x="120" y="60" class="svg-label-val" font-size="11">l (ඇල උස) = 10 cm</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(7, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-7">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">වක්‍ර පෘෂ්ඨ වර්ගඵලය</td><td class="eq-col">=</td><td><span class="frac"><span class="num">22</span><span class="den">7</span></span> × 7 × 10 = 220 cm²</td></tr>
+                <tr><td class="label-col">ආධාරකයේ වර්ගඵලය</td><td class="eq-col">=</td><td><span class="frac"><span class="num">22</span><span class="den">7</span></span> × 7 × 7 = 154 cm²</td></tr>
+                <tr><td class="label-col">මුළු පෘෂ්ඨ වර්ගඵලය</td><td class="eq-col">=</td><td>220 + 154</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>374 cm²</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: මුළු පෘෂ්ඨ වර්ගඵලය = 374 cm²</div>
+        </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-card" id="card-8">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 08</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                ආධාරකයේ අරය (<span class="sym">r</span>) = <strong>14 cm</strong> සහ <span class="sym">l</span> (ඇල උස) = <strong>20 cm</strong> වන කේතුවක <strong>වක්‍ර පෘෂ්ඨ වර්ගඵලය</strong> සොයන්න. (<span class="sym">π</span> = <span class="frac"><span class="num">22</span><span class="den">7</span></span>)
+            </div>
+            <div class="q-diagram">
+                <svg width="225" height="145" viewBox="0 0 225 145">
+                    <ellipse cx="90" cy="112" rx="52" ry="16" fill="rgba(79, 140, 255, 0.2)" stroke="#4f8cff" stroke-width="2"/>
+                    <line x1="90" y1="20" x2="38" y2="112" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="90" y1="20" x2="142" y2="112" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="90" y1="112" x2="142" y2="112" stroke="#ffb300" stroke-width="2" stroke-dasharray="4,3"/>
+                    <circle cx="90" cy="112" r="2.5" fill="#ffb300"/>
+                    <text x="95" y="106" fill="#ffb300">14 cm</text>
+                    <text x="120" y="60" class="svg-label-val" font-size="11">l (ඇල උස) = 20 cm</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(8, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-8">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">වක්‍ර පෘෂ්ඨ වර්ගඵලය</td><td class="eq-col">=</td><td>πrl</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td><span class="frac"><span class="num">22</span><span class="den">7</span></span> × 14 × 20</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>22 × 2 × 20</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>880 cm²</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: වක්‍ර පෘෂ්ඨ වර්ගඵලය = 880 cm²</div>
+        </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-card" id="card-9">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 09</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                කේතුවක ආධාරකයේ අරය (<span class="sym">r</span>) = <strong>7 cm</strong> සහ <span class="sym">h</span> (සෘජු උස) = <strong>24 cm</strong> වේ. එහි <span class="sym">l</span> (ඇල උස) සොයාගෙන, <strong>වක්‍ර පෘෂ්ඨ වර්ගඵලය</strong> සොයන්න. (<span class="sym">π</span> = <span class="frac"><span class="num">22</span><span class="den">7</span></span>)
+            </div>
+            <div class="q-diagram">
+                <svg width="235" height="150" viewBox="0 0 235 150">
+                    <ellipse cx="108" cy="116" rx="46" ry="14" fill="rgba(79, 140, 255, 0.2)" stroke="#4f8cff" stroke-width="2"/>
+                    <line x1="108" y1="14" x2="62" y2="116" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="108" y1="14" x2="154" y2="116" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="108" y1="14" x2="108" y2="116" stroke="#00c853" stroke-width="2" stroke-dasharray="4,3"/>
+                    <line x1="108" y1="116" x2="154" y2="116" stroke="#ffb300" stroke-width="2" stroke-dasharray="4,3"/>
+                    <polyline points="108,104 120,104 120,116" fill="none" stroke="#00c853" stroke-width="1.5"/>
+                    <circle cx="108" cy="116" r="2.5" fill="#ffb300"/>
+                    <text x="118" y="110" fill="#ffb300">7 cm</text>
+                    <text x="4" y="70" fill="#00c853" font-size="11">h (සෘජු උස) = 24 cm</text>
+                    <text x="138" y="58" class="svg-label-unknown" font-size="11">l (ඇල උස) = ?</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(9, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-9">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">l² (ඇල උස²)</td><td class="eq-col">=</td><td>r² + h² = 7² + 24² = 49 + 576 = 625</td></tr>
+                <tr><td class="label-col">l (ඇල උස)</td><td class="eq-col">=</td><td>√625 = 25 cm</td></tr>
+                <tr><td class="label-col">වක්‍ර පෘෂ්ඨ වර්ගඵලය</td><td class="eq-col">=</td><td><span class="frac"><span class="num">22</span><span class="den">7</span></span> × 7 × 25</td></tr>
+                <tr><td class="label-col"></td><td class="eq-col">=</td><td>22 × 25 = 550 cm²</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: වක්‍ර පෘෂ්ඨ වර්ගඵලය = 550 cm²</div>
+        </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-card" id="card-10">
+        <div class="q-header">
+            <span class="q-number">ගැටළුව 10</span>
+        </div>
+        <div class="q-body">
+            <div class="q-text">
+                ඝන කේතුවක ආධාරකයේ අරය (<span class="sym">r</span>) = <strong>21 cm</strong> සහ <span class="sym">h</span> (සෘජු උස) = <strong>28 cm</strong> වේ. එහි <span class="sym">l</span> (ඇල උස) සොයාගෙන, <strong>මුළු පෘෂ්ඨ වර්ගඵලය</strong> සොයන්න. (<span class="sym">π</span> = <span class="frac"><span class="num">22</span><span class="den">7</span></span>)
+            </div>
+            <div class="q-diagram">
+                <svg width="235" height="150" viewBox="0 0 235 150">
+                    <ellipse cx="108" cy="116" rx="48" ry="15" fill="rgba(0, 200, 83, 0.25)" stroke="#00c853" stroke-width="2"/>
+                    <line x1="108" y1="16" x2="60" y2="116" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="108" y1="16" x2="156" y2="116" stroke="#4f8cff" stroke-width="2.5"/>
+                    <line x1="108" y1="16" x2="108" y2="116" stroke="#00c853" stroke-width="2" stroke-dasharray="4,3"/>
+                    <line x1="108" y1="116" x2="156" y2="116" stroke="#ffb300" stroke-width="2" stroke-dasharray="4,3"/>
+                    <polyline points="108,104 120,104 120,116" fill="none" stroke="#00c853" stroke-width="1.5"/>
+                    <circle cx="108" cy="116" r="2.5" fill="#ffb300"/>
+                    <text x="115" y="110" fill="#ffb300">21 cm</text>
+                    <text x="4" y="70" fill="#00c853" font-size="11">h (සෘජු උස) = 28 cm</text>
+                    <text x="138" y="58" class="svg-label-unknown" font-size="11">l (ඇල උස) = ?</text>
+                </svg>
+            </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer(10, this)">Reveal Answer</button>
+        <div class="answer-box" id="ans-10">
+            <div class="answer-title">විසඳුම</div>
+            <table class="work-table">
+                <tr><td class="label-col">l² (ඇල උස²)</td><td class="eq-col">=</td><td>21² + 28² = 441 + 784 = 1225</td></tr>
+                <tr><td class="label-col">l (ඇල උස)</td><td class="eq-col">=</td><td>√1225 = 35 cm</td></tr>
+                <tr><td class="label-col">වක්‍ර පෘෂ්ඨ වර්ගඵලය</td><td class="eq-col">=</td><td><span class="frac"><span class="num">22</span><span class="den">7</span></span> × 21 × 35 = 22 × 3 × 35 = 2310 cm²</td></tr>
+                <tr><td class="label-col">ආධාරකයේ වර්ගඵලය</td><td class="eq-col">=</td><td><span class="frac"><span class="num">22</span><span class="den">7</span></span> × 21 × 21 = 22 × 3 × 21 = 1386 cm²</td></tr>
+                <tr><td class="label-col">මුළු පෘෂ්ඨ වර්ගඵලය</td><td class="eq-col">=</td><td>2310 + 1386 = 3696 cm²</td></tr>
+            </table>
+            <div class="final-answer">පිළිතුර: මුළු පෘෂ්ඨ වර්ගඵලය = 3696 cm²</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleAnswer(id, btn) {
+        const ansBox = document.getElementById(`ans-${id}`);
+        const isOpen = ansBox.style.display === 'block';
+        ansBox.style.display = isOpen ? 'none' : 'block';
+        btn.textContent = isOpen ? 'Reveal Answer' : 'Hide Answer';
+    }
+</script>
+
+</body>
+</html>
