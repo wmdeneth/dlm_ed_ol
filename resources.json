@@ -33,5 +33,12 @@
     "title": "වර්ගඵලය සහ පරිමාව",
     "description": "All exam questions (2020-2026)",
     "href": "wargapalaya parima.html"
+  },
+  {
+    "grade": "grade-11",
+    "section": "Past Papers",
+    "title": "2020-2026 past paper",
+    "description": "merged documents of all 20-26 maths papers",
+    "href": "20-26.pdf"
   }
 ]
