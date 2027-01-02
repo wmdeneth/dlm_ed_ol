@@ -22,7 +22,7 @@ Open the website and click **Admin**, enter PIN `1962`, then choose **Upload HTM
 - **Upload HTML**: Saves the selected file and adds it to the chosen grade and section.
 - **Add Link**: Adds an HTML or PDF file already in the repository to the chosen grade and section.
 
-On GitHub Pages, enter a fine-grained GitHub token with repository Contents read/write access. Uploads, links, edits, and deletes update `resources.json` in the repository; the live resource list uses that manifest as its source of truth. When opened directly from a local file (`file://`), changes are stored only in that browser with `localStorage`.
+On GitHub Pages, enter a fine-grained GitHub token with repository Contents read/write access. Uploads, links, edits, and deletes update `resources.json` in the repository; the live resource list uses that manifest as its source of truth and shows the most recently added or edited resource first in each section. When opened directly from a local file (`file://`), changes are stored only in that browser with `localStorage`.
 
 The server also provides `/admin` and verifies the PIN again on the upload endpoint. To change the PIN, set `ADMIN_PIN` in `.env`.
 

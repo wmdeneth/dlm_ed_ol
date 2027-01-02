@@ -177,31 +177,8 @@ function renderSection(sectionName, items) {
   `;
 }
 
-function getResourceDate(resource) {
-  const match = /^(\d{2})\/(\d{2})\/(\d{2})(?:\s|$)/.exec(resource.title);
-  if (!match) return null;
-
-  const [, year, month, day] = match.map(Number);
-  const timestamp = Date.UTC(2000 + year, month - 1, day);
-  const date = new Date(timestamp);
-  if (date.getUTCFullYear() !== 2000 + year ||
-      date.getUTCMonth() !== month - 1 ||
-      date.getUTCDate() !== day) {
-    return null;
-  }
-  return timestamp;
-}
-
-function sortResources(items) {
-  return items
-    .map((resource, index) => ({ resource, index, date: getResourceDate(resource) }))
-    .sort((a, b) => {
-      if (a.date === null && b.date === null) return a.index - b.index;
-      if (a.date === null) return -1;
-      if (b.date === null) return 1;
-      return b.date - a.date || a.index - b.index;
-    })
-    .map(({ resource }) => resource);
+function newestResourcesFirst(items) {
+  return items.slice().reverse();
 }
 
 function renderGrade(grade) {
@@ -214,7 +191,7 @@ function renderGrade(grade) {
         <p>Choose a section to get started. <span lang="si">ඔබට අවශ්‍ය කොටස තෝරන්න.</span></p>
       </header>
       <div class="category-grid">
-        ${Object.entries(grade.sections).map(([name, items]) => renderSection(name, sortResources(items))).join("")}
+        ${Object.entries(grade.sections).map(([name, items]) => renderSection(name, newestResourcesFirst(items))).join("")}
       </div>
     </section>
   `;
