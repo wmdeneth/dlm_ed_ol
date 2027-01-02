@@ -103,7 +103,7 @@ async function loadAnnouncements() {
   }
 
   try {
-    const response = await fetch("announcements.json", { cache: "no-store" });
+    const response = await fetch(`announcements.json?refresh=${Date.now()}`, { cache: "no-store" });
     if (response.ok) {
       const saved = await response.json();
       announcements = Array.isArray(saved) ? saved : [];
@@ -436,7 +436,7 @@ async function getAnnouncements() {
 
   if (window.location.protocol === "file:" || !isGitHubPages) {
     try {
-      const response = await fetch("announcements.json", { cache: "no-store" });
+      const response = await fetch(`announcements.json?refresh=${Date.now()}`, { cache: "no-store" });
       if (response.ok) {
         const manifest = await response.json();
         if (Array.isArray(manifest)) return manifest;
@@ -450,7 +450,7 @@ async function getAnnouncements() {
     }
   }
 
-  const response = await fetch("announcements.json", { cache: "no-store" });
+  const response = await fetch(`announcements.json?refresh=${Date.now()}`, { cache: "no-store" });
   if (response.ok) {
     const manifest = await response.json();
     if (Array.isArray(manifest)) return manifest;
