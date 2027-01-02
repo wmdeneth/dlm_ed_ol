@@ -352,8 +352,9 @@ function moveManifestResourceToEnd(manifest, resource, previousHref = resource.h
 }
 
 async function githubApi(path, token, options = {}) {
+  const method = options.method || "GET";
   const response = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}${options.params || ""}`, {
-    method: options.method || "GET",
+    method,
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
@@ -364,6 +365,9 @@ async function githubApi(path, token, options = {}) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 404 && method !== "GET") {
+      throw new Error(`GitHub returned Not Found while updating ${path}. Check that the token has Contents: Read and write access to ${GITHUB_OWNER}/${GITHUB_REPO}.`);
+    }
     throw new Error(data.message || `GitHub API error (${response.status}).`);
   }
   return data;
