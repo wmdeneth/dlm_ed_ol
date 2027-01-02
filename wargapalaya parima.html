@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O/L ගණිතය වර්ගඵලය සහ පරිමාව - පිළිතුරු සහිතව</title>
+<style>
+:root{
+  --bg:#e8eef0;
+  --card:#fff;
+  --ink:#12303a;
+  --on:#0f6e74;
+  --ans-bg:#f2f8f8;
+  --ans-border:#0f6e74;
+  --btn-bg:#0f6e74;
+  --btn-ink:#fff;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#101c21;
+    --card:#18292f;
+    --ink:#dcebee;
+    --on:#5cc2c7;
+    --ans-bg:#122127;
+    --ans-border:#5cc2c7;
+    --btn-bg:#5cc2c7;
+    --btn-ink:#0e1c21;
+    color-scheme:dark;
+  }
+}
+body{
+  margin:0 auto;
+  max-width:780px;
+  padding:20px 14px;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.9 "Noto Sans Sinhala","Iskoola Pota",sans-serif;
+}
+h1{font-size:1.5rem;border-bottom:3px double var(--on);padding-bottom:6px}
+article{
+  background:var(--card);
+  border-left:5px solid var(--on);
+  padding:14px 20px;
+  margin:18px 0;
+  border-radius:0 8px 8px 0;
+  box-shadow:0 2px 6px rgba(0,0,0,0.06);
+  break-inside:avoid;
+}
+header{display:flex;justify-content:space-between;color:var(--on);font-size:.9rem}
+p{margin:8px 0}
+svg{display:block;width:100%;max-width:420px;margin:14px auto 0}
+.fr{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  line-height:1.15;
+  font-size:.9em;
+  margin:0 2px;
+}
+.fr span{display:block;padding:1px 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.eq-line{
+  margin:8px 0 8px 16px;
+  line-height:2.1;
+}
+.step-title{
+  font-weight:700;
+  color:var(--on);
+  margin-top:10px;
+  margin-bottom:4px;
+}
+.ans-final{
+  display:inline-block;
+  margin-top:6px;
+  padding:2px 10px;
+  border:1.5px solid var(--on);
+  border-radius:5px;
+  font-weight:700;
+  background:var(--card);
+}
+.btn-wrap{margin-top:12px}
+.reveal-btn{
+  background:var(--btn-bg);
+  color:var(--btn-ink);
+  border:none;
+  padding:7px 14px;
+  border-radius:6px;
+  font:inherit;
+  font-size:.92rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:opacity .15s;
+}
+.reveal-btn:hover{opacity:.88}
+.answer-box{
+  display:none;
+  margin-top:12px;
+  padding:12px 16px;
+  background:var(--ans-bg);
+  border:1px dashed var(--ans-border);
+  border-radius:6px;
+}
+.answer-box.show{display:block}
+li{margin:6px 0}
+h2{margin-top:2em;color:var(--on)}
+.no{font-size:1.5rem;font-weight:700;color:var(--on)}
+@media print{
+  body{background:#fff}
+  .reveal-btn{display:none}
+  .answer-box{display:block}
+}
+</style>
+</head>
+<body>
+
+<h1>O/L ගණිතය · I පත්‍රය: වර්ගඵලය සහ පරිමාව</h1>
+
+<!-- 1 -->
+<article>
+<div class="no">1.</div>
+<header><b>2020</b><span>A කොටස · ප්‍රශ්නය 23</span></header>
+<p><i>(a)</i> රූපයේ සහ <i>(b)</i> රූපයේ දැක්වෙන කේන්ද්‍රික ඛණ්ඩවල චාප දිග සමාන වේ. <i>R</i> හි අගය සොයන්න.
+<svg viewBox="0 0 420 200" role="img" aria-label="(a) 45° කේන්ද්‍රික ඛණ්ඩය, අරය R cm; (b) 90° කේන්ද්‍රික ඛණ්ඩය, අරය 7 cm" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M20 140H200A180 180 0 0 0 147.3 12.7Z M58 140A38 38 0 0 0 46.9 113.1"/><path d="M280 140H370A90 90 0 0 0 280 50Z M280 128H292V140"/>
+<path d="M20 158H200M28 154L20 158l8 4M192 154l8 4-8 4M280 158H370M288 154l-8 4 8 4M362 154l8 4-8 4"/>
+<g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="75" y="132">45°</text><text x="110" y="176"><tspan font-style="italic">R</tspan> cm</text><text x="325" y="176">7 cm</text><text x="110" y="196">(a) රූපය</text><text x="325" y="196">(b) රූපය</text></g></svg></p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">චාප දිග සූත්‍රය = <span class="fr"><span><i>θ</i></span><span>360°</span></span> × 2<i>πr</i></div>
+  <div class="eq-line"><i>(a)</i> චාප දිග = <i>(b)</i> චාප දිග</div>
+  <div class="eq-line"><span class="fr"><span>45°</span><span>360°</span></span> × 2<i>πR</i> = <span class="fr"><span>90°</span><span>360°</span></span> × 2<i>π</i> × 7</div>
+  <div class="eq-line">දෙපැත්තෙන්ම <span class="fr"><span>2<i>π</i></span><span>360°</span></span> කපා හැරිය විට:</div>
+  <div class="eq-line">45 × <i>R</i> = 90 × 7</div>
+  <div class="eq-line"><i>R</i> = <span class="fr"><span>90 × 7</span><span>45</span></span> = 2 × 7</div>
+  <div class="ans-final"><i>R</i> = 14</div>
+</div>
+</article>
+
+<!-- 2 -->
+<article>
+<div class="no">2.</div>
+<header><b>2021(2022)</b><span>A කොටස · ප්‍රශ්නය 12</span></header>
+<p>අරය 7 cm ක් ද උස 5 cm ක් ද වූ ඝන ඍජු වෘත්තාකාර සිලින්ඩරයක වක්‍ර පෘෂ්ඨය සම්පූර්ණයෙන් ආවරණය කිරීම සඳහා භාවිත කළ හැකි කඩදාසියක අවම වර්ගඵලය සොයන්න. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">වක්‍ර පෘෂ්ඨයේ වර්ගඵලය = 2<i>πrh</i></div>
+  <div class="eq-line">= 2 × <span class="fr"><span>22</span><span>7</span></span> × 7 × 5</div>
+  <div class="eq-line">= 2 × 22 × 5</div>
+  <div class="ans-final">= 220 cm²</div>
+</div>
+</article>
+
+<!-- 3 -->
+<article>
+<div class="no">3.</div>
+<header><b>2022(2023)</b><span>A කොටස · ප්‍රශ්නය 4</span></header>
+<p>අරය 14 cm ක් වන වෘත්තයකින්, කේන්ද්‍රයේ කෝණය 45° ක් වන කේන්ද්‍රික ඛණ්ඩයක් කපා වෙන් කර ඇත. එම කේන්ද්‍රික ඛණ්ඩයේ වර්ගඵලය සොයන්න. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">කේන්ද්‍රික ඛණ්ඩයේ වර්ගඵලය = <span class="fr"><span><i>θ</i></span><span>360°</span></span> × <i>πr</i>²</div>
+  <div class="eq-line">= <span class="fr"><span>45°</span><span>360°</span></span> × <span class="fr"><span>22</span><span>7</span></span> × 14 × 14</div>
+  <div class="eq-line">= <span class="fr"><span>1</span><span>8</span></span> × 22 × 2 × 14</div>
+  <div class="eq-line">= <span class="fr"><span>11 × 14</span><span>2</span></span> = 11 × 7</div>
+  <div class="ans-final">= 77 cm²</div>
+</div>
+</article>
+
+<!-- 4 -->
+<article>
+<div class="no">4.</div>
+<header><b>2022(2023)</b><span>A කොටස · ප්‍රශ්නය 11</span></header>
+<p>පතුලේ විෂ්කම්භය 14 cm වූ ඍජු වෘත්ත සිලින්ඩරයක වක්‍ර පෘෂ්ඨයේ වර්ගඵලය 352 cm² වේ. සිලින්ඩරයේ උස සොයන්න.</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">අරය (<i>r</i>) = <span class="fr"><span>14</span><span>2</span></span> = 7 cm</div>
+  <div class="eq-line">2<i>πrh</i> = 352</div>
+  <div class="eq-line">2 × <span class="fr"><span>22</span><span>7</span></span> × 7 × <i>h</i> = 352</div>
+  <div class="eq-line">44<i>h</i> = 352</div>
+  <div class="eq-line"><i>h</i> = <span class="fr"><span>352</span><span>44</span></span></div>
+  <div class="ans-final">උස (<i>h</i>) = 8 cm</div>
+</div>
+</article>
+
+<!-- 5 -->
+<article>
+<div class="no">5.</div>
+<header><b>2022(2023)</b><span>A කොටස · ප්‍රශ්නය 21</span></header>
+<p>ඍජු වෘත්ත සිලින්ඩර දෙකක උස සමාන වේ. ඒවා අතුරෙන් කුඩා සිලින්ඩරයේ පතුලේ අරය 10 cm ක් වේ. විශාල සිලින්ඩරයේ පරිමාව, කුඩා සිලින්ඩරයේ පරිමාව මෙන් 4 ගුණයකි. විශාල සිලින්ඩරයේ පතුලේ අරය සොයන්න. (පතුලේ අරය <i>r</i> සහ උස <i>h</i> වන ඍජු වෘත්ත සිලින්ඩරයක පරිමාව <i>πr</i>²<i>h</i> වේ.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">විශාල සිලින්ඩරයේ අරය <i>R</i> සහ පොදු උස <i>h</i> යැයි ගනිමු.</div>
+  <div class="eq-line"><i>πR</i>²<i>h</i> = 4 × <i>π</i> × 10² × <i>h</i></div>
+  <div class="eq-line"><i>R</i>² = 4 × 100 = 400</div>
+  <div class="eq-line"><i>R</i> = √400</div>
+  <div class="ans-final"><i>R</i> = 20 cm</div>
+</div>
+</article>
+
+<!-- 6 -->
+<article>
+<div class="no">6.</div>
+<header><b>2023(2024)</b><span>A කොටස · ප්‍රශ්නය 14</span></header>
+<p>පතුලේ වර්ගඵලය 77 cm² වූ ඍජු ප්‍රිස්ම හැඩැති භාජනයක 20 cm ක් උසට ජලය පිරී ඇත. මෙම ජලය සියල්ලම පතුලේ අරය 7 cm වූ ඍජු වෘත්තාකාර සිලින්ඩරාකාර භාජනයකට වත් කළ විට එම භාජනයේ කොපමණ උසකට ජලය පිරෙයි ද? (පතුලේ අරය <i>r</i> සහ උස <i>h</i> වන ඍජු වෘත්ත සිලින්ඩරයක පරිමාව <i>πr</i>²<i>h</i> වේ.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">සිලින්ඩරයේ ජල පරිමාව = ප්‍රිස්මයේ ජල පරිමාව</div>
+  <div class="eq-line"><i>πr</i>²<i>h</i> = 77 × 20</div>
+  <div class="eq-line"><span class="fr"><span>22</span><span>7</span></span> × 7 × 7 × <i>h</i> = 77 × 20</div>
+  <div class="eq-line">154 × <i>h</i> = 77 × 20</div>
+  <div class="eq-line"><i>h</i> = <span class="fr"><span>77 × 20</span><span>154</span></span> = <span class="fr"><span>20</span><span>2</span></span></div>
+  <div class="ans-final">උස = 10 cm</div>
+</div>
+</article>
+
+<!-- 7 -->
+<article>
+<div class="no">7.</div>
+<header><b>2023(2024)</b><span>A කොටස · ප්‍රශ්නය 21</span></header>
+<p>පතුලේ අරය <i>r</i> cm ද උස <i>h</i> cm ද වූ ඝන ඍජු වෘත්ත සිලින්ඩරයක වක්‍ර පෘෂ්ඨයේ වර්ගඵලය, සිලින්ඩරයේ පතුලේ වර්ගඵලය මෙන් හතර ගුණයක් නම් සිලින්ඩරයේ උස පතුලේ අරය මෙන් කී ගුණයක් ද?</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">2<i>πrh</i> = 4 × <i>πr</i>²</div>
+  <div class="eq-line">දෙපැත්තම 2<i>πr</i> න් බෙදමු:</div>
+  <div class="eq-line"><i>h</i> = <span class="fr"><span>4<i>πr</i>²</span><span>2<i>πr</i></span></span> = 2<i>r</i></div>
+  <div class="ans-final">දෙගුණයකි (2)</div>
+</div>
+</article>
+
+<!-- 8 -->
+<article>
+<div class="no">8.</div>
+<header><b>2024(2025)</b><span>A කොටස · ප්‍රශ්නය 10</span></header>
+<p>ඝන ඍජු වෘත්ත සිලින්ඩරයක උස එහි පතුලේ අරය <i>r</i> මෙන් තුන් ගුණයකි. සිලින්ඩරයේ වක්‍ර පෘෂ්ඨයේ සම්පූර්ණයෙන් තීන්ත ගෑමට අවශ්‍ය තීන්ත ප්‍රමාණය එහි පතුලේ පමණක් තීන්ත ගෑමට අවශ්‍ය තීන්ත ප්‍රමාණය මෙන් කී ගුණයක් ද? (පතුලේ අරය <i>r</i> ද උස <i>h</i> ද වූ ඍජු වෘත්ත සිලින්ඩරයක වක්‍ර පෘෂ්ඨ වර්ගඵලය 2<i>πrh</i> වේ.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">මෙහි <i>h</i> = 3<i>r</i> වේ.</div>
+  <div class="eq-line">අවශ්‍ය අනුපාතය = <span class="fr"><span>වක්‍ර පෘෂ්ඨ වර්ගඵලය</span><span>පතුලේ වර්ගඵලය</span></span></div>
+  <div class="eq-line">= <span class="fr"><span>2<i>πr</i> × 3<i>r</i></span><span><i>πr</i>²</span></span> = <span class="fr"><span>6<i>πr</i>²</span><span><i>πr</i>²</span></span> = 6</div>
+  <div class="ans-final">6 ගුණයකි</div>
+</div>
+</article>
+
+<!-- 9 -->
+<article>
+<div class="no">9.</div>
+<header><b>2024(2025)</b><span>A කොටස · ප්‍රශ්නය 18</span></header>
+<p>ඍජු ප්‍රිස්මයක ත්‍රිකෝණාකාර හරස්කඩ වර්ගඵලය 616 cm² කි. එම ප්‍රිස්මයේ උසට සමාන උසක් සහිත සහ පතුලේ අරය <i>r</i> වන ඍජු වෘත්ත සිලින්ඩරයක පරිමාව, ප්‍රිස්මයේ පරිමාවට සමාන වේ. <i>r</i> හි අගය සෙන්ටිමීටරවලින් සොයන්න. (පතුලේ අරය <i>r</i> සහ උස <i>h</i> වන ඍජු වෘත්ත සිලින්ඩරයක පරිමාව <i>πr</i>²<i>h</i> වේ.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">උසවල් සමාන නිසා පතුල්වල වර්ගඵල සමාන වේ.</div>
+  <div class="eq-line"><i>πr</i>²<i>h</i> = 616<i>h</i></div>
+  <div class="eq-line"><span class="fr"><span>22</span><span>7</span></span> × <i>r</i>² = 616</div>
+  <div class="eq-line"><i>r</i>² = <span class="fr"><span>616 × 7</span><span>22</span></span> = 28 × 7 = 196</div>
+  <div class="eq-line"><i>r</i> = √196</div>
+  <div class="ans-final"><i>r</i> = 14 cm</div>
+</div>
+</article>
+
+<!-- 10 -->
+<article>
+<div class="no">10.</div>
+<header><b>2025(2026)</b><span>A කොටස · ප්‍රශ්නය 16</span></header>
+<p>ඍජු වෘත්ත සිලින්ඩරයක උස එහි පතුලේ අරය මෙන් දෙගුණයක් වන අතර එහි පරිමාව 2156 cm³ වේ. මෙම සිලින්ඩරයේ පතුලේ අරය සොයන්න. (පතුලේ අරය <i>r</i> සහ උස <i>h</i> වන ඍජු වෘත්ත සිලින්ඩරයක පරිමාව <i>πr</i>²<i>h</i> වේ.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">මෙහි <i>h</i> = 2<i>r</i> වේ.</div>
+  <div class="eq-line"><i>πr</i>² × 2<i>r</i> = 2156</div>
+  <div class="eq-line">2 × <span class="fr"><span>22</span><span>7</span></span> × <i>r</i>³ = 2156</div>
+  <div class="eq-line"><i>r</i>³ = <span class="fr"><span>2156 × 7</span><span>44</span></span> = 49 × 7 = 343</div>
+  <div class="eq-line"><i>r</i> = ∛343</div>
+  <div class="ans-final"><i>r</i> = 7 cm</div>
+</div>
+</article>
+
+<!-- 11 -->
+<article>
+<div class="no">11.</div>
+<header><b>2026</b><span>A කොටස · ප්‍රශ්නය 12</span></header>
+<p>ත්‍රිකෝණාකාර හරස්කඩ වර්ගඵලය 44 cm² ක් වූ ද උස 21 cm ක් වූ ද ඍජු ප්‍රිස්මයක පරිමාවට සමාන පරිමාවක් ඇති, පතුලේ අරය 7 cm වූ ඍජු වෘත්ත සිලින්ඩරයක උස සොයන්න. (පතුලේ අරය <i>r</i> සහ උස <i>h</i> වන ඍජු වෘත්ත සිලින්ඩරයක පරිමාව <i>πr</i>²<i>h</i> වේ.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line"><i>πr</i>²<i>h</i> = හරස්කඩ වර්ගඵලය × උස</div>
+  <div class="eq-line"><span class="fr"><span>22</span><span>7</span></span> × 7 × 7 × <i>h</i> = 44 × 21</div>
+  <div class="eq-line">22 × 7 × <i>h</i> = 44 × 21</div>
+  <div class="eq-line"><i>h</i> = <span class="fr"><span>44 × 21</span><span>22 × 7</span></span> = 2 × 3</div>
+  <div class="ans-final">උස (<i>h</i>) = 6 cm</div>
+</div>
+</article>
+
+<!-- 12 -->
+<article>
+<div class="no">12.</div>
+<header><b>2026</b><span>A කොටස · ප්‍රශ්නය 20</span></header>
+<p>වක්‍ර පෘෂ්ඨවල වර්ගඵල සමාන වූ ඝන ඍජු වෘත්ත සිලින්ඩර දෙකක් ඇත. එක් සිලින්ඩරයක පතුලේ අරය <i>r</i> cm ද උස 6<i>r</i> cm ද වේ. අනෙක් සිලින්ඩරයේ පතුලේ අරය 2<i>r</i> cm ද උස 48 cm ද වේ නම් <i>r</i> හි අගය සොයන්න. (පතුලේ අරය <i>r</i> ද උස <i>h</i> ද වූ ඍජු වෘත්ත සිලින්ඩරයක වක්‍ර පෘෂ්ඨ වර්ගඵලය 2<i>πrh</i> වේ.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">පියවරෙන් පියවර පිළිතුර:</div>
+  <div class="eq-line">2<i>π</i>(<i>r</i>)(6<i>r</i>) = 2<i>π</i>(2<i>r</i>)(48)</div>
+  <div class="eq-line">දෙපැත්තෙන්ම 2<i>πr</i> කපා හැරිය විට:</div>
+  <div class="eq-line">6<i>r</i> = 2 × 48 = 96</div>
+  <div class="eq-line"><i>r</i> = <span class="fr"><span>96</span><span>6</span></span></div>
+  <div class="ans-final"><i>r</i> = 16</div>
+</div>
+</article>
+
+<h2>I පත්‍රය, B කොටස</h2>
+
+<!-- 13 -->
+<article>
+<div class="no">13.</div>
+<header><b>2020</b><span>B කොටස · ප්‍රශ්නය 2</span></header>
+<p>රූපයේ දැක්වෙන්නේ <i>ABCD</i> ඍජුකෝණාස්‍රාකාර කොටසකට යාවූ අරය 14 m වූ අර්ධ වෘත්තාකාර කොටසක් සහිත මල් පාත්තියකි. මල් පාත්තියට පිටතින් අඳුරු කර ඇති ඍජුකෝණාස්‍රාකාර කොටස් දෙකේ ගල් අතුරා ඇත. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</p>
+<svg viewBox="0 0 300 340" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="currentColor"/></pattern></defs><path d="M40 150A110 110 0 0 1 260 150H205V310H95V150Z"/><path d="M95 150H205" stroke-dasharray="5"/><path d="M40 150H95V310H40Z M205 150H260V310H205Z" fill="url(#h)"/><path d="M40 225H95 M205 225H260"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="95" y="142">A</text><text x="205" y="142">D</text><text x="95" y="330">B</text><text x="205" y="330">C</text><text x="67" y="218">7 m</text><text x="233" y="218">7 m</text></g></svg>
+<ol type="i">
+  <li>මල් පාත්තියේ ඍජුකෝණාස්‍රාකාර කොටසේ <i>BC</i> දිග සොයන්න.</li>
+  <li>මල් පාත්තියේ අර්ධ වෘත්තාකාර කොටසේ වර්ගඵලය සොයන්න.</li>
+  <li>අර්ධ වෘත්තාකාර කොටසේ වර්ගඵලය ගල් අතුරා ඇති කොටස් දෙකේ වර්ගඵලවල එකතුවට සමාන නම් ඍජුකෝණාස්‍රාකාර කොටසේ <i>AB</i> දිග සොයන්න.</li>
+  <li>මුළු මල් පාත්තියේ පරිමිතිය සොයා එම පරිමිතියට සමාන පරිමිතියක් ඇති, අර්ධ වෘත්තයේ විෂ්කම්භයට සමාන පළලක් ඇති ඍජුකෝණාස්‍රයක දිග සොයන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) <i>BC</i> දිග:</div>
+  <div class="eq-line">විෂ්කම්භය = 2 × 14 = 28 m</div>
+  <div class="eq-line"><i>BC</i> = 28 − (7 + 7) = 28 − 14 = <span class="ans-final">14 m</span></div>
+
+  <div class="step-title">(ii) අර්ධ වෘත්තාකාර කොටසේ වර්ගඵලය:</div>
+  <div class="eq-line">වර්ගඵලය = <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>22</span><span>7</span></span> × 14 × 14 = 11 × 28 = <span class="ans-final">308 m²</span></div>
+
+  <div class="step-title">(iii) <i>AB</i> දිග:</div>
+  <div class="eq-line">ගල් අතුරා ඇති කොටස් දෙකේ වර්ගඵලය = 2 × (7 × <i>AB</i>) = 14 × <i>AB</i></div>
+  <div class="eq-line">14 × <i>AB</i> = 308</div>
+  <div class="eq-line"><i>AB</i> = <span class="fr"><span>308</span><span>14</span></span> = <span class="ans-final">22 m</span></div>
+
+  <div class="step-title">(iv) මුළු පරිමිතිය සහ ඍජුකෝණාස්‍රයේ දිග:</div>
+  <div class="eq-line">අර්ධ වෘත්ත චාප දිග = <span class="fr"><span>1</span><span>2</span></span> × 2 × <span class="fr"><span>22</span><span>7</span></span> × 14 = 44 m</div>
+  <div class="eq-line">මුළු පරිමිතිය = 44 + 7 + 22 + 14 + 22 + 7 = <span class="ans-final">116 m</span></div>
+  <div class="eq-line">නව ඍජුකෝණාස්‍රයේ පළල = 28 m. දිග <i>l</i> යැයි ගනිමු:</div>
+  <div class="eq-line">2(<i>l</i> + 28) = 116 ⇒ <i>l</i> + 28 = 58 ⇒ <i>l</i> = <span class="ans-final">30 m</span></div>
+</div>
+</article>
+
+<!-- 14 -->
+<article>
+<div class="no">14.</div>
+<header><b>2021(2022)</b><span>B කොටස · ප්‍රශ්නය 2</span></header>
+<p>රූපයේ දැක්වෙන්නේ <i>ABC</i> ඍජුකෝණී ත්‍රිකෝණාකාර බිම් කොටසකින් සහ <i>BC</i> විෂ්කම්භය වන ලෙසට වූ අර්ධ වෘත්තාකාර බිම් කොටසකින් යුත් මල් පාත්තියකි. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</p>
+<svg viewBox="0 0 300 280" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M50 25V160H230Z M50 160A90 90 0 0 0 230 160 M50 148H62V160"/><path d="M50 160H230" stroke-dasharray="5"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="50" y="18">A</text><text x="35" y="165">B</text><text x="245" y="165">C</text><text x="22" y="95">21 m</text><text x="140" y="180">28 m</text></g></svg>
+<ol type="i">
+  <li><i>AC</i> හි දිග සොයන්න. (ඉඟිය: 28 = 4 × 7, 21 = 3 × 7)</li>
+  <li>සම්පූර්ණ මල් පාත්තිය වටා වැටක් තැනීමට අවශ්‍ය ය. එම වැටෙහි දිග සොයන්න.</li>
+  <li>අර්ධ වෘත්තාකාර කොටසේ වර්ගඵලය සොයන්න.</li>
+  <li>අර්ධ වෘත්තාකාර කොටසේ වර්ගඵලයට සමාන වර්ගඵලයකින් යුත් ඍජුකෝණාස්‍රාකාර කොටසක් <i>AB</i> එක් පාදයක් වන සේ ත්‍රිකෝණයට පිටතින් එකතු කළ යුතු වේ. එම ඍජුකෝණාස්‍රයේ දළ සටහනක් එහි මිනුම් සහිතව ඉහත රූපයේ ඇඳ දක්වන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) <i>AC</i> දිග:</div>
+  <div class="eq-line">3, 4, 5 පයිතගරස් ත්‍රිකය අනුව <i>AC</i> = 5 × 7 = <span class="ans-final">35 m</span></div>
+
+  <div class="step-title">(ii) වැටේ දිග (පරිමිතිය):</div>
+  <div class="eq-line">අර්ධ වෘත්තයේ අරය = <span class="fr"><span>28</span><span>2</span></span> = 14 m</div>
+  <div class="eq-line">චාප දිග = <span class="fr"><span>1</span><span>2</span></span> × 2 × <span class="fr"><span>22</span><span>7</span></span> × 14 = 44 m</div>
+  <div class="eq-line">මුළු වැටේ දිග = 21 + 35 + 44 = <span class="ans-final">100 m</span></div>
+
+  <div class="step-title">(iii) අර්ධ වෘත්තාකාර කොටසේ වර්ගඵලය:</div>
+  <div class="eq-line">වර්ගඵලය = <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>22</span><span>7</span></span> × 14 × 14 = <span class="ans-final">308 m²</span></div>
+
+  <div class="step-title">(iv) ඍජුකෝණාස්‍රයේ මිනුම්:</div>
+  <div class="eq-line"><i>AB</i> = 21 m. පළල = <span class="fr"><span>308</span><span>21</span></span> = <span class="fr"><span>44</span><span>3</span></span> m = <span class="ans-final">14<span class="fr"><span>2</span><span>3</span></span> m</span></div>
+</div>
+</article>
+
+<!-- 15 -->
+<article>
+<div class="no">15.</div>
+<header><b>2022(2023)</b><span>B කොටස · ප්‍රශ්නය 2</span></header>
+<p>රූපයේ <i>ACDF</i> මගින් දැක්වෙන දිග 30 m සහ පළල 14 m වන ඍජුකෝණාස්‍රාකාර බිම්කඩක් <i>BE</i> රේඛාව මගින් සමාන කොටස් දෙකකට බෙදේ. <i>ABGEF</i> මගින් දැක්වෙන කොටස පිහිනුම් තටාකයක් සඳහා වෙන් කර ඇත. එහි <i>BGE</i> යනු අර්ධ වෘත්තාකාර කොටසකි. අඳුරු කර ඇති කොටස තණ පිඩලි ඇල්ලීමට වෙන් කර ඇත. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</p>
+<svg viewBox="0 0 360 200" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><defs><pattern id="g" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="currentColor"/></pattern></defs><path d="M180 30H330V150H180A60 60 0 0 0 180 30Z" fill="url(#g)"/><path d="M30 30H330V150H30Z M180 30A60 60 0 0 1 180 150"/><path d="M180 30V150" stroke-dasharray="5"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="30" y="22">F</text><text x="180" y="22">E</text><text x="330" y="22">D</text><text x="30" y="168">A</text><text x="180" y="168">B</text><text x="330" y="168">C</text><text x="255" y="95">G</text><text x="14" y="95">14 m</text><text x="180" y="190">AC = 30 m</text></g></svg>
+<ol type="i">
+  <li>අර්ධ වෘත්තාකාර කොටසේ අරය සොයන්න.</li>
+  <li>පිහිනුම් තටාකයට වෙන් කළ කොටසේ පරිමිතිය සොයන්න.</li>
+  <li>පිහිනුම් තටාකයට වෙන් කළ කොටසේ වර්ගඵලය සොයන්න.</li>
+  <li>තණ පිඩලි ඇල්ලීමට වෙන් කර ඇති කොටසේ වර්ගඵලයට සමාන වර්ගඵලයක් ඇති ඍජුකෝණාස්‍රාකාර කොටසක් <i>DC</i> එක් පාදයක් වන සේ බිම්කඩට එකතු කළ යුතු නම් එම කොටසේ දළ සටහනක් මිනුම් සහිතව දී ඇති රූපයේම ඇඳ දක්වන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) අරය:</div>
+  <div class="eq-line"><i>r</i> = <span class="fr"><span>14</span><span>2</span></span> = <span class="ans-final">7 m</span></div>
+
+  <div class="step-title">(ii) පිහිනුම් තටාකයේ පරිමිතිය:</div>
+  <div class="eq-line"><i>AB</i> = <i>FE</i> = <span class="fr"><span>30</span><span>2</span></span> = 15 m</div>
+  <div class="eq-line"><i>BGE</i> චාප දිග = <span class="fr"><span>1</span><span>2</span></span> × 2 × <span class="fr"><span>22</span><span>7</span></span> × 7 = 22 m</div>
+  <div class="eq-line">පරිමිතිය = 14 + 15 + 22 + 15 = <span class="ans-final">66 m</span></div>
+
+  <div class="step-title">(iii) පිහිනුම් තටාකයේ වර්ගඵලය:</div>
+  <div class="eq-line"><i>ABEF</i> වර්ගඵලය = 15 × 14 = 210 m²</div>
+  <div class="eq-line">අර්ධ වෘත්ත වර්ගඵලය = <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>22</span><span>7</span></span> × 7 × 7 = 77 m²</div>
+  <div class="eq-line">මුළු වර්ගඵලය = 210 + 77 = <span class="ans-final">287 m²</span></div>
+
+  <div class="step-title">(iv) <i>DC</i> ට යාව එක් කරන ඍජුකෝණාස්‍රය:</div>
+  <div class="eq-line">තණ පිඩලි කොටසේ වර්ගඵලය = 210 − 77 = 133 m²</div>
+  <div class="eq-line"><i>DC</i> = 14 m. එම නිසා දිග = <span class="fr"><span>133</span><span>14</span></span> = <span class="ans-final">9.5 m</span></div>
+</div>
+</article>
+
+<!-- 16 -->
+<article>
+<div class="no">16.</div>
+<header><b>2023(2024)</b><span>B කොටස · ප්‍රශ්නය 2</span></header>
+<p>රූපයේ දැක්වෙන්නේ <i>ABC</i> ඍජුකෝණී ත්‍රිකෝණාකාර බිම් කොටසකින් හා කේන්ද්‍රයේ කෝණය 90° ක් වූ <i>ACD</i> කේන්ද්‍රික ඛණ්ඩයක ආකාරයෙන් යුත් බිම් කොටසකින් සමන්විත එළවළු පාත්තියකි. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</p>
+<svg viewBox="0 0 440 260" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M160 150L76 50A130 130 0 0 1 260 66L403 237L160 150L260 66"/><path d="M151 140L161 131L170 142 M250 74L258 83L268 75"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="148" y="168">A</text><text x="420" y="245">B</text><text x="274" y="62">C</text><text x="62" y="48">D</text></g></svg>
+<ol type="i">
+  <li><i>AD</i> = 7 m වේ. <i>ACD</i> කේන්ද්‍රික ඛණ්ඩ කොටසේ <i>C</i> සිට <i>D</i> තෙක් මායිම දිගේ වැටක් සාදන්නේ නම් වැටේ දිග සොයන්න.</li>
+  <li><i>ACD</i> බිම් කොටසේ වර්ගඵලය සොයන්න.</li>
+  <li><i>ABC</i> බිම් කොටසේ වර්ගඵලය 42 m² නම් <i>BC</i> දිග සොයන්න.</li>
+  <li>කේන්ද්‍රික ඛණ්ඩ ආකාර බිම් කොටසේ වර්ගඵලය මෙන් තුන් ගුණයක වර්ගඵලයක් ඇති ඍජුකෝණාස්‍රාකාර බිම් කොටසක් <i>BC</i> එක් පාදයක් වන සේ එළවළු පාත්තියට පිටතින් එකතු කළ යුතු ය. එම ඍජුකෝණාස්‍රාකාර බිම් කොටසේ පළල සොයා එහි මිනුම් සහිත දළ සටහනක් ඉහත රූපයේම ඇඳ දක්වන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) <i>CD</i> චාප දිග (වැටේ දිග):</div>
+  <div class="eq-line"><span class="fr"><span>90°</span><span>360°</span></span> × 2 × <span class="fr"><span>22</span><span>7</span></span> × 7 = <span class="fr"><span>1</span><span>4</span></span> × 44 = <span class="ans-final">11 m</span></div>
+
+  <div class="step-title">(ii) <i>ACD</i> වර්ගඵලය:</div>
+  <div class="eq-line"><span class="fr"><span>1</span><span>4</span></span> × <span class="fr"><span>22</span><span>7</span></span> × 7 × 7 = <span class="fr"><span>77</span><span>2</span></span> = <span class="ans-final">38.5 m²</span></div>
+
+  <div class="step-title">(iii) <i>BC</i> දිග:</div>
+  <div class="eq-line"><i>AC</i> = <i>AD</i> = 7 m. <span class="fr"><span>1</span><span>2</span></span> × 7 × <i>BC</i> = 42</div>
+  <div class="eq-line"><i>BC</i> = <span class="fr"><span>42 × 2</span><span>7</span></span> = <span class="ans-final">12 m</span></div>
+
+  <div class="step-title">(iv) ඍජුකෝණාස්‍රයේ පළල:</div>
+  <div class="eq-line">වර්ගඵලය = 3 × <span class="fr"><span>77</span><span>2</span></span> = <span class="fr"><span>231</span><span>2</span></span> = 115.5 m²</div>
+  <div class="eq-line">පළල = <span class="fr"><span>115.5</span><span>12</span></span> = <span class="fr"><span>231</span><span>24</span></span> = <span class="fr"><span>77</span><span>8</span></span> = <span class="ans-final">9.625 m</span></div>
+</div>
+</article>
+
+<!-- 17 -->
+<article>
+<div class="no">17.</div>
+<header><b>2024(2025)</b><span>B කොටස · ප්‍රශ්නය 2 (b)</span></header>
+<p>මෙම රූපය, විෂ්කම්භය 28 cm ක් වූ <i>AEB</i> අර්ධ වෘත්තාකාර කොටසකින් ද <i>BC</i> හි දිග 77 cm ක් වූ <i>ABCD</i> ඍජුකෝණාස්‍රාකාර කොටසකින් ද සමන්විත වේ. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</p>
+<svg viewBox="0 0 360 160" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M280 130H30V30H280A50 50 0 0 1 280 130 M30 42H42V30"/><path d="M280 30V130" stroke-dasharray="5"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="22" y="145">D</text><text x="22" y="24">C</text><text x="280" y="24">B</text><text x="280" y="148">A</text><text x="345" y="85">E</text><text x="155" y="22">77 cm</text></g></svg>
+<ol type="i">
+  <li>මෙම සංයුක්ත රූපයෙහි පරිමිතිය සොයන්න.</li>
+  <li>ඍජුකෝණාස්‍රාකාර කොටසෙහි වර්ගඵලය, අර්ධ වෘත්තාකාර කොටසෙහි වර්ගඵලය මෙන් කී ගුණයක් ද?</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) පරිමිතිය:</div>
+  <div class="eq-line">අරය = <span class="fr"><span>28</span><span>2</span></span> = 14 cm</div>
+  <div class="eq-line"><i>AEB</i> චාප දිග = <span class="fr"><span>1</span><span>2</span></span> × 2 × <span class="fr"><span>22</span><span>7</span></span> × 14 = 44 cm</div>
+  <div class="eq-line">පරිමිතිය = 77 + 28 + 77 + 44 = <span class="ans-final">226 cm</span></div>
+
+  <div class="step-title">(ii) වර්ගඵල අනුපාතය:</div>
+  <div class="eq-line">ඍජුකෝණාස්‍ර වර්ගඵලය = 77 × 28 = 2156 cm²</div>
+  <div class="eq-line">අර්ධ වෘත්ත වර්ගඵලය = <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>22</span><span>7</span></span> × 14 × 14 = 308 cm²</div>
+  <div class="eq-line">අනුපාතය = <span class="fr"><span>2156</span><span>308</span></span> = <span class="ans-final">7 ගුණයකි</span></div>
+</div>
+</article>
+
+<!-- 18 -->
+<article>
+<div class="no">18.</div>
+<header><b>2025(2026)</b><span>B කොටස · ප්‍රශ්නය 2</span></header>
+<p>රූපයේ දැක්වෙන පරිදි ත්‍රපීසියමක හැඩැති එළවළු පාත්තියකින් කේන්ද්‍රයේ කෝණය 45° වූ කේන්ද්‍රික ඛණ්ඩ කොටසක මිරිස් ද අඳුරු කර දක්වා ඇති ඉතිරි කොටසේ තක්කාලි ද වවා ඇත. <i>AE</i> = 28 m වේ. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</p>
+<svg viewBox="0 0 300 170" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><defs><pattern id="k" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="currentColor"/></pattern></defs><path d="M180 30H259V129H139A140 140 0 0 0 180 30Z" fill="url(#k)"/><path d="M40 30H259V129H139Z M68 30A28 28 0 0 1 60 50 M247 129V117H259"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="28" y="28">E</text><text x="180" y="22">D</text><text x="265" y="22">C</text><text x="135" y="148">A</text><text x="262" y="148">B</text><text x="82" y="50">45°</text><text x="70" y="90">28 m</text><text x="200" y="148">24 m</text></g></svg>
+<ol type="i">
+  <li>මිරිස් වවා ඇති කොටස වෙන් කිරීමට <i>AD</i> චාපය දිගේ සකස් කළ යුතු වැටෙහි දිග සොයන්න.</li>
+  <li>මිරිස් වවා ඇති කොටසේ වර්ගඵලය සොයන්න.</li>
+  <li><i>AB</i> = 24 m වේ. <i>BC</i> = 20 m ද <i>CE</i> = 44 m ද ලෙස ගෙන තක්කාලි වවා ඇති කොටසේ වර්ගඵලය සොයන්න.</li>
+  <li>තක්කාලි වවා ඇති කොටසේ වර්ගඵලයට සමාන වර්ගඵලයක් සහිත ඍජුකෝණාස්‍ර බිම් කොටසක් <i>AB</i> එක් පාදයක් වන සේ පාත්තියට පිටතින් එකතු කළ යුතු වේ. එම බිම් කොටසේ දළ සටහනක්, එහි මිනුම් ද දක්වමින් දී ඇති රූපය මත ඇඳ දක්වන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) <i>AD</i> චාප දිග:</div>
+  <div class="eq-line"><span class="fr"><span>45°</span><span>360°</span></span> × 2 × <span class="fr"><span>22</span><span>7</span></span> × 28 = <span class="fr"><span>1</span><span>8</span></span> × 2 × 22 × 4 = <span class="ans-final">22 m</span></div>
+
+  <div class="step-title">(ii) මිරිස් වවා ඇති කොටසේ වර්ගඵලය:</div>
+  <div class="eq-line"><span class="fr"><span>1</span><span>8</span></span> × <span class="fr"><span>22</span><span>7</span></span> × 28 × 28 = <span class="fr"><span>1</span><span>8</span></span> × 22 × 4 × 28 = <span class="ans-final">308 m²</span></div>
+
+  <div class="step-title">(iii) තක්කාලි වවා ඇති කොටසේ වර්ගඵලය:</div>
+  <div class="eq-line">ත්‍රපීසියමේ වර්ගඵලය = <span class="fr"><span>1</span><span>2</span></span>(24 + 44) × 20 = 68 × 10 = 680 m²</div>
+  <div class="eq-line">තක්කාලි වර්ගඵලය = 680 − 308 = <span class="ans-final">372 m²</span></div>
+
+  <div class="step-title">(iv) <i>AB</i> ට යාව එක් කරන ඍජුකෝණාස්‍රය:</div>
+  <div class="eq-line"><i>AB</i> = 24 m. පළල = <span class="fr"><span>372</span><span>24</span></span> = <span class="ans-final">15.5 m</span></div>
+</div>
+</article>
+
+<!-- 19 -->
+<article>
+<div class="no">19.</div>
+<header><b>2026</b><span>B කොටස · ප්‍රශ්නය 3 (a)</span></header>
+<p>ත්‍රපීසියමක හැඩයෙන් යුත් <i>ABCD</i> පාත්තියක් රූපයේ දැක්වේ. <i>BC</i> ට යාව කේන්ද්‍රයේ කෝණය 90° ක් වූ කේන්ද්‍රික ඛණ්ඩ ආකාර කොටසක පොකුණක් සකස් කර ඇත. අඳුරු කර ඇති කොටසේ කුරුඳු ද ඉතිරි කොටසේ අන්නාසි ද වවා ඇත. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</p>
+<svg viewBox="0 0 390 170" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M40 40H160L40 140Z" fill="currentColor" fill-opacity=".2"/><path d="M40 40H160L260 140H40Z M160 40A141.4 141.4 0 0 1 360 40L260 140 M40 52H52V40 M250 130L260 120L270 130"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="28" y="36">D</text><text x="160" y="30">C</text><text x="374" y="38">E</text><text x="40" y="160">A</text><text x="260" y="160">B</text><text x="100" y="32">12 m</text><text x="18" y="95">10 m</text><text x="150" y="158">22 m</text></g></svg>
+<ol type="i">
+  <li>පොකුණට පිටතින් <i>C</i> සිට <i>E</i> හරහා <i>B</i> තෙක් වැටක් නිර්මාණය කිරීමට අවශ්‍ය නම්, <i>BC</i> = 14 m ලෙස ගෙන, එම වැටේ දිග සොයන්න.</li>
+  <li>කුරුඳු වවා ඇති කොටසේ වර්ගඵලය මුළු පාත්තියේ වර්ගඵලයෙන් කුමන භාගයක් ද?</li>
+  <li>පොකුණේ මතුපිට වර්ගඵලය මෙන් දෙගුණයක වර්ගඵලයක් ඇති ඍජුකෝණාස්‍රාකාර බිම් කොටසක් පාත්තියට පිටතින් <i>AB</i> එක් පාදයක් වන සේ එක් කළ යුතු නම් එම කොටසේ පළල සොයන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) වැටේ දිග (<i>CE</i> චාපය + <i>EB</i>):</div>
+  <div class="eq-line"><i>CE</i> චාප දිග = <span class="fr"><span>90°</span><span>360°</span></span> × 2 × <span class="fr"><span>22</span><span>7</span></span> × 14 = 22 m</div>
+  <div class="eq-line">වැටේ දිග = 22 + 14 = <span class="ans-final">36 m</span></div>
+
+  <div class="step-title">(ii) කුරුඳු කොටස මුළු පාත්තියෙන් භාගයක් ලෙස:</div>
+  <div class="eq-line">කුරුඳු (<i>ACD</i>) වර්ගඵලය = <span class="fr"><span>1</span><span>2</span></span> × 12 × 10 = 60 m²</div>
+  <div class="eq-line">මුළු පාත්තිය (<i>ABCD</i>) = <span class="fr"><span>1</span><span>2</span></span>(12 + 22) × 10 = 170 m²</div>
+  <div class="eq-line">භාගය = <span class="fr"><span>60</span><span>170</span></span> = <span class="ans-final"><span class="fr"><span>6</span><span>17</span></span></span></div>
+
+  <div class="step-title">(iii) ඍජුකෝණාස්‍රයේ පළල:</div>
+  <div class="eq-line">පොකුණේ වර්ගඵලය = <span class="fr"><span>1</span><span>4</span></span> × <span class="fr"><span>22</span><span>7</span></span> × 14 × 14 = 154 m²</div>
+  <div class="eq-line">මෙන් දෙගුණය = 2 × 154 = 308 m²</div>
+  <div class="eq-line"><i>AB</i> = 22 m. පළල = <span class="fr"><span>308</span><span>22</span></span> = <span class="ans-final">14 m</span></div>
+</div>
+</article>
+
+<h2>II පත්‍රය</h2>
+<p>කේතුව: <span class="fr"><span>1</span><span>3</span></span><i>πr</i>²<i>h</i> · ගෝලය: <span class="fr"><span>4</span><span>3</span></span><i>πr</i>³ · සිලින්ඩරය: <i>πr</i>²<i>h</i> · පිරමිඩය: <span class="fr"><span>1</span><span>3</span></span><i>Ah</i></p>
+
+<!-- 20 -->
+<article>
+<div class="no">20.</div>
+<header><b>2020</b><span>II පත්‍රය · ප්‍රශ්නය 4</span></header>
+<p>පතුලේ අරය 8 cm ද උස 10 cm ද වන ඍජු වෘත්ත සිලින්ඩරාකාර ඝන ලෝහ කුට්ටියක් උණු කර, සමාන කුඩා ඝන ඍජු වෘත්ත කේතු 12 ක් සාදනු ලැබේ. එම කේතුවක උස 6 cm වේ. මෙසේ සෑදීමේදී ලෝහ 125.6 cm³ ක පරිමාවක් අපතේ යයි. <i>π</i> හි අගය 3.14 ලෙස ගෙන,</p>
+<ol type="i">
+  <li>සිලින්ඩරාකාර ලෝහ කුට්ටියේ පරිමාව ගණනය කරන්න.</li>
+  <li>සාදනු ලබන කේතුවක පරිමාව සොයා, එම කේතුවක පතුලේ අරය <i>r</i>, <i>r</i>² = <span class="fr"><span>157</span><span>6.28</span></span> මගින් දෙනු ලබන බව පෙන්වන්න.</li>
+  <li>ලඝුගණක වගු භාවිතයෙන් <i>r</i>² හි අගය සොයා, <i>r</i> හි අගය ලබාගන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) සිලින්ඩරයේ පරිමාව:</div>
+  <div class="eq-line"><i>V</i> = <i>πr</i>²<i>h</i> = 3.14 × 8² × 10 = 3.14 × 640 = <span class="ans-final">2009.6 cm³</span></div>
+
+  <div class="step-title">(ii) කේතුවක පරිමාව සහ <i>r</i>² ප්‍රකාශනය:</div>
+  <div class="eq-line">කේතු 12 සඳහා වැය වූ පරිමාව = 2009.6 − 125.6 = 1884 cm³</div>
+  <div class="eq-line">කේතුවක පරිමාව = <span class="fr"><span>1884</span><span>12</span></span> = <span class="ans-final">157 cm³</span></div>
+  <div class="eq-line"><span class="fr"><span>1</span><span>3</span></span> × 3.14 × <i>r</i>² × 6 = 157</div>
+  <div class="eq-line">6.28 × <i>r</i>² = 157 ⇒ <b><i>r</i>² = <span class="fr"><span>157</span><span>6.28</span></span></b></div>
+
+  <div class="step-title">(iii) <i>r</i>² සහ <i>r</i> හි අගය:</div>
+  <div class="eq-line">lg <i>r</i>² = lg 157 − lg 6.28 = 2.1959 − 0.7980 = 1.3979</div>
+  <div class="eq-line"><i>r</i>² = 25 ⇒ <i>r</i> = √25 = <span class="ans-final">5 cm</span></div>
+</div>
+</article>
+
+<!-- 21 -->
+<article>
+<div class="no">21.</div>
+<header><b>2020</b><span>II පත්‍රය · ප්‍රශ්නය 6</span></header>
+<p>ත්‍රැපීසියමක හැඩැති ආස්තරයක් සහ එහි මිනුම් රූපයෙහි දැක්වේ. ආස්තරයෙහි වර්ගඵලය 20 m² නම්, <i>x</i> මගින්, <i>x</i>² + 4<i>x</i> − 20 = 0 වර්ගජ සමීකරණය තෘප්ත කෙරෙන බව පෙන්වන්න. ආස්තරයෙහි සමාන්තර පාද දෙක අතර ලම්බ දුර සොයා, එම දුර, <i>AB</i> දිගෙන් බාගයකට වඩා අඩු බව පෙන්වන්න. (√6 හි අගය 2.45 ලෙස ගන්න.)</p>
+<svg viewBox="0 0 300 180" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M110 40H240L255 140H30Z M215 140V128H227"/><path d="M215 40V140" stroke-dasharray="5"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="105" y="28">A</text><text x="245" y="28">B</text><text x="262" y="158">C</text><text x="22" y="158">D</text><text x="175" y="30">(x + 3) m</text><text x="140" y="160">(x + 5) m</text><text x="188" y="95">x m</text></g></svg>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">සමීකරණය ගොඩනැගීම:</div>
+  <div class="eq-line"><span class="fr"><span>1</span><span>2</span></span>[(<i>x</i> + 3) + (<i>x</i> + 5)] × <i>x</i> = 20</div>
+  <div class="eq-line"><span class="fr"><span>1</span><span>2</span></span>(2<i>x</i> + 8)<i>x</i> = 20 ⇒ (<i>x</i> + 4)<i>x</i> = 20 ⇒ <b><i>x</i>² + 4<i>x</i> − 20 = 0</b></div>
+
+  <div class="step-title">විසඳීම (ලම්බ දුර <i>x</i>):</div>
+  <div class="eq-line">(<i>x</i> + 2)² = 20 + 4 = 24</div>
+  <div class="eq-line"><i>x</i> + 2 = ±2√6 = ±2(2.45) = ±4.90</div>
+  <div class="eq-line"><i>x</i> > 0 නිසා: <i>x</i> = 4.90 − 2 = <span class="ans-final">2.9 m</span></div>
+
+  <div class="step-title">සැසඳීම:</div>
+  <div class="eq-line"><i>AB</i> = <i>x</i> + 3 = 2.9 + 3 = 5.9 m</div>
+  <div class="eq-line"><i>AB</i> දිගෙන් බාගය = <span class="fr"><span>5.9</span><span>2</span></span> = 2.95 m</div>
+  <div class="eq-line">2.9 m &lt; 2.95 m බැවින් ලම්බ දුර <i>AB</i> දිගෙන් බාගයකට වඩා අඩු වේ.</div>
+</div>
+</article>
+
+<!-- 22 -->
+<article>
+<div class="no">22.</div>
+<header><b>2021(2022)</b><span>II පත්‍රය · ප්‍රශ්නය 6</span></header>
+<p><i>B</i> නමැති සමචතුරස්‍රාකාර ආස්තරයක පැත්තක දිග <i>A</i> නමැති සමචතුරස්‍රාකාර ආස්තරයක පැත්තක දිගට වඩා 4 cm ක් වැඩි ය. ආස්තර දෙකේ වර්ගඵලවල එකතුව 88 cm² වේ.</p>
+<ol type="i">
+  <li><i>A</i> ආස්තරයේ පැත්තක දිග <i>x</i> cm ලෙස ගෙන <i>x</i> මගින් <i>x</i>² + 4<i>x</i> − 36 = 0 වර්ගජ සමීකරණය තෘප්ත කෙරෙන බව පෙන්වන්න.</li>
+  <li>√10 හි අගය 3.16 ලෙස ගෙන <i>A</i> ආස්තරයේ පැත්තක දිග සොයන්න.</li>
+  <li>ආස්තර දෙකේ වර්ගඵල අතර වෙනස 8 × 6.32 cm² බව පෙන්වන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) සමීකරණය:</div>
+  <div class="eq-line"><i>x</i>² + (<i>x</i> + 4)² = 88</div>
+  <div class="eq-line"><i>x</i>² + <i>x</i>² + 8<i>x</i> + 16 = 88 ⇒ 2<i>x</i>² + 8<i>x</i> − 72 = 0</div>
+  <div class="eq-line">2න් බෙදූ විට: <b><i>x</i>² + 4<i>x</i> − 36 = 0</b></div>
+
+  <div class="step-title">(ii) <i>A</i> ආස්තරයේ පැත්තක දිග:</div>
+  <div class="eq-line">(<i>x</i> + 2)² = 36 + 4 = 40 ⇒ <i>x</i> + 2 = ±2√10 = ±6.32</div>
+  <div class="eq-line"><i>x</i> > 0 නිසා: <i>x</i> = 6.32 − 2 = <span class="ans-final">4.32 cm</span></div>
+
+  <div class="step-title">(iii) වර්ගඵල අතර වෙනස:</div>
+  <div class="eq-line">(<i>x</i> + 4)² − <i>x</i>² = 8<i>x</i> + 16 = 8(<i>x</i> + 2) = <b>8 × 6.32 cm²</b></div>
+</div>
+</article>
+
+<!-- 23 -->
+<article>
+<div class="no">23.</div>
+<header><b>2021(2022)</b><span>II පත්‍රය · ප්‍රශ්නය 10</span></header>
+<p><i>(a)</i> පතුලේ අරය <i>r</i> වූ ඍජු වෘත්ත සිලින්ඩරාකාර භාජනයක 12 cm ක් උසට ජලය පිරී තිබේ. මෙම භාජනයේ ඇති ජලය, අරය 4 cm ක් වූ අර්ධ ගෝලාකාර භාජන 16 ක් සම්පූර්ණයෙන් පිරවීමට පමණක් ප්‍රමාණවත් වේ. <i>r</i> = <span class="fr"><span>16√2</span><span>3</span></span> cm වන බව පෙන්වන්න.<br><br><i>(b)</i> <i>A</i> = <span class="fr"><span>√65.2 × 0.722</span><span>3.06</span></span> වේ. ලඝුගණක වගුව භාවිතයෙන් <i>A</i> හි අගය ආසන්න දෙවන දශමස්ථානයට සොයන්න.</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(a) සම්බන්ධතාවය:</div>
+  <div class="eq-line"><i>πr</i>² × 12 = 16 × <span class="fr"><span>2</span><span>3</span></span><i>π</i> × 4³</div>
+  <div class="eq-line"><i>r</i>² = <span class="fr"><span>16 × 2 × 64</span><span>3 × 12</span></span> = <span class="fr"><span>256 × 2</span><span>9</span></span></div>
+  <div class="eq-line">දෙපැත්තේම වර්ගමූලය ගත් විට: <b><i>r</i> = <span class="fr"><span>16√2</span><span>3</span></span> cm</b></div>
+
+  <div class="step-title">(b) ලඝුගණක ගණනය:</div>
+  <div class="eq-line">lg <i>A</i> = <span class="fr"><span>1</span><span>2</span></span> lg 65.2 + lg 0.722 − lg 3.06</div>
+  <div class="eq-line">= <span class="fr"><span>1</span><span>2</span></span>(1.8142) + 1̄.8585 − 0.4857</div>
+  <div class="eq-line">= 0.9071 + 1̄.8585 − 0.4857 = 0.2799</div>
+  <div class="eq-line"><i>A</i> = antilog(0.2799) = 1.905 ≈ <span class="ans-final">1.91</span></div>
+</div>
+</article>
+
+<!-- 24 -->
+<article>
+<div class="no">24.</div>
+<header><b>2022(2023)</b><span>II පත්‍රය · ප්‍රශ්නය 3</span></header>
+<p>අරය <i>r</i> වන වෘත්තාකාර ආස්තරයක් අරය 2<i>r</i> + 3 වන වෘත්තාකාර ආස්තරයකින් කපා ඉවත් කළ විට ඉතිරිවන ආස්තර කොටසේ වර්ගඵලය 27<i>π</i> cm² වේ. <i>r</i> මගින් <i>r</i>² + 4<i>r</i> − 6 = 0 වර්ගජ සමීකරණය තෘප්ත වන බව පෙන්වා, එය විසඳීමෙන් <i>r</i> හි අගය ආසන්න පළමුවන දශමස්ථානයට සොයන්න. (√10 හි අගය 3.16 ලෙස ගන්න.)<br><i>π</i> හි අගය 3.1 ලෙස සලකා කුඩා ආස්තරයේ පරිධිය සොයන්න.</p>
+<svg viewBox="0 0 200 170" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path fill="currentColor" fill-opacity=".2" fill-rule="evenodd" d="M100 10a75 75 0 1 0 .1 0Z M100 52a33 33 0 1 0 .1 0Z"/><circle cx="100" cy="85" r="2" fill="currentColor"/></svg>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">සමීකරණය සහ විසඳුම:</div>
+  <div class="eq-line"><i>π</i>(2<i>r</i> + 3)² − <i>πr</i>² = 27<i>π</i></div>
+  <div class="eq-line">(4<i>r</i>² + 12<i>r</i> + 9) − <i>r</i>² = 27 ⇒ 3<i>r</i>² + 12<i>r</i> − 18 = 0</div>
+  <div class="eq-line">3න් බෙදූ විට: <b><i>r</i>² + 4<i>r</i> − 6 = 0</b></div>
+  <div class="eq-line">(<i>r</i> + 2)² = 10 ⇒ <i>r</i> = √10 − 2 = 3.16 − 2 = 1.16 ≈ <span class="ans-final">1.2 cm</span></div>
+
+  <div class="step-title">කුඩා ආස්තරයේ පරිධිය:</div>
+  <div class="eq-line">පරිධිය = 2<i>πr</i> = 2 × 3.1 × 1.2 = <span class="ans-final">7.44 cm</span></div>
+</div>
+</article>
+
+<!-- 25 -->
+<article>
+<div class="no">25.</div>
+<header><b>2022(2023)</b><span>II පත්‍රය · ප්‍රශ්නය 10</span></header>
+<p>ජලය අඩංගු ඒකාකාර ත්‍රිකෝණාකාර හරස්කඩක් සහිත ඍජු ප්‍රිස්මාකාර භාජනයක හරස්කඩ වර්ගඵලය 42 cm² වේ. අරය <i>a</i> cm වූ ගෝල 7 ක් එම භාජනයේ අඩංගු ජලයෙහි මුළුමනින්ම ගිල්වූ විට, ජලය උතුරා නොයන අතර ජල මට්ටම <i>h</i> cm වලින් ඉහළ යයි. මෙම ගෝලයක අරය <i>a</i>, <i>a</i>³ = <span class="fr"><span>9<i>h</i></span><span>2<i>π</i></span></span> මගින් ලැබෙන බව පෙන්වන්න.<br><i>h</i> හි අගය √31.17 ලෙස ද <i>π</i> හි අගය 3.14 ලෙස ද ගෙන, ලඝුගණක වගු භාවිතයෙන් <i>a</i>³ හි අගය ආසන්න පූර්ණ සංඛ්‍යාවට සොයා, එනයින් <i>a</i> හි අගය ලබාගන්න.</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">සම්බන්ධතාවය:</div>
+  <div class="eq-line">7 × <span class="fr"><span>4</span><span>3</span></span><i>πa</i>³ = 42 × <i>h</i></div>
+  <div class="eq-line"><i>a</i>³ = <span class="fr"><span>42 × 3<i>h</i></span><span>28<i>π</i></span></span> = <b><span class="fr"><span>9<i>h</i></span><span>2<i>π</i></span></span></b></div>
+
+  <div class="step-title">ලඝුගණක ගණනය:</div>
+  <div class="eq-line">lg <i>a</i>³ = lg 9 + <span class="fr"><span>1</span><span>2</span></span> lg 31.17 − lg 2 − lg 3.14</div>
+  <div class="eq-line">= 0.9542 + <span class="fr"><span>1</span><span>2</span></span>(1.4937) − 0.3010 − 0.4969</div>
+  <div class="eq-line">= 0.9542 + 0.7469 − 0.7979 = 0.9032</div>
+  <div class="eq-line"><i>a</i>³ = antilog(0.9032) = 8.002 ≈ <span class="ans-final">8</span></div>
+  <div class="eq-line"><i>a</i> = ∛8 = <span class="ans-final">2 cm</span></div>
+</div>
+</article>
+
+<!-- 26 -->
+<article>
+<div class="no">26.</div>
+<header><b>2023(2024)</b><span>II පත්‍රය · ප්‍රශ්නය 3</span></header>
+<p>රූපයේ අඳුරු කර ඇති ඍජුකෝණාස්‍රාකාර බිම්කඩක් වටා ඇති පටු ගමන් මාර්ගයක කොටසක් මෙහි දැක්වේ. එම කොටසේ වර්ගඵලය වර්ගමීටර 16 කි. රූපයේ දී ඇති තොරතුරු භාවිත කර <i>x</i> මගින් <i>x</i>² − 6<i>x</i> + 4 = 0 සමීකරණය තෘප්ත කරන බව පෙන්වන්න.<br>√5 හි අගය 2.24 ලෙස ගෙන ඉහත සමීකරණයේ විසඳුම් සොයා, එම විසඳුම් දෙක අතුරෙන් <i>x</i> සඳහා ගැළපෙන්නේ වඩා කුඩා අගය පමණක් බවට හේතු දක්වන්න.</p>
+<svg viewBox="0 0 220 240" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M40 210V35H160V210"/><path d="M68 210V92H132V210" fill="currentColor" fill-opacity=".2"/><path d="M40 210H160" stroke-dasharray="5"/><path d="M40 20H160 M22 35V210 M100 35V92 M40 175H68 M132 175H160"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="100" y="15">5 m</text><text x="12" y="125">7 m</text><text x="115" y="68">2x</text><text x="54" y="168">x</text><text x="146" y="168">x</text></g></svg>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">සමීකරණය:</div>
+  <div class="eq-line">මුළු වර්ගඵලය − අඳුරු කොටසේ වර්ගඵලය = 16</div>
+  <div class="eq-line">(5 × 7) − (5 − 2<i>x</i>)(7 − 2<i>x</i>) = 16</div>
+  <div class="eq-line">35 − (35 − 24<i>x</i> + 4<i>x</i>²) = 16 ⇒ 24<i>x</i> − 4<i>x</i>² = 16</div>
+  <div class="eq-line">4න් බෙදා සැකසූ විට: <b><i>x</i>² − 6<i>x</i> + 4 = 0</b></div>
+
+  <div class="step-title">විසඳීම:</div>
+  <div class="eq-line">(<i>x</i> − 3)² = 5 ⇒ <i>x</i> = 3 ± √5 = 3 ± 2.24</div>
+  <div class="eq-line"><i>x</i> = <span class="ans-final">5.24 m</span> හෝ <i>x</i> = <span class="ans-final">0.76 m</span></div>
+  <div class="eq-line"><i>x</i> = 5.24 නම් පළල 2<i>x</i> = 10.48 m &gt; 5 m වන බැවින් එය නොගැළපේ. එබැවින් <i>x</i> = 0.76 m පමණක් ගැළපේ.</div>
+</div>
+</article>
+
+<!-- 27 -->
+<article>
+<div class="no">27.</div>
+<header><b>2023(2024)</b><span>II පත්‍රය · ප්‍රශ්නය 10</span></header>
+<p><i>(a)</i> ලෝහයකින් තැනූ, අරය <i>r</i> cm වූ ඝන අර්ධ ගෝලයක් උණු කර පතුලේ අරය අර්ධ ගෝලයේ අරයෙන් <span class="fr"><span>1</span><span>4</span></span> ක් සහ උස <i>h</i> cm වූ ඝන ඍජු වෘත්තාකාර කේතු 56 ක් සාදන ලදී. ලෝහ අපතේ නොයන්නේ යැයි සලකා අර්ධ ගෝලයේ අරය සහ කේතුවක උස අතර සම්බන්ධය <i>r</i> = <span class="fr"><span>7</span><span>4</span></span><i>h</i> මගින් ලැබෙන බව පෙන්වන්න. කේතුවක උස 8 cm නම් අර්ධ ගෝලයේ පරිමාව සොයන්න. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)<br><br><i>(b)</i> <i>P</i> = <span class="fr"><span>√25.26 × 0.78</span><span>2.47</span></span> වේ. ලඝුගණක වගු භාවිතයෙන් <i>P</i> හි අගය පළමුවන දශමස්ථානයට සොයන්න.</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(a) සම්බන්ධතාවය සහ පරිමාව:</div>
+  <div class="eq-line"><span class="fr"><span>2</span><span>3</span></span><i>πr</i>³ = 56 × <span class="fr"><span>1</span><span>3</span></span><i>π</i>(<span class="fr"><span><i>r</i></span><span>4</span></span>)²<i>h</i></div>
+  <div class="eq-line">2<i>r</i> = <span class="fr"><span>56<i>h</i></span><span>16</span></span> = <span class="fr"><span>7<i>h</i></span><span>2</span></span> ⇒ <b><i>r</i> = <span class="fr"><span>7</span><span>4</span></span><i>h</i></b></div>
+  <div class="eq-line"><i>h</i> = 8 නම් <i>r</i> = <span class="fr"><span>7</span><span>4</span></span> × 8 = 14 cm</div>
+  <div class="eq-line">අර්ධ ගෝලයේ පරිමාව = <span class="fr"><span>2</span><span>3</span></span> × <span class="fr"><span>22</span><span>7</span></span> × 14³ = <span class="ans-final">5749<span class="fr"><span>1</span><span>3</span></span> cm³</span> (5749.33 cm³)</div>
+
+  <div class="step-title">(b) ලඝුගණක ගණනය:</div>
+  <div class="eq-line">lg <i>P</i> = <span class="fr"><span>1</span><span>2</span></span> lg 25.26 + lg 0.78 − lg 2.47</div>
+  <div class="eq-line">= <span class="fr"><span>1</span><span>2</span></span>(1.4024) + 1̄.8921 − 0.3927</div>
+  <div class="eq-line">= 0.7012 + 1̄.8921 − 0.3927 = 0.2006</div>
+  <div class="eq-line"><i>P</i> = antilog(0.2006) = 1.587 ≈ <span class="ans-final">1.6</span></div>
+</div>
+</article>
+
+<!-- 28 -->
+<article>
+<div class="no">28.</div>
+<header><b>2024(2025)</b><span>II පත්‍රය · ප්‍රශ්නය 4</span></header>
+<p>උපන්දින කේක් එකක මතුපිට, ඍජුකෝණී සමද්විපාද ත්‍රිකෝණයක හැඩයෙන් යුක්ත වේ. එහි සමාන පාද දෙකෙහි දිග 2<i>x</i> cm බැගින් වේ. රූපයෙහි දැක්වෙන පරිදි ‘සුබ උපන්දිනයක්’ යන වචන, දිග (<i>x</i> + 2) cm සහ පළල (<i>x</i> − 4) cm වන ඍජුකෝණාස්‍රාකාර සුදු අයිසිං කැබැල්ලක ලියා ඇත. ඉතිරි කොටස රෝස පැහැයෙන් සරසා ඇති අතර එහි වර්ගඵලය 132 cm² වේ.</p>
+<svg viewBox="0 0 320 190" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M160 15L20 155H300Z M150 25L160 35L170 25 M105 85H215V135H105Z"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="75" y="85">2x</text><text x="245" y="85">2x</text><text x="160" y="105">සුබ</text><text x="160" y="126">උපන්දිනයක්</text><text x="160" y="150">x + 2</text><text x="242" y="114">x − 4</text></g></svg>
+<ol type="i">
+  <li><i>x</i> මගින් <i>x</i>² + 2<i>x</i> − 124 = 0 සමීකරණය තෘප්ත වන බව පෙන්වා <i>x</i> හි අගය ආසන්න සෙන්ටිමීටරයට සොයන්න. (√5 හි අගය 2.24 ලෙස ගන්න.)</li>
+  <li>කේක් එකෙහි මතුපිට දිගම පැත්තෙහි දිග 2√2<i>x</i> මගින් දෙනු ලබන බව පෙන්වා, එම දිග 28 cm ට වඩා වැඩි බව පෙන්වන්න. (√2 හි අගය 1.41 ලෙස ගන්න.)</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) සමීකරණය සහ <i>x</i> හි අගය:</div>
+  <div class="eq-line"><span class="fr"><span>1</span><span>2</span></span>(2<i>x</i>)(2<i>x</i>) − (<i>x</i> + 2)(<i>x</i> − 4) = 132</div>
+  <div class="eq-line">2<i>x</i>² − (<i>x</i>² − 2<i>x</i> − 8) = 132 ⇒ <b><i>x</i>² + 2<i>x</i> − 124 = 0</b></div>
+  <div class="eq-line">(<i>x</i> + 1)² = 125 ⇒ <i>x</i> + 1 = 5√5 = 5(2.24) = 11.2</div>
+  <div class="eq-line"><i>x</i> = 10.2 ≈ <span class="ans-final">10 cm</span></div>
+
+  <div class="step-title">(ii) දිගම පැත්ත (කර්ණය):</div>
+  <div class="eq-line">කර්ණය² = (2<i>x</i>)² + (2<i>x</i>)² = 8<i>x</i>² ⇒ කර්ණය = <b>2√2<i>x</i></b></div>
+  <div class="eq-line"><i>x</i> = 10.2 නම්: 2 × 1.41 × 10.2 = 2.82 × 10.2 = 28.764 cm &gt; 28 cm.</div>
+</div>
+</article>
+
+<!-- 29 -->
+<article>
+<div class="no">29.</div>
+<header><b>2024(2025)</b><span>II පත්‍රය · ප්‍රශ්නය 9</span></header>
+<p>පැත්තක දිග <i>a</i> වූ සමචතුරස්‍රාකාර පතුලක් සහිත උස 2<i>a</i> වූ කුඩා ඝන ලෝහ ඍජු පිරමිඩ 9 ක් උණුකර ලෝහ අපතේ නොයන සේ පතුලේ අරය <i>r</i> ද උස 3<i>r</i> ද වූ ඝන ඍජු වෘත්ත සිලින්ඩරයක් තනනු ලැබේ. <i>a</i>³ = <span class="fr"><span><i>π</i></span><span>2</span></span><i>r</i>³ වන බව පෙන්වන්න.<br><i>r</i> = 1.725 cm නම්, <i>π</i> = 3.14 ලෙස ගෙන, ලඝුගණක වගු භාවිතයෙන් <i>a</i>³ හි අගය සොයා, පිරමිඩයක පතුලේ පැත්තක දිග <i>a</i>, ආසන්න සෙන්ටිමීටරයට ලබාගන්න.<br>පැත්තක දිග <i>a</i> වන සමචතුරස්‍රාකාර හරස්කඩක් සහිත උස 2<i>a</i> වන ඝන ඝනකාභයකින් ඉහත සඳහන් මිනුම් සහිත එක් කුඩා පිරමිඩයක් කපා ඉවත් කරන්නේ නම් එවිට ඉතිරි වන ලෝහ පරිමාව සොයන්න. (මෙහිදී <i>a</i> සඳහා ඉහත ලබාගත් අගය භාවිත කරන්න.)</p>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">සම්බන්ධතාවය:</div>
+  <div class="eq-line">9 × <span class="fr"><span>1</span><span>3</span></span>(<i>a</i>²)(2<i>a</i>) = <i>πr</i>²(3<i>r</i>)</div>
+  <div class="eq-line">6<i>a</i>³ = 3<i>πr</i>³ ⇒ <b><i>a</i>³ = <span class="fr"><span><i>π</i></span><span>2</span></span><i>r</i>³</b></div>
+
+  <div class="step-title">ලඝුගණක ගණනය:</div>
+  <div class="eq-line">lg <i>a</i>³ = lg 3.14 + 3 lg 1.725 − lg 2</div>
+  <div class="eq-line">= 0.4969 + 3(0.2368) − 0.3010 = 0.9063</div>
+  <div class="eq-line"><i>a</i>³ = antilog(0.9063) ≈ 8.06 ⇒ <i>a</i> = <span class="ans-final">2 cm</span></div>
+
+  <div class="step-title">ඉතිරි වන ලෝහ පරිමාව:</div>
+  <div class="eq-line">ඉතිරි පරිමාව = <span class="fr"><span>2</span><span>3</span></span> × <i>a</i>² × 2<i>a</i> = <span class="fr"><span>4</span><span>3</span></span> × 2³ = <span class="fr"><span>32</span><span>3</span></span> = <span class="ans-final">10<span class="fr"><span>2</span><span>3</span></span> cm³</span></div>
+</div>
+</article>
+
+<!-- 30 -->
+<article>
+<div class="no">30.</div>
+<header><b>2025(2026)</b><span>II පත්‍රය · ප්‍රශ්නය 3</span></header>
+<p>රූපයේ දැක්වෙන ඍජුකෝණාස්‍රයේ අඳුරු කර නැති කොටස් හතර, පැත්තක දිග <i>x</i> cm වන සමචතුරස්‍ර හතරකි. අඳුරු කර ඇති වර්ගඵලය 316 cm² වේ.</p>
+<svg viewBox="0 0 320 210" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path fill="currentColor" fill-opacity=".2" d="M110 35H210V75H250V125H210V165H110V125H70V75H110Z"/><path d="M70 35H250V165H70Z"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="90" y="26">x</text><text x="160" y="26">2x</text><text x="230" y="26">x</text><text x="60" y="60">x</text><text x="262" y="60">x</text><text x="38" y="105">6 cm</text><text x="284" y="105">6 cm</text><text x="60" y="150">x</text><text x="262" y="150">x</text><text x="90" y="185">x</text><text x="160" y="185">2x</text><text x="230" y="185">x</text></g></svg>
+<ol type="i">
+  <li><i>x</i>² + 6<i>x</i> − 79 = 0 වන බව පෙන්වන්න.</li>
+  <li><i>x</i> හි අගය, ආසන්න පළමුවන දශමස්ථානයට සොයන්න. (√22 = 4.69 ලෙස ගන්න.)</li>
+  <li>අඳුරු කර ඇති කොටසේ පරිමිතිය සොයන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) සමීකරණය:</div>
+  <div class="eq-line">මුළු දිග = 4<i>x</i>, පළල = 2<i>x</i> + 6</div>
+  <div class="eq-line">4<i>x</i>(2<i>x</i> + 6) − 4<i>x</i>² = 316</div>
+  <div class="eq-line">8<i>x</i>² + 24<i>x</i> − 4<i>x</i>² = 316 ⇒ 4<i>x</i>² + 24<i>x</i> − 316 = 0</div>
+  <div class="eq-line">4න් බෙදූ විට: <b><i>x</i>² + 6<i>x</i> − 79 = 0</b></div>
+
+  <div class="step-title">(ii) <i>x</i> හි අගය:</div>
+  <div class="eq-line">(<i>x</i> + 3)² = 79 + 9 = 88 ⇒ <i>x</i> + 3 = 2√22 = 2(4.69) = 9.38</div>
+  <div class="eq-line"><i>x</i> = 6.38 ≈ <span class="ans-final">6.4 cm</span></div>
+
+  <div class="step-title">(iii) අඳුරු කොටසේ පරිමිතිය:</div>
+  <div class="eq-line">පරිමිතිය = 2(4<i>x</i> + 2<i>x</i> + 6) = 12<i>x</i> + 12</div>
+  <div class="eq-line">= 12(6.4) + 12 = 76.8 + 12 = <span class="ans-final">88.8 cm</span></div>
+</div>
+</article>
+
+<!-- 31 -->
+<article>
+<div class="no">31.</div>
+<header><b>2025(2026)</b><span>II පත්‍රය · ප්‍රශ්නය 4</span></header>
+<p>රූපයේ දක්වා ඇති මිනුම් සහිත හරස්කඩ ඍජුකෝණී ත්‍රිකෝණයක් වූ ඍජු ප්‍රිස්මාකාර ලෝහ කුට්ටියක උස <i>h</i> cm වේ. එම ලෝහ කුට්ටිය උණුකර ලෝහ අපතේ නොයන පරිදි සමාන ඝන ගෝල 12 ක් සාදනු ලැබේ. ගෝලයක අරය <i>r</i> cm නම් ප්‍රිස්මයේ උස <i>h</i> = <span class="fr"><span><i>πr</i>³</span><span>24</span></span> මගින් දෙනු ලබන බව පෙන්වන්න.<br><i>r</i> හි අගය 4.32 වේ නම් <i>π</i> = 3.14 ලෙස ගෙන <i>h</i> හි අගය ආසන්න පළමුවන දශමස්ථානයට ලඝුගණක වගු භාවිතයෙන් සොයන්න.</p>
+<svg viewBox="0 0 280 220" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M110 20L240 95V180L110 105Z M110 105L55 185L240 180 M55 185V100L110 20 M101 118L113 124L121 111"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="132" y="75">h cm</text><text x="66" y="138">24 cm</text><text x="180" y="138">32 cm</text></g></svg>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">සම්බන්ධතාවය:</div>
+  <div class="eq-line"><span class="fr"><span>1</span><span>2</span></span> × 24 × 32 × <i>h</i> = 12 × <span class="fr"><span>4</span><span>3</span></span><i>πr</i>³</div>
+  <div class="eq-line">384<i>h</i> = 16<i>πr</i>³ ⇒ <b><i>h</i> = <span class="fr"><span><i>πr</i>³</span><span>24</span></span></b></div>
+
+  <div class="step-title">ලඝුගණක ගණනය:</div>
+  <div class="eq-line">lg <i>h</i> = lg 3.14 + 3 lg 4.32 − lg 24</div>
+  <div class="eq-line">= 0.4969 + 3(0.6355) − 1.3802 = 1.0232</div>
+  <div class="eq-line"><i>h</i> = antilog(1.0232) = 10.55 ≈ <span class="ans-final">10.6 cm</span></div>
+</div>
+</article>
+
+<!-- 32 -->
+<article>
+<div class="no">32.</div>
+<header><b>2026</b><span>II පත්‍රය · ප්‍රශ්නය 3</span></header>
+<p>අරය (2<i>a</i> + 7) cm වූ වෘත්තාකාර ආස්තරයකින් අරය 2<i>a</i> cm වූ අර්ධ වෘත්තාකාර කොටසක් කපා ඉවත් කර ඇත.</p>
+<svg viewBox="0 0 200 180" role="img" aria-label="ප්‍රශ්නයේ රූපය" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="100" cy="90" r="80"/><path d="M95 40A50 50 0 0 0 95 140Z M95 90H180"/><g fill="currentColor" stroke="none" font-size="15" text-anchor="middle"><text x="138" y="82">2a + 7</text><text x="82" y="118">2a</text></g></svg>
+<ol type="i">
+  <li>ආස්තරයේ ඉතිරි කොටසේ වර්ගඵලය 233<i>π</i> cm² නම් <i>a</i>² + 14<i>a</i> − 92 = 0 වන බව පෙන්වන්න.</li>
+  <li>√141 හි අගය 11.9 ලෙස ගෙන <i>a</i> හි අගය 5 ට වඩා අඩු බව පෙන්වන්න.</li>
+  <li>කපා ඉවත් කරන ලද කොටසේ පරිමිතිය සොයන්න. (<i>π</i> හි අගය <span class="fr"><span>22</span><span>7</span></span> ලෙස ගන්න.)</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) සමීකරණය:</div>
+  <div class="eq-line"><i>π</i>(2<i>a</i> + 7)² − <span class="fr"><span>1</span><span>2</span></span><i>π</i>(2<i>a</i>)² = 233<i>π</i></div>
+  <div class="eq-line">(4<i>a</i>² + 28<i>a</i> + 49) − 2<i>a</i>² = 233 ⇒ 2<i>a</i>² + 28<i>a</i> − 184 = 0</div>
+  <div class="eq-line">2න් බෙදූ විට: <b><i>a</i>² + 14<i>a</i> − 92 = 0</b></div>
+
+  <div class="step-title">(ii) <i>a</i> හි අගය:</div>
+  <div class="eq-line">(<i>a</i> + 7)² = 92 + 49 = 141 ⇒ <i>a</i> + 7 = √141 = 11.9</div>
+  <div class="eq-line"><i>a</i> = 11.9 − 7 = <span class="ans-final">4.9 cm</span> &lt; 5 cm</div>
+
+  <div class="step-title">(iii) ඉවත් කළ කොටසේ පරිමිතිය:</div>
+  <div class="eq-line">අරය <i>r</i> = 2<i>a</i> = 2(4.9) = 9.8 cm</div>
+  <div class="eq-line">පරිමිතිය = <i>πr</i> + 2<i>r</i> = (<span class="fr"><span>22</span><span>7</span></span> × 9.8) + (2 × 9.8) = 30.8 + 19.6 = <span class="ans-final">50.4 cm</span></div>
+</div>
+</article>
+
+<!-- 33 -->
+<article>
+<div class="no">33.</div>
+<header><b>2026</b><span>II පත්‍රය · ප්‍රශ්නය 10</span></header>
+<p>ඍජු වෘත්ත කේතු ආකාර සර්වසම වීදුරු 7 ක් ජලයෙන් පිරී ඇත. මෙම වීදුරුවක උස <i>h</i> cm ද වෘත්තාකාර ගැට්ටේ අරය 4 cm ද වේ.</p>
+<ol type="i">
+  <li>මෙම වීදුරු 7 හි ජලය අරය <i>r</i> cm වූ ගෝලාකාර භාජනයකට දැමූ විට එම භාජනයේ ධාරිතාවෙන් <span class="fr"><span>3</span><span>4</span></span> ක් පිරේ. <i>r</i> = ∛(<span class="fr"><span>112</span><span>3</span></span><i>h</i>) බව පෙන්වන්න.</li>
+  <li><i>h</i> = 13 නම් ලඝුගණක වගු භාවිතයෙන් <i>r</i> හි අගය ආසන්න පූර්ණ සංඛ්‍යාවට සොයන්න.</li>
+</ol>
+<div class="btn-wrap"><button class="reveal-btn" onclick="toggleAns(this)">පිළිතුර බලන්න</button></div>
+<div class="answer-box">
+  <div class="step-title">(i) සම්බන්ධතාවය:</div>
+  <div class="eq-line"><span class="fr"><span>3</span><span>4</span></span> × <span class="fr"><span>4</span><span>3</span></span><i>πr</i>³ = 7 × <span class="fr"><span>1</span><span>3</span></span><i>π</i> × 4² × <i>h</i></div>
+  <div class="eq-line"><i>πr</i>³ = <span class="fr"><span>112<i>πh</i></span><span>3</span></span> ⇒ <b><i>r</i> = ∛(<span class="fr"><span>112</span><span>3</span></span><i>h</i>)</b></div>
+
+  <div class="step-title">(ii) ලඝුගණක ගණනය:</div>
+  <div class="eq-line">lg <i>r</i> = <span class="fr"><span>1</span><span>3</span></span>(lg 112 + lg 13 − lg 3)</div>
+  <div class="eq-line">= <span class="fr"><span>1</span><span>3</span></span>(2.0492 + 1.1139 − 0.4771) = <span class="fr"><span>2.6860</span><span>3</span></span> = 0.8953</div>
+  <div class="eq-line"><i>r</i> = antilog(0.8953) = 7.858 ≈ <span class="ans-final">8 cm</span></div>
+</div>
+</article>
+
+<script>
+function toggleAns(btn){
+  var box = btn.parentElement.nextElementSibling;
+  box.classList.toggle('show');
+  if(box.classList.contains('show')){
+    btn.textContent = 'පිළිතුර සඟවන්න';
+  } else {
+    btn.textContent = 'පිළිතුර බලන්න';
+  }
+}
+</script>
+</body>
+</html>
