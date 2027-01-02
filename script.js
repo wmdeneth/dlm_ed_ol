@@ -409,7 +409,31 @@ if (isGitHubPages) {
   if (savedToken) document.getElementById("admin-github-token").value = savedToken;
 }
 
+async function readGitHubAnnouncementManifest(token) {
+  let file;
+  try {
+    file = await githubApi("announcements.json", token, {
+      params: `?ref=${GITHUB_BRANCH}&_=${Date.now()}`
+    });
+  } catch (error) {
+    if (String(error.message).includes("404")) return { manifest: [], sha: undefined };
+    throw error;
+  }
+
+  const binary = atob(file.content.replace(/\n/g, ""));
+  const manifest = JSON.parse(new TextDecoder().decode(
+    Uint8Array.from(binary, (character) => character.charCodeAt(0))
+  ));
+  if (!Array.isArray(manifest)) throw new Error("announcements.json must contain a list.");
+  return { manifest, sha: file.sha };
+}
+
 async function getAnnouncements() {
+  if (isGitHubPages) {
+    const token = document.getElementById("admin-github-token").value.trim();
+    if (token) return (await readGitHubAnnouncementManifest(token)).manifest;
+  }
+
   if (window.location.protocol === "file:" || !isGitHubPages) {
     try {
       const response = await fetch("announcements.json", { cache: "no-store" });
@@ -436,24 +460,8 @@ async function getAnnouncements() {
 
 async function updateGitHubAnnouncementManifest(token, updateManifest, message) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    let file;
-    try {
-      file = await githubApi("announcements.json", token, {
-        params: `?ref=${GITHUB_BRANCH}&_=${Date.now()}`
-      });
-    } catch (error) {
-      if (!String(error.message).includes("404")) throw error;
-    }
-
-    let manifest = [];
-    if (file) {
-      const binary = atob(file.content.replace(/\n/g, ""));
-      manifest = JSON.parse(new TextDecoder().decode(
-        Uint8Array.from(binary, (character) => character.charCodeAt(0))
-      ));
-      if (!Array.isArray(manifest)) throw new Error("announcements.json must contain a list.");
-    }
-
+    const current = await readGitHubAnnouncementManifest(token);
+    const manifest = current.manifest;
     const updatedManifest = updateManifest(manifest);
     try {
       await githubApi("announcements.json", token, {
@@ -462,7 +470,7 @@ async function updateGitHubAnnouncementManifest(token, updateManifest, message) 
           message,
           content: utf8Base64(`${JSON.stringify(updatedManifest, null, 2)}\n`),
           branch: GITHUB_BRANCH,
-          ...(file ? { sha: file.sha } : {})
+          ...(current.sha ? { sha: current.sha } : {})
         }
       });
       localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(updatedManifest));
