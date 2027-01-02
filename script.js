@@ -51,6 +51,8 @@ const sectionInfo = {
 const ADMIN_STORAGE_KEY = "wm-deneth-admin-resources";
 const ANNOUNCEMENT_STORAGE_KEY = "wm-deneth-announcements";
 let announcements = [];
+let pendingAnnouncementDeleteId = "";
+let pendingResourceDeleteHref = "";
 const ADMIN_PIN = "1962";
 
 function moveResourceToEnd(resource, previousHref = resource.href) {
@@ -728,8 +730,12 @@ async function renderAdminResourceList() {
           <small>${escapeHtml(resource.href)} · ${escapeHtml(resource.section)} · ${escapeHtml(resource.grade)}</small>
         </div>
         <div class="admin-resource-actions">
-          <button class="resource-action edit" type="button" data-action="edit" data-index="${index}">Edit</button>
-          <button class="resource-action delete" type="button" data-action="delete" data-index="${index}">Delete</button>
+          ${pendingResourceDeleteHref === resource.href
+            ? `<span class="inline-delete-confirm">Delete this resource?</span>
+               <button class="resource-action delete" type="button" data-confirm-resource-delete="${index}">Confirm</button>
+               <button class="resource-action" type="button" data-cancel-resource-delete>Cancel</button>`
+            : `<button class="resource-action edit" type="button" data-action="edit" data-index="${index}">Edit</button>
+               <button class="resource-action delete" type="button" data-action="delete" data-index="${index}">Delete</button>`}
         </div>
       </div>
     </div>
@@ -739,7 +745,19 @@ async function renderAdminResourceList() {
     button.addEventListener("click", () => {
       const resource = resources[Number(button.dataset.index)];
       if (button.dataset.action === "edit") beginResourceEdit(resource);
-      else deleteResource(resource);
+      else {
+        pendingResourceDeleteHref = resource.href;
+        renderAdminResourceList();
+      }
+    });
+  });
+  list.querySelectorAll("[data-confirm-resource-delete]").forEach((button) => {
+    button.addEventListener("click", () => deleteResource(resources[Number(button.dataset.confirmResourceDelete)]));
+  });
+  list.querySelectorAll("[data-cancel-resource-delete]").forEach((button) => {
+    button.addEventListener("click", () => {
+      pendingResourceDeleteHref = "";
+      renderAdminResourceList();
     });
   });
 }
@@ -758,7 +776,6 @@ function beginResourceEdit(resource) {
   document.getElementById("link-field").hidden = true;
   document.getElementById("manage-field").hidden = true;
   document.getElementById("resource-field-grid").hidden = false;
-  document.getElementById("announcement-dates").hidden = true;
   document.querySelectorAll("#admin-content > label").forEach((label) => {
     if (label.id !== "github-token-field") label.hidden = false;
   });
@@ -769,7 +786,6 @@ function beginResourceEdit(resource) {
 }
 
 async function deleteResource(resource) {
-  if (!window.confirm(`"${resource.title}" delete කරන්නද?`)) return;
   const message = document.getElementById("admin-message");
   message.className = "admin-message";
   message.textContent = "Deleting...";
@@ -797,6 +813,7 @@ async function deleteResource(resource) {
     if (gradeObject) gradeObject.sections[resource.section] = gradeObject.sections[resource.section].filter((item) => item.href !== resource.href);
     message.className = "admin-message success";
     message.textContent = "Resource එක delete කරන ලදි.";
+    pendingResourceDeleteHref = "";
     renderAdminResourceList();
     renderPage();
   } catch (error) {
@@ -824,8 +841,12 @@ async function renderAnnouncementList() {
             <small>${escapeHtml(item.grade)} · ${item.start ? `Scheduled ${escapeHtml(new Date(item.start).toLocaleString())}` : "Publish now"} · ${item.active ? "Active" : "Hidden"}</small>
           </div>
           <div class="admin-resource-actions">
-            <button class="resource-action" type="button" data-toggle-announcement="${escapeHtml(item.id)}">${item.active ? "Hide" : "Activate"}</button>
-            <button class="resource-action delete" type="button" data-announcement-id="${escapeHtml(item.id)}">Delete</button>
+            ${pendingAnnouncementDeleteId === item.id
+              ? `<span class="inline-delete-confirm">Delete this announcement?</span>
+                 <button class="resource-action delete" type="button" data-confirm-announcement-delete="${escapeHtml(item.id)}">Confirm</button>
+                 <button class="resource-action" type="button" data-cancel-announcement-delete>Cancel</button>`
+              : `<button class="resource-action" type="button" data-toggle-announcement="${escapeHtml(item.id)}">${item.active ? "Hide" : "Activate"}</button>
+                 <button class="resource-action delete" type="button" data-prepare-announcement-delete="${escapeHtml(item.id)}">Delete</button>`}
           </div>
         </div>
       </div>
@@ -843,11 +864,23 @@ async function renderAnnouncementList() {
         }
       });
     });
-    list.querySelectorAll("[data-announcement-id]").forEach((button) => {
+    list.querySelectorAll("[data-prepare-announcement-delete]").forEach((button) => {
+      button.addEventListener("click", () => {
+        pendingAnnouncementDeleteId = button.dataset.prepareAnnouncementDelete;
+        renderAnnouncementList();
+      });
+    });
+    list.querySelectorAll("[data-cancel-announcement-delete]").forEach((button) => {
+      button.addEventListener("click", () => {
+        pendingAnnouncementDeleteId = "";
+        renderAnnouncementList();
+      });
+    });
+    list.querySelectorAll("[data-confirm-announcement-delete]").forEach((button) => {
       button.addEventListener("click", async () => {
-        if (!window.confirm("මෙම announcement එක delete කරන්නද?")) return;
         try {
-          announcements = await deleteAnnouncement(button.dataset.announcementId);
+          announcements = await deleteAnnouncement(button.dataset.confirmAnnouncementDelete);
+          pendingAnnouncementDeleteId = "";
           renderAnnouncementList();
           renderPage();
         } catch (error) {

@@ -217,6 +217,7 @@ a:focus-visible, button:focus-visible {
 .admin-resource-actions { display: flex; flex-shrink: 0; gap: 6px; }
 .resource-action { border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--blue); cursor: pointer; font: inherit; font-size: 12px; font-weight: 800; padding: 6px 8px; }
 .resource-action.delete { color: #b42318; }
+.inline-delete-confirm { align-self: center; color: #b42318; font-size: 12px; font-weight: 700; }
 
 .nav-home span {
   display: none;
