@@ -49,6 +49,8 @@ const sectionInfo = {
 };
 
 const ADMIN_STORAGE_KEY = "wm-deneth-admin-resources";
+const ANNOUNCEMENT_STORAGE_KEY = "wm-deneth-announcements";
+let announcements = [];
 const ADMIN_PIN = "1962";
 
 function moveResourceToEnd(resource, previousHref = resource.href) {
@@ -85,6 +87,28 @@ async function loadCustomResources() {
   }
 
   customResources.forEach((item) => moveResourceToEnd(item));
+}
+
+async function loadAnnouncements() {
+  if (window.location.protocol === "file:") {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY) || "[]");
+      announcements = Array.isArray(saved) ? saved : [];
+    } catch (_) {
+      announcements = [];
+    }
+    return;
+  }
+
+  try {
+    const response = await fetch("announcements.json", { cache: "no-store" });
+    if (response.ok) {
+      const saved = await response.json();
+      announcements = Array.isArray(saved) ? saved : [];
+      return;
+    }
+  } catch (_) {}
+  announcements = [];
 }
 
 const app = document.getElementById("app");
@@ -181,6 +205,50 @@ function newestResourcesFirst(items) {
   return items.slice().reverse();
 }
 
+function isAnnouncementActive(item, now = new Date()) {
+  if (!item || item.active === false) return false;
+  if (item.grade !== "all" && item.grade !== (document.getElementById("app").dataset.grade || "")) return false;
+  const start = item.start ? new Date(item.start) : null;
+  const end = item.end ? new Date(item.end) : null;
+  if (start && !Number.isNaN(start.getTime()) && now < start) return false;
+  if (end && !Number.isNaN(end.getTime()) && now >= end) return false;
+  return true;
+}
+
+function renderAnnouncementBanner(gradeId) {
+  const appElement = document.getElementById("app");
+  appElement.dataset.grade = gradeId;
+  const active = announcements.find((item) =>
+    item.active !== false &&
+    (item.grade === "all" || item.grade === gradeId) &&
+    isAnnouncementActive(item)
+  );
+  if (!active) return "";
+
+  let dateLabel = "Until further notice";
+  if (active.end) {
+    const endDate = new Date(active.end);
+    if (!Number.isNaN(endDate.getTime())) {
+      dateLabel = endDate.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+    }
+  }
+
+  return `
+    <aside class="announcement-banner" aria-label="Announcement">
+      <span class="announcement-icon" aria-hidden="true">📢</span>
+      <div class="announcement-copy">
+        <strong>Announcement</strong>
+        <p>${escapeHtml(active.text)}</p>
+      </div>
+      <time class="announcement-date">${escapeHtml(dateLabel)}</time>
+    </aside>
+  `;
+}
+
 function renderGrade(grade) {
   app.innerHTML = `
     <section class="grade-page">
@@ -190,6 +258,7 @@ function renderGrade(grade) {
         <h1>${escapeHtml(grade.label)}</h1>
         <p>Choose a section to get started. <span lang="si">ඔබට අවශ්‍ය කොටස තෝරන්න.</span></p>
       </header>
+      ${renderAnnouncementBanner(grade.id)}
       <div class="category-grid">
         ${Object.entries(grade.sections).map(([name, items]) => renderSection(name, newestResourcesFirst(items))).join("")}
       </div>
@@ -254,20 +323,26 @@ document.querySelectorAll(".admin-tab").forEach((tab) => {
     const mode = tab.dataset.mode;
     const uploadMode = mode === "upload";
     const linkMode = mode === "link";
+    const announcementMode = mode === "announcement";
     const manageMode = mode === "manage";
 
     document.getElementById("admin-mode").value = mode;
     document.getElementById("upload-field").hidden = !uploadMode;
     document.getElementById("link-field").hidden = !linkMode;
+    document.getElementById("announcement-field").hidden = !announcementMode;
     document.getElementById("manage-field").hidden = !manageMode;
-    document.querySelector(".admin-field-grid").hidden = manageMode;
+    document.querySelector(".admin-field-grid").hidden = manageMode || announcementMode;
     document.getElementById("github-token-field").hidden = !isGitHubPages;
-    document.getElementById("admin-title").closest("label").hidden = manageMode;
-    document.getElementById("admin-description").closest("label").hidden = manageMode;
+    document.getElementById("admin-title").closest("label").hidden = manageMode || announcementMode;
+    document.getElementById("admin-description").closest("label").hidden = manageMode || announcementMode;
     document.getElementById("admin-open-link").hidden = true;
     adminForm.querySelector('button[type="submit"]').hidden = manageMode;
     adminForm.querySelector('button[type="submit"]').textContent =
       document.getElementById("admin-edit-original").value ? "Save Changes" : "Add to Website";
+    if (announcementMode) {
+      adminForm.querySelector('button[type="submit"]').textContent = "Publish Announcement";
+      renderAnnouncementList();
+    }
 
     if (manageMode) {
       document.getElementById("admin-message").textContent =
@@ -304,6 +379,100 @@ if (isGitHubPages) {
   document.getElementById("github-token-field").hidden = false;
   const savedToken = sessionStorage.getItem("wm-deneth-github-token");
   if (savedToken) document.getElementById("admin-github-token").value = savedToken;
+}
+
+async function getAnnouncements() {
+  if (window.location.protocol === "file:" || !isGitHubPages) {
+    try {
+      const response = await fetch("announcements.json", { cache: "no-store" });
+      if (response.ok) {
+        const manifest = await response.json();
+        if (Array.isArray(manifest)) return manifest;
+      }
+    } catch (_) {}
+    try {
+      const saved = JSON.parse(localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY) || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  const response = await fetch("announcements.json", { cache: "no-store" });
+  if (response.ok) {
+    const manifest = await response.json();
+    if (Array.isArray(manifest)) return manifest;
+  }
+  return [];
+}
+
+async function saveAnnouncement(item) {
+  if (isGitHubPages) {
+    const token = document.getElementById("admin-github-token").value.trim();
+    if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
+    let manifest = [];
+    let manifestSha;
+    try {
+      const file = await githubApi("announcements.json", token, { params: `?ref=${GITHUB_BRANCH}` });
+      manifestSha = file.sha;
+      const binary = atob(file.content.replace(/\n/g, ""));
+      manifest = JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0))));
+    } catch (_) {}
+    if (!Array.isArray(manifest)) manifest = [];
+    manifest = manifest.filter((entry) => entry.id !== item.id).concat(item);
+    await githubApi("announcements.json", token, {
+      method: "PUT",
+      body: {
+        message: `Update announcement: ${item.id}`,
+        content: utf8Base64(`${JSON.stringify(manifest, null, 2)}\n`),
+        branch: GITHUB_BRANCH,
+        ...(manifestSha ? { sha: manifestSha } : {})
+      }
+    });
+    localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(manifest));
+    return manifest;
+  }
+
+  const response = await fetch("/api/admin/announcement", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pin: ADMIN_PIN, announcement: item })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Announcement publish කළ නොහැකි විය.");
+  localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(result.announcements || []));
+  return result.announcements || [];
+}
+
+async function deleteAnnouncement(id) {
+  if (isGitHubPages) {
+    const token = document.getElementById("admin-github-token").value.trim();
+    if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
+    let manifest = await getAnnouncements();
+    manifest = manifest.filter((entry) => entry.id !== id);
+    const file = await githubApi("announcements.json", token, { params: `?ref=${GITHUB_BRANCH}` }).catch(() => null);
+    await githubApi("announcements.json", token, {
+      method: "PUT",
+      body: {
+        message: `Delete announcement: ${id}`,
+        content: utf8Base64(`${JSON.stringify(manifest, null, 2)}\n`),
+        branch: GITHUB_BRANCH,
+        ...(file ? { sha: file.sha } : {})
+      }
+    });
+    localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(manifest));
+    return manifest;
+  }
+
+  const response = await fetch("/api/admin/announcement", {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pin: ADMIN_PIN, id })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Announcement delete කළ නොහැකි විය.");
+  localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(result.announcements || []));
+  return result.announcements || [];
 }
 
 function utf8Base64(value) {
@@ -611,10 +780,97 @@ async function deleteResource(resource) {
 
 document.getElementById("refresh-resources").addEventListener("click", renderAdminResourceList);
 
+async function renderAnnouncementList() {
+  const list = document.getElementById("announcement-list");
+  list.textContent = "Loading...";
+  try {
+    const items = await getAnnouncements();
+    if (!items.length) {
+      list.innerHTML = '<div class="announcement-item"><small>Announcements නැත.</small></div>';
+      return;
+    }
+    list.innerHTML = items.slice().reverse().map((item) => `
+      <div class="announcement-item">
+        <div class="announcement-item-top">
+          <div>
+            <p>${escapeHtml(item.text)}</p>
+            <small>${escapeHtml(item.grade)} · ${item.active ? "Active" : "Hidden"}</small>
+          </div>
+          <button class="resource-action delete" type="button" data-announcement-id="${escapeHtml(item.id)}">Delete</button>
+        </div>
+      </div>
+    `).join("");
+    list.querySelectorAll("[data-announcement-id]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        if (!window.confirm("මෙම announcement එක delete කරන්නද?")) return;
+        try {
+          announcements = await deleteAnnouncement(button.dataset.announcementId);
+          renderAnnouncementList();
+          renderPage();
+        } catch (error) {
+          document.getElementById("admin-message").textContent = error.message;
+        }
+      });
+    });
+  } catch (error) {
+    list.textContent = error.message;
+  }
+}
+
 adminForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const mode = document.getElementById("admin-mode").value;
+  if (mode === "announcement") {
+    const text = document.getElementById("announcement-text").value.trim();
+    const grade = document.getElementById("announcement-grade").value;
+    const start = document.getElementById("announcement-start").value;
+    const end = document.getElementById("announcement-end").value;
+    const active = document.getElementById("announcement-active").checked;
+    const message = document.getElementById("admin-message");
+    const submitButton = adminForm.querySelector('button[type="submit"]');
+
+    if (!text) {
+      message.className = "admin-message";
+      message.textContent = "Announcement text එක ඇතුළත් කරන්න.";
+      return;
+    }
+    if (start && end && new Date(end).getTime() <= new Date(start).getTime()) {
+      message.className = "admin-message";
+      message.textContent = "End time එක start time එකට පසු විය යුතුයි.";
+      return;
+    }
+
+    submitButton.disabled = true;
+    message.className = "admin-message";
+    message.textContent = "Publishing...";
+    try {
+      const item = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        grade,
+        text,
+        start: start ? new Date(start).toISOString() : "",
+        end: end ? new Date(end).toISOString() : "",
+        active
+      };
+      announcements = await saveAnnouncement(item);
+      message.className = "admin-message success";
+      message.textContent = "Announcement publish කරන ලදි.";
+      document.getElementById("announcement-text").value = "";
+      document.getElementById("announcement-start").value = "";
+      document.getElementById("announcement-end").value = "";
+      document.getElementById("announcement-active").checked = true;
+      renderAnnouncementList();
+      renderPage();
+    } catch (error) {
+      message.className = "admin-message";
+      message.textContent = error.message;
+    } finally {
+      submitButton.disabled = false;
+    }
+    return;
+  }
+
   const grade = document.getElementById("admin-grade").value;
   const section = document.getElementById("admin-section").value;
   const title = document.getElementById("admin-title").value.trim();
@@ -821,7 +1077,7 @@ adminForm.addEventListener("submit", async (event) => {
   }
 });
 
-loadCustomResources().finally(() => {
+Promise.all([loadCustomResources(), loadAnnouncements()]).finally(() => {
   const wantsAdmin = window.location.hash === "#admin";
   renderPage();
   if (wantsAdmin) {

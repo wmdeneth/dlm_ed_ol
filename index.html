@@ -48,6 +48,7 @@
         <div class="admin-tabs" role="tablist">
           <button class="admin-tab active" type="button" data-mode="upload">Upload HTML</button>
           <button class="admin-tab" type="button" data-mode="link">Add Link</button>
+          <button class="admin-tab" type="button" data-mode="announcement">Announcement</button>
           <button class="admin-tab" type="button" data-mode="manage">Manage</button>
         </div>
 
@@ -60,6 +61,37 @@
             <button class="manage-refresh" id="refresh-resources" type="button">Refresh</button>
           </div>
           <div id="admin-resource-list" class="admin-resource-list"></div>
+        </section>
+
+        <section id="announcement-field" class="announcement-field" hidden>
+          <label>Grade
+            <select id="announcement-grade">
+              <option value="all">All grades</option>
+              <option value="grade-6">Grade 6</option>
+              <option value="grade-7">Grade 7</option>
+              <option value="grade-8">Grade 8</option>
+              <option value="grade-9">Grade 9</option>
+              <option value="grade-10">Grade 10</option>
+              <option value="grade-11" selected>Grade 11 (O/L)</option>
+              <option value="al">A/L</option>
+            </select>
+          </label>
+          <label>Announcement
+            <textarea id="announcement-text" maxlength="500" rows="3" placeholder="Announcement text"></textarea>
+          </label>
+          <div class="admin-field-grid">
+            <label>Start date &amp; time
+              <input id="announcement-start" type="datetime-local">
+            </label>
+            <label>End date &amp; time
+              <input id="announcement-end" type="datetime-local">
+            </label>
+          </div>
+          <label class="announcement-active">
+            <input id="announcement-active" type="checkbox" checked>
+            <span>Show this announcement</span>
+          </label>
+          <div id="announcement-list" class="announcement-list"></div>
         </section>
 
         <div class="admin-field-grid">

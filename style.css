@@ -155,6 +155,51 @@ a:focus-visible, button:focus-visible {
 .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
 .admin-tab { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: #f8f9fc; color: var(--muted); cursor: pointer; font: inherit; font-weight: 700; }
 .admin-tab.active { border-color: var(--blue); background: #edf2ff; color: var(--blue); }
+.announcement-field textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  padding: 9px 11px;
+}
+.announcement-active { display: flex !important; grid-template-columns: none; align-items: center; gap: 8px !important; }
+.announcement-active input { width: 18px; min-height: 18px; }
+.announcement-list { max-height: 180px; overflow-y: auto; display: grid; gap: 8px; margin-top: 12px; }
+.announcement-item { border: 1px solid var(--line); border-radius: 11px; background: #f8f9fc; padding: 10px; }
+.announcement-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.announcement-item p { margin: 0; font-size: 13px; }
+.announcement-item small { color: var(--muted); }
+
+.announcement-banner {
+  margin: 22px 0;
+  min-height: 106px;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #c9d6ff;
+  border-left: 5px solid #3158d5;
+  border-radius: 16px;
+  background: #eef3ff;
+  padding: 16px 20px;
+  box-shadow: 0 8px 24px rgba(49, 88, 213, .06);
+}
+.announcement-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #3158d5;
+  color: white;
+  font-size: 25px;
+}
+.announcement-copy strong { display: block; color: #3158d5; margin-bottom: 2px; }
+.announcement-copy p { margin: 0; white-space: pre-wrap; }
+.announcement-date { min-width: 116px; border-radius: 9px; background: #3158d5; color: white; font-size: 12px; font-weight: 800; padding: 8px 10px; text-align: center; }
 
 .manage-field { margin-bottom: 14px; }
 .manage-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
@@ -481,6 +526,14 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
   .grade-card { min-height: 116px; padding: 14px; }
   .category-card { padding: 16px; }
   .footer-inner { justify-content: center; text-align: center; }
+  .announcement-banner {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 11px;
+    padding: 13px;
+  }
+  .announcement-icon { width: 46px; height: 46px; font-size: 20px; }
+  .announcement-date { grid-column: 2; justify-self: start; min-width: 0; }
+  .admin-field-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
