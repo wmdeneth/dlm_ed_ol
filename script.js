@@ -459,7 +459,7 @@ async function getAnnouncements() {
 }
 
 async function updateGitHubAnnouncementManifest(token, updateManifest, message) {
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
     const current = await readGitHubAnnouncementManifest(token);
     const manifest = current.manifest;
     const updatedManifest = updateManifest(manifest);
@@ -476,8 +476,10 @@ async function updateGitHubAnnouncementManifest(token, updateManifest, message) 
       localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(updatedManifest));
       return updatedManifest;
     } catch (error) {
-      const isShaConflict = /does not match|sha/i.test(String(error.message));
-      if (!isShaConflict || attempt === 2) throw error;
+      const isShaConflict = error.status === 409 ||
+        /does not match|is at .* but expected|sha/i.test(String(error.message));
+      if (!isShaConflict || attempt === 4) throw error;
+      await new Promise((resolve) => window.setTimeout(resolve, 250 * (attempt + 1)));
     }
   }
   throw new Error("Announcement list changed repeatedly. Please try again.");
@@ -566,7 +568,9 @@ async function githubApi(path, token, options = {}) {
     if (response.status === 404 && method !== "GET") {
       throw new Error(`GitHub returned Not Found while updating ${path}. Check that the token has Contents: Read and write access to ${GITHUB_OWNER}/${GITHUB_REPO}.`);
     }
-    throw new Error(data.message || `GitHub API error (${response.status}).`);
+    const error = new Error(data.message || `GitHub API error (${response.status}).`);
+    error.status = response.status;
+    throw error;
   }
   return data;
 }
