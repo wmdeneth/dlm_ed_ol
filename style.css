@@ -556,6 +556,8 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
     --season-page: #08172e;
     --season-surface: #102543;
     --season-surface-raised: #142d50;
+    --season-grade-surface: #0d203b;
+    --season-grade-announcement: #0d203b;
     --season-gold: #d9bd70;
     --season-gold-light: #f0d58b;
     --season-text: #e7edf8;
@@ -611,6 +613,8 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
     --season-page: #f6f7fb;
     --season-surface: #ffffff;
     --season-surface-raised: #f6f8ff;
+    --season-grade-surface: #ffffff;
+    --season-grade-announcement: #eef3ff;
     --season-gold: #d5af55;
     --season-gold-light: #805c12;
     --season-text: #17213a;
@@ -663,6 +667,7 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
   }
 
   body {
+    background: var(--season-page);
     color: var(--season-text);
   }
 
@@ -846,7 +851,11 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
   }
 
   #app .grade-hero,
-  #app .category-card,
+  #app .category-card {
+    border-color: var(--season-border);
+    background: var(--season-grade-surface);
+  }
+
   #app .grade-card {
     border-color: var(--season-border);
     background: var(--season-surface);
@@ -861,13 +870,13 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
   #app .resource-card,
   #app .coming-soon {
     border-color: var(--season-border);
-    background: var(--season-surface);
+    background: var(--season-grade-surface);
   }
 
   #app .announcement-banner {
     border-color: var(--season-border);
     border-left-color: var(--season-gold);
-    background: var(--season-announcement-background);
+    background: var(--season-grade-announcement);
     box-shadow: var(--season-shadow);
     color: var(--season-text);
   }
