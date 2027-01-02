@@ -800,10 +800,26 @@ async function renderAnnouncementList() {
             <p>${escapeHtml(item.text)}</p>
             <small>${escapeHtml(item.grade)} · ${item.active ? "Active" : "Hidden"}</small>
           </div>
-          <button class="resource-action delete" type="button" data-announcement-id="${escapeHtml(item.id)}">Delete</button>
+          <div class="admin-resource-actions">
+            <button class="resource-action" type="button" data-toggle-announcement="${escapeHtml(item.id)}">${item.active ? "Hide" : "Activate"}</button>
+            <button class="resource-action delete" type="button" data-announcement-id="${escapeHtml(item.id)}">Delete</button>
+          </div>
         </div>
       </div>
     `).join("");
+    list.querySelectorAll("[data-toggle-announcement]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const item = items.find((entry) => entry.id === button.dataset.toggleAnnouncement);
+        if (!item) return;
+        try {
+          announcements = await saveAnnouncement({ ...item, active: !item.active });
+          renderAnnouncementList();
+          renderPage();
+        } catch (error) {
+          document.getElementById("admin-message").textContent = error.message;
+        }
+      });
+    });
     list.querySelectorAll("[data-announcement-id]").forEach((button) => {
       button.addEventListener("click", async () => {
         if (!window.confirm("මෙම announcement එක delete කරන්නද?")) return;
