@@ -51,31 +51,40 @@ const sectionInfo = {
 const ADMIN_STORAGE_KEY = "wm-deneth-admin-resources";
 const ADMIN_PIN = "1962";
 
+function moveResourceToEnd(resource, previousHref = resource.href) {
+  const targetGrade = grades.find((grade) => grade.id === resource.grade);
+  if (!targetGrade || !targetGrade.sections[resource.section]) return;
+
+  grades.forEach((grade) => {
+    Object.keys(grade.sections).forEach((section) => {
+      grade.sections[section] = grade.sections[section].filter(
+        (item) => item.href !== previousHref && item.href !== resource.href
+      );
+    });
+  });
+  targetGrade.sections[resource.section].push(resource);
+}
+
 async function loadCustomResources() {
   let customResources = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "[]");
-    if (Array.isArray(saved)) customResources = saved;
-  } catch (_) {}
-
-  try {
-    const response = await fetch("resources.json", { cache: "no-store" });
-    if (response.ok) {
+  if (window.location.protocol === "file:") {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) customResources = saved;
+    } catch (_) {}
+  } else {
+    try {
+      const response = await fetch("resources.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Resource manifest request failed (${response.status}).`);
       const manifestResources = await response.json();
-      if (Array.isArray(manifestResources)) {
-        const byHref = new Map(customResources.map((item) => [item.href, item]));
-        manifestResources.forEach((item) => byHref.set(item.href, item));
-        customResources = [...byHref.values()];
-      }
+      if (!Array.isArray(manifestResources)) throw new Error("Resource manifest must be a list.");
+      customResources = manifestResources;
+    } catch (error) {
+      console.error("Could not load website resources.", error);
     }
-  } catch (_) {}
+  }
 
-  customResources.forEach((item) => {
-    const grade = grades.find((entry) => entry.id === item.grade);
-    if (!grade || !grade.sections[item.section]) return;
-    const exists = grade.sections[item.section].some((entry) => entry.href === item.href);
-    if (!exists) grade.sections[item.section].push(item);
-  });
+  customResources.forEach((item) => moveResourceToEnd(item));
 }
 
 const app = document.getElementById("app");
@@ -168,6 +177,33 @@ function renderSection(sectionName, items) {
   `;
 }
 
+function getResourceDate(resource) {
+  const match = /^(\d{2})\/(\d{2})\/(\d{2})(?:\s|$)/.exec(resource.title);
+  if (!match) return null;
+
+  const [, year, month, day] = match.map(Number);
+  const timestamp = Date.UTC(2000 + year, month - 1, day);
+  const date = new Date(timestamp);
+  if (date.getUTCFullYear() !== 2000 + year ||
+      date.getUTCMonth() !== month - 1 ||
+      date.getUTCDate() !== day) {
+    return null;
+  }
+  return timestamp;
+}
+
+function sortResources(items) {
+  return items
+    .map((resource, index) => ({ resource, index, date: getResourceDate(resource) }))
+    .sort((a, b) => {
+      if (a.date === null && b.date === null) return a.index - b.index;
+      if (a.date === null) return -1;
+      if (b.date === null) return 1;
+      return b.date - a.date || a.index - b.index;
+    })
+    .map(({ resource }) => resource);
+}
+
 function renderGrade(grade) {
   app.innerHTML = `
     <section class="grade-page">
@@ -178,7 +214,7 @@ function renderGrade(grade) {
         <p>Choose a section to get started. <span lang="si">ඔබට අවශ්‍ය කොටස තෝරන්න.</span></p>
       </header>
       <div class="category-grid">
-        ${Object.entries(grade.sections).map(([name, items]) => renderSection(name, items)).join("")}
+        ${Object.entries(grade.sections).map(([name, items]) => renderSection(name, sortResources(items))).join("")}
       </div>
     </section>
   `;
@@ -266,7 +302,9 @@ document.querySelectorAll(".admin-tab").forEach((tab) => {
   });
 });
 
-function saveLocalResource(resource) {
+function saveLocalResource(resource, previousHref = resource.href) {
+  if (window.location.protocol !== "file:") return;
+
   let saved = [];
   try {
     saved = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "[]");
@@ -274,10 +312,11 @@ function saveLocalResource(resource) {
   } catch (_) {
     saved = [];
   }
-  const index = saved.findIndex((item) => item.href === resource.href);
-  if (index >= 0) saved[index] = resource;
-  else saved.push(resource);
-  localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(saved));
+  const updated = saved.filter(
+    (item) => item.href !== previousHref && item.href !== resource.href
+  );
+  updated.push(resource);
+  localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(updated));
 }
 
 const GITHUB_OWNER = "wmdeneth";
@@ -304,6 +343,12 @@ function binaryBase64(buffer) {
     binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
   }
   return btoa(binary);
+}
+
+function moveManifestResourceToEnd(manifest, resource, previousHref = resource.href) {
+  return manifest
+    .filter((item) => item.href !== previousHref && item.href !== resource.href)
+    .concat(resource);
 }
 
 async function githubApi(path, token, options = {}) {
@@ -356,9 +401,7 @@ async function publishHtmlToGitHub(resource, html, token) {
     body: htmlBody
   });
 
-  const index = manifest.findIndex((item) => item.href === resource.href);
-  if (index >= 0) manifest[index] = resource;
-  else manifest.push(resource);
+  manifest = moveManifestResourceToEnd(manifest, resource);
 
   const manifestBody = {
     message: `Update resource manifest: ${resource.href}`,
@@ -399,9 +442,7 @@ async function publishFileToGitHub(resource, contentBase64, token) {
   if (fileSha) fileBody.sha = fileSha;
   await githubApi(resource.href, token, { method: "PUT", body: fileBody });
 
-  const index = manifest.findIndex((item) => item.href === resource.href);
-  if (index >= 0) manifest[index] = resource;
-  else manifest.push(resource);
+  manifest = moveManifestResourceToEnd(manifest, resource);
 
   const manifestBody = {
     message: `Update resource manifest: ${resource.href}`,
@@ -429,13 +470,11 @@ async function fetchGitHubManifest(token) {
 
 async function updateGitHubResourceMetadata(originalHref, resource, token) {
   const { manifest, manifestSha } = await fetchGitHubManifest(token);
-  const index = manifest.findIndex((item) => item.href === originalHref);
-  if (index >= 0) manifest[index] = resource;
-  else manifest.push(resource);
+  const updatedManifest = moveManifestResourceToEnd(manifest, resource, originalHref);
 
   const manifestBody = {
     message: `Edit resource: ${resource.href}`,
-    content: utf8Base64(`${JSON.stringify(manifest, null, 2)}\n`),
+    content: utf8Base64(`${JSON.stringify(updatedManifest, null, 2)}\n`),
     branch: GITHUB_BRANCH
   };
   if (manifestSha) manifestBody.sha = manifestSha;
@@ -469,37 +508,37 @@ async function deleteGitHubResource(resource, token) {
 }
 
 async function getAdminResources() {
-  let saved = [];
-  try {
-    saved = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "[]");
-  } catch (_) {}
-  if (!Array.isArray(saved)) saved = [];
+  if (window.location.protocol === "file:") {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch (_) {
+      return [];
+    }
+  }
 
-  const manifestMap = new Map(saved.map((item) => [item.href, item]));
   if (isGitHubPages) {
     const token = document.getElementById("admin-github-token").value.trim();
-    if (token) {
-      try {
-        const { manifest } = await fetchGitHubManifest(token);
-        manifest.forEach((item) => manifestMap.set(item.href, item));
-      } catch (_) {}
-    }
-  } else {
-    try {
-      const response = await fetch("resources.json", { cache: "no-store" });
-      if (response.ok) {
-        const manifest = await response.json();
-        if (Array.isArray(manifest)) manifest.forEach((item) => manifestMap.set(item.href, item));
-      }
-    } catch (_) {}
+    if (token) return (await fetchGitHubManifest(token)).manifest;
   }
-  return [...manifestMap.values()];
+
+  const response = await fetch("resources.json", { cache: "no-store" });
+  if (!response.ok) throw new Error(`Resource manifest request failed (${response.status}).`);
+  const manifest = await response.json();
+  if (!Array.isArray(manifest)) throw new Error("Resource manifest must be a list.");
+  return manifest;
 }
 
 async function renderAdminResourceList() {
   const list = document.getElementById("admin-resource-list");
   list.textContent = "Loading...";
-  const resources = await getAdminResources();
+  let resources;
+  try {
+    resources = await getAdminResources();
+  } catch (error) {
+    list.textContent = `Resources could not be loaded: ${error.message}`;
+    return;
+  }
   if (!resources.length) {
     list.innerHTML = '<div class="admin-resource-item">Uploaded resources නැත.</div>';
     return;
@@ -688,7 +727,7 @@ adminForm.addEventListener("submit", async (event) => {
         } else {
           await updateGitHubResourceMetadata(editingOriginal, resource, token);
         }
-        saveLocalResource(resource);
+        saveLocalResource(resource, editingOriginal);
         const openLink = document.getElementById("admin-open-link");
         openLink.href = `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/${encodeURIComponent(resource.href)}`;
         openLink.textContent = `Open live: ${openLink.href}`;
@@ -705,7 +744,7 @@ adminForm.addEventListener("submit", async (event) => {
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || "Edit නොවුණා.");
-        saveLocalResource(resource);
+        saveLocalResource(resource, editingOriginal);
       }
     } else if (mode === "upload") {
       if (isGitHubPages) {
@@ -715,7 +754,7 @@ adminForm.addEventListener("submit", async (event) => {
         const liveUrl = uploadedFileType === "pdf"
           ? await publishFileToGitHub(resource, fileBase64, token)
           : await publishHtmlToGitHub(resource, html, token);
-        saveLocalResource(resource);
+        saveLocalResource(resource, editingOriginal);
         const openLink = document.getElementById("admin-open-link");
         openLink.href = liveUrl;
         openLink.textContent = `Open live: ${liveUrl}`;
@@ -733,7 +772,7 @@ adminForm.addEventListener("submit", async (event) => {
 
         if (response.ok) {
           const result = await response.json();
-          saveLocalResource(resource);
+          saveLocalResource(resource, editingOriginal);
           const openLink = document.getElementById("admin-open-link");
           if (result.liveUrl) {
             openLink.href = result.liveUrl;
@@ -764,7 +803,7 @@ adminForm.addEventListener("submit", async (event) => {
             const result = await response.json().catch(() => ({}));
             if (!response.ok) throw new Error(result.error || "Link එක එකතු නොවුණා.");
           }
-          saveLocalResource(resource);
+          saveLocalResource(resource, editingOriginal);
           const directUrl = new URL(href, window.location.origin + "/").href;
           const openLink = document.getElementById("admin-open-link");
           openLink.href = directUrl;
@@ -776,11 +815,7 @@ adminForm.addEventListener("submit", async (event) => {
       saveLocalResource(resource);
     }
 
-    const gradeObject = grades.find((entry) => entry.id === grade);
-    if (gradeObject) {
-      const exists = gradeObject.sections[section].some((entry) => entry.href === href);
-      if (!exists) gradeObject.sections[section].push(resource);
-    }
+    moveResourceToEnd(resource, editingOriginal || href);
 
     message.className = "admin-message success";
     message.textContent = "සාර්ථකව website එකට එකතු කරන ලදි.";
