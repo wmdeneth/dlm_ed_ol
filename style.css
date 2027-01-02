@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap");
 
 :root {
@@ -548,3 +549,519 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
     transition-duration: .01ms !important;
   }
 }
+
+/* ===== SEASON THEME START: new-year-2027 ===== */
+@media screen {
+  :root {
+    --season-page: #08172e;
+    --season-surface: #102543;
+    --season-surface-raised: #142d50;
+    --season-gold: #d9bd70;
+    --season-gold-light: #f0d58b;
+    --season-text: #e7edf8;
+    --season-muted: #aebbd2;
+    --season-border: #294265;
+    --season-icon-bg: #19345a;
+    --season-shadow: 0 16px 42px rgba(0, 0, 0, 0.24);
+    --season-header: rgba(8, 23, 46, 0.96);
+    --season-blue: #8baaff;
+    --season-hero-background:
+      radial-gradient(ellipse at 86% 16%, rgba(240, 213, 139, 0.18), transparent 34%),
+      linear-gradient(125deg, #10264d, #234b7d 62%, #143257);
+    --season-hero-text: #f5f0e2;
+    --season-hero-description: #d7e1f1;
+    --season-hero-sinhala: #cbd9ee;
+    --season-hero-eyebrow: #f0d58b;
+    --season-hero-greeting: #f0d58b;
+    --season-hero-ring-border: rgba(255, 255, 255, 0.18);
+    --season-hero-ring-shadow: 0 0 0 34px rgba(255, 255, 255, 0.04), 0 0 0 70px rgba(255, 255, 255, 0.035);
+    --season-welcome-background: #15362f;
+    --season-welcome-border: #285447;
+    --season-welcome-text: #d8e9de;
+    --season-announcement-background: #102543;
+    --season-announcement-icon-text: #08172e;
+    --season-toggle-background: #142d50;
+    --season-toggle-text: #f0d58b;
+    --season-home-background:
+      radial-gradient(ellipse at 50% 108%, rgba(50, 149, 207, 0.3), transparent 48%),
+      linear-gradient(145deg, #06152c, #0b2a50 62%, #07162b);
+    --season-home-text: #eff5ff;
+    --season-home-muted: #bfcee2;
+    --season-home-accent: #f0d58b;
+    --season-home-star-bright: rgba(255, 255, 255, 0.92);
+    --season-home-star-soft: rgba(184, 210, 248, 0.58);
+    --season-home-orbit: rgba(117, 184, 235, 0.42);
+    --season-home-horizon: rgba(52, 130, 195, 0.23);
+    --season-home-orb-background: radial-gradient(circle at 32% 25%, #fff8dc, #d9bd70 20%, #5b97c5 49%, #173863 76%);
+    --season-home-orb-border: rgba(240, 213, 139, 0.55);
+    --season-home-orb-shadow: 0 0 0 12px rgba(240, 213, 139, 0.06), 0 0 38px rgba(95, 177, 241, 0.32);
+    --season-home-card-background: rgba(14, 32, 58, 0.94);
+    --season-home-card-border: rgba(143, 180, 224, 0.23);
+    --season-home-card-hover: rgba(24, 49, 82, 0.98);
+    --season-home-card-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
+    --season-home-icon-background: rgba(255, 255, 255, 0.08);
+    --season-home-welcome-background: rgba(16, 37, 67, 0.85);
+    --season-home-welcome-border: rgba(143, 180, 224, 0.2);
+  }
+
+  :root[data-theme="light"] {
+    --season-page: #f6f7fb;
+    --season-surface: #ffffff;
+    --season-surface-raised: #f6f8ff;
+    --season-gold: #d5af55;
+    --season-gold-light: #805c12;
+    --season-text: #17213a;
+    --season-muted: #62708a;
+    --season-border: #e4e8f1;
+    --season-icon-bg: #f0f3ff;
+    --season-shadow: 0 16px 42px rgba(37, 54, 91, 0.08);
+    --season-header: rgba(255, 255, 255, 0.96);
+    --season-blue: #3158d5;
+    --season-hero-background:
+      radial-gradient(ellipse at 86% 16%, rgba(255, 255, 255, 0.94), transparent 34%),
+      linear-gradient(125deg, #edf3ff, #fff8e6 62%, #e8efff);
+    --season-hero-text: #17284a;
+    --season-hero-description: #344563;
+    --season-hero-sinhala: #4a5871;
+    --season-hero-eyebrow: #805c12;
+    --season-hero-greeting: #805c12;
+    --season-hero-ring-border: rgba(36, 61, 110, 0.12);
+    --season-hero-ring-shadow: 0 0 0 34px rgba(36, 61, 110, 0.035), 0 0 0 70px rgba(36, 61, 110, 0.025);
+    --season-welcome-background: #e9f7f1;
+    --season-welcome-border: #d5eee3;
+    --season-welcome-text: #285d48;
+    --season-announcement-background: #eef3ff;
+    --season-announcement-icon-text: #17213a;
+    --season-toggle-background: #ffffff;
+    --season-toggle-text: #805c12;
+    --season-home-background:
+      radial-gradient(ellipse at 50% 108%, rgba(93, 166, 211, 0.18), transparent 50%),
+      linear-gradient(145deg, #eaf2ff, #fbfdff 60%, #fff6de);
+    --season-home-text: #17213a;
+    --season-home-muted: #4f607b;
+    --season-home-accent: #805c12;
+    --season-home-star-bright: rgba(49, 88, 213, 0.35);
+    --season-home-star-soft: rgba(60, 109, 178, 0.2);
+    --season-home-orbit: rgba(49, 88, 213, 0.22);
+    --season-home-horizon: rgba(93, 166, 211, 0.2);
+    --season-home-orb-background: radial-gradient(circle at 32% 25%, #fff4c8, #d5af55 20%, #84b8dc 55%, #3158d5 82%);
+    --season-home-orb-border: rgba(181, 137, 40, 0.35);
+    --season-home-orb-shadow: 0 0 0 12px rgba(181, 137, 40, 0.06), 0 0 36px rgba(93, 166, 211, 0.24);
+    --season-home-card-background: #ffffff;
+    --season-home-card-border: #dfe6f2;
+    --season-home-card-hover: #fffaf0;
+    --season-home-card-shadow: 0 14px 32px rgba(37, 54, 91, 0.08);
+    --season-home-icon-background: #f0f3ff;
+    --season-home-welcome-background: #fff9e9;
+    --season-home-welcome-border: #ead9ac;
+  }
+
+  body {
+    background: var(--season-page);
+    color: var(--season-text);
+  }
+
+  .site-header {
+    border-bottom-color: var(--season-border);
+    background: var(--season-header);
+    color: var(--season-text);
+  }
+
+  .site-header .brand,
+  .site-footer .footer-brand {
+    color: var(--season-text);
+  }
+
+  .nav-home {
+    color: var(--season-gold-light);
+  }
+
+  .nav-home:hover {
+    background: var(--season-surface-raised);
+  }
+
+  .theme-toggle {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--season-border);
+    border-radius: 10px;
+    background: var(--season-toggle-background);
+    color: var(--season-toggle-text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 10px;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--season-gold);
+  }
+
+  .theme-toggle-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  #app {
+    --ink: var(--season-text);
+    --muted: var(--season-muted);
+    --white: var(--season-surface);
+    --line: var(--season-border);
+    --blue: var(--season-blue);
+    --blue-dark: var(--season-gold-light);
+    --mint: var(--season-welcome-background);
+    --shadow: var(--season-shadow);
+    color: var(--season-text);
+  }
+
+  #app .hero {
+    background: var(--season-hero-background);
+    color: var(--season-hero-text);
+    box-shadow: var(--season-shadow);
+  }
+
+  #app .hero::before {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 72% 25%, rgba(178, 137, 40, 0.48) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 84% 41%, rgba(178, 137, 40, 0.38) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 94% 19%, rgba(178, 137, 40, 0.42) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 65% 72%, rgba(178, 137, 40, 0.32) 0 1px, transparent 1.5px);
+    content: "";
+    pointer-events: none;
+  }
+
+  #app .hero::after {
+    border-color: var(--season-hero-ring-border);
+    box-shadow: var(--season-hero-ring-shadow);
+  }
+
+  #app .hero .eyebrow {
+    color: var(--season-hero-eyebrow);
+  }
+
+  #app .hero h1 {
+    color: var(--season-hero-text);
+  }
+
+  #app .hero-description {
+    color: var(--season-hero-description);
+  }
+
+  #app .hero-sinhala {
+    color: var(--season-hero-sinhala);
+  }
+
+  #app .hero-copy::after {
+    display: block;
+    max-width: 100%;
+    margin-top: 20px;
+    color: var(--season-hero-greeting);
+    content: "Happy New Year 2027 | \DC3\DD4\DB6\000020\DB1\DC0\000020\DC0\DC3\DBB\D9A\DCA\000020\DC0\DDA\DC0\DCF";
+    font-size: clamp(12px, 2.4vw, 15px);
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  #app .grade-card:hover {
+    border-color: var(--season-gold);
+  }
+
+  #app .grade-icon,
+  #app .category-icon {
+    background: var(--season-icon-bg);
+    color: var(--season-gold-light);
+  }
+
+  #app .grade-bottom strong,
+  #app .grade-hero .eyebrow,
+  #app .resource-arrow {
+    color: var(--season-gold-light);
+  }
+
+  #app .welcome-note {
+    border-color: var(--season-welcome-border);
+    background: var(--mint);
+    color: var(--season-welcome-text);
+  }
+
+  #app .grade-hero,
+  #app .category-card,
+  #app .grade-card {
+    border-color: var(--season-border);
+    background: var(--season-surface);
+  }
+
+  #app .grade-card:hover,
+  #app a.resource-card:hover {
+    border-color: var(--season-gold);
+    background: var(--season-surface-raised);
+  }
+
+  #app .resource-card,
+  #app .coming-soon {
+    border-color: var(--season-border);
+    background: var(--season-surface);
+  }
+
+  #app .announcement-banner {
+    border-color: var(--season-border);
+    border-left-color: var(--season-gold);
+    background: var(--season-announcement-background);
+    box-shadow: var(--season-shadow);
+    color: var(--season-text);
+  }
+
+  #app .announcement-icon,
+  #app .announcement-date {
+    background: var(--season-gold);
+    color: var(--season-announcement-icon-text);
+  }
+
+  #app .announcement-copy strong {
+    color: var(--season-gold-light);
+  }
+
+  .site-footer {
+    border-top-color: var(--season-border);
+    background: var(--season-page);
+  }
+
+  .footer-inner p,
+  .footer-inner small {
+    color: var(--season-muted);
+  }
+
+  #app > .hero {
+    min-height: 440px;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    padding: clamp(34px, 5vw, 56px) 24px 48px;
+    border-color: transparent;
+    background: var(--season-home-background);
+    color: var(--season-home-text);
+    text-align: center;
+  }
+
+  #app > .hero .antigravity-canvas,
+  #app > section[aria-labelledby="grades-title"] > .antigravity-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--season-home-star-bright);
+    --antigravity-accent: var(--season-home-accent);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  #app > section[aria-labelledby="grades-title"] > .antigravity-canvas {
+    color: var(--season-home-star-soft);
+    --antigravity-accent: var(--season-blue);
+    opacity: 0.44;
+  }
+
+  #app > section[aria-labelledby="grades-title"] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  #app > section[aria-labelledby="grades-title"] > .antigravity-canvas {
+    top: -44px;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    height: calc(100% + 44px);
+    width: 100vw;
+    transform: translateX(-50%);
+  }
+
+  #app > section[aria-labelledby="grades-title"] > .section-heading,
+  #app > section[aria-labelledby="grades-title"] > .grade-grid {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 600px) {
+    #app > .hero .antigravity-canvas,
+    #app > section[aria-labelledby="grades-title"] > .antigravity-canvas {
+      opacity: 0.64;
+    }
+
+    #app > section[aria-labelledby="grades-title"] > .antigravity-canvas {
+      opacity: 0.34;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #app > .hero .antigravity-canvas {
+      display: none;
+    }
+    #app > section[aria-labelledby="grades-title"] > .antigravity-canvas {
+      display: none;
+    }
+  }
+
+  #app > .hero .hero-copy {
+    width: 100%;
+    max-width: 1000px;
+  }
+
+  #app > .hero .hero-copy::before {
+    width: clamp(88px, 12vw, 124px);
+    height: clamp(88px, 12vw, 124px);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 24px;
+    border: 1px solid var(--season-home-orb-border);
+    border-radius: 50%;
+    background: var(--season-home-orb-background);
+    box-shadow: var(--season-home-orb-shadow);
+    color: var(--season-home-text);
+    content: "\2211";
+    font-size: clamp(48px, 7vw, 72px);
+    font-weight: 700;
+  }
+
+  #app > .hero::before {
+    z-index: 0;
+    background:
+      radial-gradient(circle at 12% 22%, var(--season-home-star-bright) 0 1px, transparent 2px),
+      radial-gradient(circle at 24% 72%, var(--season-home-star-soft) 0 1px, transparent 2px),
+      radial-gradient(circle at 37% 16%, var(--season-home-star-soft) 0 1.2px, transparent 2px),
+      radial-gradient(circle at 68% 28%, var(--season-home-star-bright) 0 1px, transparent 2px),
+      radial-gradient(circle at 82% 17%, var(--season-home-star-soft) 0 1.2px, transparent 2px),
+      radial-gradient(circle at 91% 61%, var(--season-home-star-bright) 0 1px, transparent 2px);
+  }
+
+  #app > .hero::after {
+    left: 50%;
+    right: auto;
+    bottom: -270px;
+    width: min(760px, 120vw);
+    height: 350px;
+    transform: translateX(-50%);
+    border: 1px solid var(--season-home-orbit);
+    background: radial-gradient(ellipse at 50% 0%, var(--season-home-horizon), transparent 68%);
+    box-shadow: 0 -12px 48px var(--season-home-horizon);
+  }
+
+  #app > .hero .eyebrow {
+    color: var(--season-home-accent);
+  }
+
+  #app > .hero h1 {
+    max-width: 1000px;
+    margin: 0 auto;
+    color: var(--season-home-text);
+    font-size: clamp(34px, 5.3vw, 62px);
+    letter-spacing: 0.015em;
+    line-height: 1.04;
+    text-transform: uppercase;
+  }
+
+  #app > .hero .hero-description {
+    max-width: 680px;
+    margin: 18px auto 0;
+    color: var(--season-home-muted);
+  }
+
+  #app > .hero .hero-sinhala {
+    color: var(--season-home-muted);
+  }
+
+  #app > .hero .hero-copy::after {
+    width: fit-content;
+    max-width: 100%;
+    margin: 20px auto 0;
+    padding: 8px 16px;
+    border: 1px solid var(--season-home-orb-border);
+    border-radius: 999px;
+    background: linear-gradient(110deg, rgba(240, 213, 139, 0.06), rgba(240, 213, 139, 0.15), rgba(240, 213, 139, 0.06));
+    box-shadow: 0 0 24px rgba(240, 213, 139, 0.13), inset 0 0 14px rgba(240, 213, 139, 0.06);
+    color: var(--season-home-accent);
+    text-shadow: 0 0 12px rgba(240, 213, 139, 0.35);
+  }
+
+  #app > section[aria-labelledby="grades-title"] .grade-card {
+    border-color: var(--season-home-card-border);
+    background: var(--season-home-card-background);
+    box-shadow: var(--season-home-card-shadow), inset 0 2px 0 var(--season-home-accent);
+  }
+
+  #app > section[aria-labelledby="grades-title"] .grade-number {
+    color: var(--season-home-text);
+  }
+
+  #app > section[aria-labelledby="grades-title"] .grade-icon {
+    background: var(--season-home-icon-background);
+    color: var(--season-home-accent);
+  }
+
+  #app > section[aria-labelledby="grades-title"] .grade-bottom {
+    color: var(--season-home-muted);
+  }
+
+  #app > section[aria-labelledby="grades-title"] .grade-bottom strong {
+    color: var(--season-home-accent);
+  }
+
+  #app > section[aria-labelledby="grades-title"] .grade-card:hover {
+    border-color: var(--season-home-accent);
+    background: var(--season-home-card-hover);
+    box-shadow: var(--season-home-card-shadow), inset 0 2px 0 var(--season-home-accent);
+  }
+
+  #app > .welcome-note {
+    border-color: var(--season-home-welcome-border);
+    background: var(--season-home-welcome-background);
+    color: var(--season-home-text);
+  }
+
+  @media (max-width: 420px) {
+    .nav-actions {
+      gap: 4px;
+    }
+
+    .admin-open-btn,
+    .nav-home {
+      padding-right: 8px;
+      padding-left: 8px;
+    }
+
+    .theme-toggle {
+      width: 38px;
+      padding-right: 8px;
+      padding-left: 8px;
+    }
+
+    .theme-toggle-label {
+      display: none;
+    }
+
+    #app > .hero {
+      min-height: 410px;
+      padding: 34px 18px 48px;
+    }
+
+    #app > .hero .hero-copy::before {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 20px;
+      font-size: 48px;
+    }
+
+    #app > .hero::after {
+      bottom: -286px;
+    }
+  }
+}
+/* ===== SEASON THEME END ===== */

@@ -116,6 +116,44 @@ async function loadAnnouncements() {
 const app = document.getElementById("app");
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
+const COLOR_THEME_STORAGE_KEY = "wm-deneth-color-theme";
+const colorThemeToggle = document.getElementById("theme-toggle");
+const colorThemeIcon = colorThemeToggle.querySelector(".theme-toggle-icon");
+const colorThemeLabel = colorThemeToggle.querySelector(".theme-toggle-label");
+
+function getSavedColorTheme() {
+  try {
+    const savedTheme = window.localStorage.getItem(COLOR_THEME_STORAGE_KEY);
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+    if (savedTheme !== null) console.warn("Ignoring an invalid saved color theme.", savedTheme);
+  } catch (error) {
+    console.warn("Could not read the saved color theme.", error);
+  }
+  return "dark";
+}
+
+function applyColorTheme(theme, save = false) {
+  document.documentElement.dataset.theme = theme;
+  colorThemeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+  colorThemeToggle.setAttribute("aria-label", `${theme === "dark" ? "Dark" : "Light"} mode`);
+  colorThemeToggle.title = `Current color theme: ${theme}. Click to switch.`;
+  colorThemeIcon.textContent = theme === "dark" ? "☾" : "☀";
+  colorThemeLabel.textContent = `${theme === "dark" ? "Dark" : "Light"} mode`;
+
+  if (!save) return;
+  try {
+    window.localStorage.setItem(COLOR_THEME_STORAGE_KEY, theme);
+  } catch (error) {
+    console.warn("Could not save the color theme preference.", error);
+  }
+}
+
+applyColorTheme(getSavedColorTheme());
+colorThemeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyColorTheme(nextTheme, true);
+});
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;",
@@ -124,6 +162,436 @@ function escapeHtml(value) {
     '"': "&quot;",
     "'": "&#39;"
   })[character]);
+}
+
+let cleanupHomeBackground = null;
+
+function mountAntigravityBackground(surface) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "antigravity-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  surface.prepend(canvas);
+
+  const context = canvas.getContext("2d", { alpha: true });
+  if (!context) {
+    console.warn("Could not create the homepage background canvas.");
+    canvas.remove();
+    return null;
+  }
+
+  const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const isGradeSurface = surface.matches('section[aria-labelledby="grades-title"]');
+  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, active: false, strength: 0 };
+  const layers = isGradeSurface
+    ? [
+      { weight: 0.62, parallax: 5, minRadius: 0.3, maxRadius: 0.8, alpha: 0.2, links: 128 },
+      { weight: 0.32, parallax: 13, minRadius: 0.7, maxRadius: 1.4, alpha: 0.34, links: 218 },
+      { weight: 0.06, parallax: 22, minRadius: 1.8, maxRadius: 4, alpha: 0.16, links: 0 }
+    ]
+    : [
+      { weight: 0.5, parallax: 7, minRadius: 0.35, maxRadius: 1.05, alpha: 0.3, links: 128 },
+      { weight: 0.32, parallax: 20, minRadius: 0.9, maxRadius: 1.9, alpha: 0.56, links: 218 },
+      { weight: 0.18, parallax: 36, minRadius: 3, maxRadius: 7, alpha: 0.3, links: 0 }
+    ];
+  const particles = [];
+  const shockwaves = [];
+  let width = 0;
+  let height = 0;
+  let pixelRatio = 1;
+  let frameId = 0;
+  let lastFrameTime = 0;
+  let stopped = false;
+
+  function resize() {
+    if (isGradeSurface) {
+      canvas.style.width = `${document.documentElement.clientWidth}px`;
+    }
+    const bounds = canvas.getBoundingClientRect();
+    const previousWidth = width;
+    const previousHeight = height;
+    width = bounds.width;
+    height = bounds.height;
+    if (!width || !height) return;
+
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    if (previousWidth && previousHeight) {
+      particles.forEach((particle) => {
+        particle.x *= width / previousWidth;
+        particle.y *= height / previousHeight;
+        particle.homeX *= width / previousWidth;
+        particle.homeY *= height / previousHeight;
+        particle.trailX = particle.x;
+        particle.trailY = particle.y;
+      });
+    } else {
+      pointer.x = width / 2;
+      pointer.y = height / 2;
+      pointer.targetX = pointer.x;
+      pointer.targetY = pointer.y;
+    }
+
+    const particleCount = isGradeSurface
+      ? hasFinePointer
+        ? Math.min(72, Math.max(28, Math.round(width * height / 10000)))
+        : Math.min(36, Math.max(16, Math.round(width * height / 18000)))
+      : hasFinePointer
+        ? Math.min(112, Math.max(42, Math.round(width * height / 5600)))
+        : Math.min(44, Math.max(22, Math.round(width * height / 11500)));
+
+    if (particles.length !== particleCount) {
+      particles.length = 0;
+      let created = 0;
+      layers.forEach((layer, layerIndex) => {
+        const layerCount = layerIndex === layers.length - 1
+          ? particleCount - created
+          : Math.round(particleCount * layer.weight);
+        for (let index = 0; index < layerCount; index += 1) {
+          const x = Math.random() * width;
+          const y = Math.random() * height;
+          particles.push({
+            x,
+            y,
+            homeX: x,
+            homeY: y,
+            trailX: x,
+            trailY: y,
+            vx: (Math.random() - 0.5) * 0.12,
+            vy: (Math.random() - 0.5) * 0.12,
+            radius: layer.minRadius + Math.random() * (layer.maxRadius - layer.minRadius),
+            phase: Math.random() * Math.PI * 2,
+            layer: layerIndex
+          });
+        }
+        created += layerCount;
+      });
+    }
+
+    context.clearRect(0, 0, width, height);
+  }
+
+  function handlePointerMove(event) {
+    const bounds = canvas.getBoundingClientRect();
+    const targetX = event.clientX - bounds.left;
+    const targetY = event.clientY - bounds.top;
+    if (!pointer.active) {
+      pointer.x = targetX;
+      pointer.y = targetY;
+    }
+    pointer.targetX = targetX;
+    pointer.targetY = targetY;
+    pointer.active = true;
+  }
+
+  function handlePointerLeave() {
+    pointer.active = false;
+    pointer.targetX = width / 2;
+    pointer.targetY = height / 2;
+  }
+
+  function handleClick(event) {
+    const surfaceBounds = surface.getBoundingClientRect();
+    const bounds = canvas.getBoundingClientRect();
+    if (event.clientY < surfaceBounds.top || event.clientY > surfaceBounds.bottom) return;
+
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    if (x < 0 || y < 0 || x > width || y > height) return;
+
+    shockwaves.push({
+      x,
+      y,
+      age: 0,
+      radius: 0,
+      maxRadius: Math.min(240, Math.max(130, Math.max(width, height) * 0.3))
+    });
+    if (shockwaves.length > 4) shockwaves.shift();
+  }
+
+  function drawGlow(x, y, radius, color, alpha) {
+    if (alpha <= 0.005) return;
+    const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(1, "transparent");
+    context.globalAlpha = alpha;
+    context.fillStyle = gradient;
+    context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  }
+
+  function drawFirework(x, y, phase, color) {
+    const pulse = (Math.sin(phase) + 1) / 2;
+    for (let ray = 0; ray < 12; ray += 1) {
+      const angle = (Math.PI * 2 * ray / 12) + phase * 0.035;
+      const length = 9 + pulse * 8 + (ray % 2) * 2;
+      const endX = x + Math.cos(angle) * length;
+      const endY = y + Math.sin(angle) * length;
+      const gradient = context.createLinearGradient(x, y, endX, endY);
+      gradient.addColorStop(0, "transparent");
+      gradient.addColorStop(0.45, color);
+      gradient.addColorStop(1, "transparent");
+      context.globalAlpha = 0.24 + pulse * 0.16;
+      context.strokeStyle = gradient;
+      context.lineWidth = 0.8;
+      context.beginPath();
+      context.moveTo(x + Math.cos(angle) * 2, y + Math.sin(angle) * 2);
+      context.lineTo(endX, endY);
+      context.stroke();
+      context.globalAlpha = 0.3 + pulse * 0.2;
+      context.fillStyle = color;
+      context.beginPath();
+      context.arc(endX, endY, 0.8, 0, Math.PI * 2);
+      context.fill();
+    }
+  }
+
+  function animate(timestamp) {
+    frameId = 0;
+    if (stopped || document.hidden) return;
+
+    const delta = lastFrameTime ? Math.min((timestamp - lastFrameTime) / 16.67, 2) : 1;
+    lastFrameTime = timestamp;
+    pointer.x += (pointer.targetX - pointer.x) * 0.12;
+    pointer.y += (pointer.targetY - pointer.y) * 0.12;
+    pointer.strength += ((pointer.active ? 1 : 0) - pointer.strength) * 0.08;
+
+    context.globalCompositeOperation = "destination-out";
+    context.globalAlpha = 0.065;
+    context.fillStyle = "#000";
+    context.fillRect(0, 0, width, height);
+    context.globalAlpha = 1;
+    context.globalCompositeOperation = document.documentElement.dataset.theme === "dark"
+      ? "screen"
+      : "source-over";
+
+    const canvasStyle = getComputedStyle(canvas);
+    const nodeColor = canvasStyle.color;
+    const accentColor = canvasStyle.getPropertyValue("--antigravity-accent").trim() || nodeColor;
+    const time = timestamp * 0.00012;
+    const parallaxX = ((pointer.x / width) - 0.5) * 2;
+    const parallaxY = ((pointer.y / height) - 0.5) * 2;
+
+    drawGlow(
+      width * (0.22 + Math.sin(time) * 0.12),
+      height * (0.22 + Math.cos(time * 0.72) * 0.1),
+      Math.max(150, width * 0.34),
+      nodeColor,
+      0.12
+    );
+    drawGlow(
+      width * (0.78 + Math.cos(time * 0.8) * 0.1),
+      height * (0.68 + Math.sin(time * 0.6) * 0.08),
+      Math.max(130, width * 0.29),
+      accentColor,
+      0.1
+    );
+    drawGlow(
+      width * (0.52 + Math.sin(time * 0.52 + 1) * 0.08),
+      height * 0.48,
+      Math.max(180, width * 0.42),
+      accentColor,
+      0.045
+    );
+    drawGlow(
+      pointer.x,
+      pointer.y,
+      Math.max(150, Math.min(250, width * 0.24)),
+      accentColor,
+      pointer.strength * 0.22
+    );
+    if (!isGradeSurface) {
+      drawFirework(width * 0.11, height * 0.25, time * 5 + 0.4, accentColor);
+      drawFirework(width * 0.89, height * 0.32, time * 4 + 2.1, accentColor);
+      drawFirework(width * 0.16, height * 0.76, time * 4.5 + 4.2, accentColor);
+    }
+
+    shockwaves.forEach((wave) => {
+      wave.age += delta * 16.67;
+      const progress = Math.min(wave.age / 900, 1);
+      wave.radius = wave.maxRadius * (1 - (1 - progress) * (1 - progress));
+    });
+    for (let index = shockwaves.length - 1; index >= 0; index -= 1) {
+      if (shockwaves[index].age >= 900) shockwaves.splice(index, 1);
+    }
+
+    particles.forEach((particle) => {
+      const layer = layers[particle.layer];
+      const targetX = particle.homeX - parallaxX * layer.parallax;
+      const targetY = particle.homeY - parallaxY * layer.parallax;
+      particle.vx += (targetX - particle.x) * 0.0007;
+      particle.vy += (targetY - particle.y) * 0.0007;
+      particle.vx += Math.sin(time * 1.9 + particle.phase) * 0.003 * layer.parallax / 20;
+      particle.vy += Math.cos(time * 1.4 + particle.phase) * 0.003 * layer.parallax / 20;
+      particle.vx *= 0.986;
+      particle.vy *= 0.986;
+
+      const dx = particle.x - pointer.x;
+      const dy = particle.y - pointer.y;
+      const distance = Math.hypot(dx, dy);
+      if (hasFinePointer && pointer.active && distance > 0 && distance < 240) {
+        const falloff = (1 - distance / 240) ** 2;
+        const coreRepulsion = Math.max(0, 1 - distance / 48) * 0.052;
+        const attraction = 0.008 - coreRepulsion;
+        const orbit = 0.024 * falloff;
+        particle.vx += ((-dx / distance) * attraction + (dy / distance) * orbit) * delta;
+        particle.vy += ((-dy / distance) * attraction - (dx / distance) * orbit) * delta;
+      }
+
+      shockwaves.forEach((wave) => {
+        const waveX = particle.x - wave.x;
+        const waveY = particle.y - wave.y;
+        const waveDistance = Math.hypot(waveX, waveY);
+        const ringDistance = Math.abs(waveDistance - wave.radius);
+        if (waveDistance > 0 && ringDistance < 42) {
+          const progress = wave.age / 900;
+          const force = (1 - ringDistance / 42) * (1 - progress) * 0.055 * delta;
+          particle.vx += (waveX / waveDistance) * force;
+          particle.vy += (waveY / waveDistance) * force;
+        }
+      });
+
+      particle.trailX += (particle.x - particle.trailX) * 0.42;
+      particle.trailY += (particle.y - particle.trailY) * 0.42;
+      const previousX = particle.x;
+      const previousY = particle.y;
+      particle.x += particle.vx * delta;
+      particle.y += particle.vy * delta;
+      if (particle.x < -5) particle.x = width + 5;
+      if (particle.x > width + 5) particle.x = -5;
+      if (particle.y < -5) particle.y = height + 5;
+      if (particle.y > height + 5) particle.y = -5;
+
+      const particleSpeed = Math.hypot(particle.x - previousX, particle.y - previousY);
+      if (particleSpeed > 0.08) {
+        context.globalAlpha = Math.min(0.22, particleSpeed * 0.12) * layer.alpha;
+        context.strokeStyle = nodeColor;
+        context.lineWidth = particle.layer === 2 ? 1.4 : 0.8;
+        context.beginPath();
+        context.moveTo(particle.trailX, particle.trailY);
+        context.lineTo(particle.x, particle.y);
+        context.stroke();
+      }
+
+      if (particle.layer === 2) {
+        drawGlow(particle.x, particle.y, particle.radius * 3.2, nodeColor, 0.07);
+      }
+      context.globalAlpha = layer.alpha;
+      context.fillStyle = particle.layer === 1 ? accentColor : nodeColor;
+      context.beginPath();
+      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+      context.fill();
+    });
+
+    const maxConnections = Math.min(170, Math.max(70, Math.round(particles.length * 1.6)));
+    let drawnConnections = 0;
+    for (let first = 0; first < particles.length && drawnConnections < maxConnections; first += 1) {
+      const particle = particles[first];
+      const layer = layers[particle.layer];
+      if (!layer.links) continue;
+
+      if (hasFinePointer && pointer.active) {
+        const cursorDistance = Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
+        if (cursorDistance < 245) {
+          const nearCursor = 1 - cursorDistance / 245;
+          const gradient = context.createLinearGradient(particle.x, particle.y, pointer.x, pointer.y);
+          gradient.addColorStop(0, "transparent");
+          gradient.addColorStop(0.2, nodeColor);
+          gradient.addColorStop(0.8, nodeColor);
+          gradient.addColorStop(1, "transparent");
+          context.globalAlpha = nearCursor * 0.42;
+          context.strokeStyle = gradient;
+          context.lineWidth = 0.55 + nearCursor * 0.9;
+          context.beginPath();
+          context.moveTo(particle.x, particle.y);
+          context.lineTo(pointer.x, pointer.y);
+          context.stroke();
+        }
+      }
+
+      for (let second = first + 1; second < particles.length && drawnConnections < maxConnections; second += 1) {
+        const neighbor = particles[second];
+        if (neighbor.layer === 2) continue;
+        const maxDistance = Math.max(layer.links, layers[neighbor.layer].links);
+        const dx = particle.x - neighbor.x;
+        const dy = particle.y - neighbor.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance >= maxDistance) continue;
+
+        const cursorDistance = pointer.active
+          ? Math.min(
+            Math.hypot(particle.x - pointer.x, particle.y - pointer.y),
+            Math.hypot(neighbor.x - pointer.x, neighbor.y - pointer.y)
+          )
+          : Infinity;
+        const cursorBoost = Math.max(0, 1 - cursorDistance / 260);
+        const gradient = context.createLinearGradient(particle.x, particle.y, neighbor.x, neighbor.y);
+        gradient.addColorStop(0, "transparent");
+        gradient.addColorStop(0.18, nodeColor);
+        gradient.addColorStop(0.82, nodeColor);
+        gradient.addColorStop(1, "transparent");
+        context.globalAlpha = (1 - distance / maxDistance) * (0.1 + cursorBoost * 0.22);
+        context.strokeStyle = gradient;
+        context.lineWidth = 0.4 + cursorBoost * 0.7;
+        context.beginPath();
+        context.moveTo(particle.x, particle.y);
+        context.lineTo(neighbor.x, neighbor.y);
+        context.stroke();
+        drawnConnections += 1;
+      }
+    }
+
+    shockwaves.forEach((wave) => {
+      const alpha = (1 - wave.age / 900) * 0.5;
+      context.globalAlpha = alpha;
+      context.strokeStyle = accentColor;
+      context.lineWidth = 1.4 + (1 - wave.age / 900) * 1.2;
+      context.beginPath();
+      context.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
+      context.stroke();
+    });
+
+    context.globalAlpha = 1;
+    context.globalCompositeOperation = "source-over";
+    frameId = window.requestAnimationFrame(animate);
+  }
+
+  function handleVisibilityChange() {
+    if (document.hidden) {
+      if (frameId) window.cancelAnimationFrame(frameId);
+      frameId = 0;
+    } else if (!frameId && !stopped) {
+      lastFrameTime = 0;
+      frameId = window.requestAnimationFrame(animate);
+    }
+  }
+
+  resize();
+  const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
+  if (resizeObserver) resizeObserver.observe(surface);
+  window.addEventListener("resize", resize, { passive: true });
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+  document.addEventListener("click", handleClick, { passive: true });
+  if (hasFinePointer) {
+    surface.addEventListener("pointermove", handlePointerMove, { passive: true });
+    surface.addEventListener("pointerleave", handlePointerLeave);
+  }
+  frameId = window.requestAnimationFrame(animate);
+
+  return function cleanup() {
+    stopped = true;
+    if (frameId) window.cancelAnimationFrame(frameId);
+    if (resizeObserver) resizeObserver.disconnect();
+    window.removeEventListener("resize", resize);
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+    document.removeEventListener("click", handleClick);
+    surface.removeEventListener("pointermove", handlePointerMove);
+    surface.removeEventListener("pointerleave", handlePointerLeave);
+    canvas.remove();
+  };
 }
 
 function renderHome() {
@@ -164,6 +632,13 @@ function renderHome() {
       <p lang="si">ඔබට පහසු වේගයෙන් ඉගෙන ගන්න. පාඩමකින් පටන් ගෙන පුහුණු ප්‍රශ්න කර බලන්න.</p>
     </aside>
   `;
+
+  const surfaces = [
+    app.querySelector(".hero"),
+    app.querySelector('section[aria-labelledby="grades-title"]')
+  ].filter(Boolean);
+  const cleanups = surfaces.map(mountAntigravityBackground).filter(Boolean);
+  cleanupHomeBackground = () => cleanups.forEach((cleanup) => cleanup());
 }
 
 function renderSection(sectionName, items) {
@@ -286,6 +761,11 @@ function renderGrade(grade) {
 }
 
 function renderPage() {
+  if (cleanupHomeBackground) {
+    cleanupHomeBackground();
+    cleanupHomeBackground = null;
+  }
+
   const route = window.location.hash.slice(1);
   const grade = grades.find((item) => item.id === route);
 
