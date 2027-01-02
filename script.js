@@ -434,31 +434,56 @@ async function getAnnouncements() {
   return [];
 }
 
+async function updateGitHubAnnouncementManifest(token, updateManifest, message) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    let file;
+    try {
+      file = await githubApi("announcements.json", token, {
+        params: `?ref=${GITHUB_BRANCH}&_=${Date.now()}`
+      });
+    } catch (error) {
+      if (!String(error.message).includes("404")) throw error;
+    }
+
+    let manifest = [];
+    if (file) {
+      const binary = atob(file.content.replace(/\n/g, ""));
+      manifest = JSON.parse(new TextDecoder().decode(
+        Uint8Array.from(binary, (character) => character.charCodeAt(0))
+      ));
+      if (!Array.isArray(manifest)) throw new Error("announcements.json must contain a list.");
+    }
+
+    const updatedManifest = updateManifest(manifest);
+    try {
+      await githubApi("announcements.json", token, {
+        method: "PUT",
+        body: {
+          message,
+          content: utf8Base64(`${JSON.stringify(updatedManifest, null, 2)}\n`),
+          branch: GITHUB_BRANCH,
+          ...(file ? { sha: file.sha } : {})
+        }
+      });
+      localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(updatedManifest));
+      return updatedManifest;
+    } catch (error) {
+      const isShaConflict = /does not match|sha/i.test(String(error.message));
+      if (!isShaConflict || attempt === 2) throw error;
+    }
+  }
+  throw new Error("Announcement list changed repeatedly. Please try again.");
+}
+
 async function saveAnnouncement(item) {
   if (isGitHubPages) {
     const token = document.getElementById("admin-github-token").value.trim();
     if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
-    let manifest = [];
-    let manifestSha;
-    try {
-      const file = await githubApi("announcements.json", token, { params: `?ref=${GITHUB_BRANCH}` });
-      manifestSha = file.sha;
-      const binary = atob(file.content.replace(/\n/g, ""));
-      manifest = JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0))));
-    } catch (_) {}
-    if (!Array.isArray(manifest)) manifest = [];
-    manifest = manifest.filter((entry) => entry.id !== item.id).concat(item);
-    await githubApi("announcements.json", token, {
-      method: "PUT",
-      body: {
-        message: `Update announcement: ${item.id}`,
-        content: utf8Base64(`${JSON.stringify(manifest, null, 2)}\n`),
-        branch: GITHUB_BRANCH,
-        ...(manifestSha ? { sha: manifestSha } : {})
-      }
-    });
-    localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(manifest));
-    return manifest;
+    return updateGitHubAnnouncementManifest(
+      token,
+      (manifest) => manifest.filter((entry) => entry.id !== item.id).concat(item),
+      `Update announcement: ${item.id}`
+    );
   }
 
   const response = await fetch("/api/admin/announcement", {
@@ -476,20 +501,11 @@ async function deleteAnnouncement(id) {
   if (isGitHubPages) {
     const token = document.getElementById("admin-github-token").value.trim();
     if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
-    let manifest = await getAnnouncements();
-    manifest = manifest.filter((entry) => entry.id !== id);
-    const file = await githubApi("announcements.json", token, { params: `?ref=${GITHUB_BRANCH}` }).catch(() => null);
-    await githubApi("announcements.json", token, {
-      method: "PUT",
-      body: {
-        message: `Delete announcement: ${id}`,
-        content: utf8Base64(`${JSON.stringify(manifest, null, 2)}\n`),
-        branch: GITHUB_BRANCH,
-        ...(file ? { sha: file.sha } : {})
-      }
-    });
-    localStorage.setItem(ANNOUNCEMENT_STORAGE_KEY, JSON.stringify(manifest));
-    return manifest;
+    return updateGitHubAnnouncementManifest(
+      token,
+      (manifest) => manifest.filter((entry) => entry.id !== id),
+      `Delete announcement: ${id}`
+    );
   }
 
   const response = await fetch("/api/admin/announcement", {
