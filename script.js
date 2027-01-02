@@ -16,6 +16,7 @@ const grades = [
           href: "grade11_indices_logarithms_revision_45.html"
         }
       ],
+      "Past Papers": [],
       Exams: [
         {
           title: "Test 3 (Grade 11 – Indices and Logarithms | MCQ Paper (1–45))",
@@ -43,7 +44,8 @@ const grades = [
 const sectionInfo = {
   Lessons: { icon: "📘", description: "Learn each topic step by step." },
   Exams: { icon: "📝", description: "Try a paper and check your progress." },
-  Practice: { icon: "✏️", description: "Build confidence with practice." }
+  Practice: { icon: "✏️", description: "Build confidence with practice." },
+  "Past Papers": { icon: "📄", description: "O/L Mathematics past papers and answers." }
 };
 
 const ADMIN_STORAGE_KEY = "wm-deneth-admin-resources";
@@ -295,6 +297,15 @@ function utf8Base64(value) {
   return btoa(binary);
 }
 
+function binaryBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  for (let index = 0; index < bytes.length; index += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+  }
+  return btoa(binary);
+}
+
 async function githubApi(path, token, options = {}) {
   const response = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}${options.params || ""}`, {
     method: options.method || "GET",
@@ -344,6 +355,49 @@ async function publishHtmlToGitHub(resource, html, token) {
     method: "PUT",
     body: htmlBody
   });
+
+  const index = manifest.findIndex((item) => item.href === resource.href);
+  if (index >= 0) manifest[index] = resource;
+  else manifest.push(resource);
+
+  const manifestBody = {
+    message: `Update resource manifest: ${resource.href}`,
+    content: utf8Base64(`${JSON.stringify(manifest, null, 2)}\n`),
+    branch: GITHUB_BRANCH
+  };
+  if (manifestSha) manifestBody.sha = manifestSha;
+  await githubApi("resources.json", token, { method: "PUT", body: manifestBody });
+
+  return `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/${encodeURIComponent(resource.href)}`;
+}
+
+async function publishFileToGitHub(resource, contentBase64, token) {
+  let manifest = [];
+  let manifestSha;
+  try {
+    const manifestFile = await githubApi("resources.json", token, { params: `?ref=${GITHUB_BRANCH}` });
+    manifestSha = manifestFile.sha;
+    const manifestBinary = atob(manifestFile.content.replace(/\n/g, ""));
+    const manifestBytes = Uint8Array.from(manifestBinary, (char) => char.charCodeAt(0));
+    manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
+  } catch (error) {
+    if (!String(error.message).includes("404")) throw error;
+  }
+  if (!Array.isArray(manifest)) manifest = [];
+
+  let fileSha;
+  try {
+    const existingFile = await githubApi(resource.href, token, { params: `?ref=${GITHUB_BRANCH}` });
+    fileSha = existingFile.sha;
+  } catch (_) {}
+
+  const fileBody = {
+    message: `Add website resource: ${resource.href}`,
+    content: contentBase64,
+    branch: GITHUB_BRANCH
+  };
+  if (fileSha) fileBody.sha = fileSha;
+  await githubApi(resource.href, token, { method: "PUT", body: fileBody });
 
   const index = manifest.findIndex((item) => item.href === resource.href);
   if (index >= 0) manifest[index] = resource;
@@ -560,27 +614,38 @@ adminForm.addEventListener("submit", async (event) => {
 
   let href = linkValue;
   let html = "";
+  let fileBase64 = "";
+  let uploadedFileType = "";
 
   if (mode === "upload") {
     if (!fileInput.files.length && !editingOriginal) {
       message.className = "admin-message";
-      message.textContent = "HTML file එකක් තෝරන්න.";
+      message.textContent = "HTML හෝ PDF file එකක් තෝරන්න.";
       return;
     }
     if (fileInput.files.length) {
       const file = fileInput.files[0];
-      if (!file.name.toLowerCase().endsWith(".html")) {
+      const isHtml = file.name.toLowerCase().endsWith(".html");
+      const isPdf = file.name.toLowerCase().endsWith(".pdf");
+      if (!isHtml && !isPdf) {
         message.className = "admin-message";
-        message.textContent = "HTML (.html) file පමණක් upload කරන්න.";
+        message.textContent = "HTML (.html) හෝ PDF (.pdf) file පමණක් upload කරන්න.";
         return;
       }
-      if (file.size > 1024 * 1024) {
+      if (isHtml && file.size > 1024 * 1024) {
         message.className = "admin-message";
-        message.textContent = "File size එක 1MB වඩා අඩු විය යුතුයි.";
+        message.textContent = "HTML file size එක 1MB වඩා අඩු විය යුතුයි.";
+        return;
+      }
+      if (isPdf && file.size > 10 * 1024 * 1024) {
+        message.className = "admin-message";
+        message.textContent = "PDF file size එක 10MB වඩා අඩු විය යුතුයි.";
         return;
       }
       href = file.name;
-      html = await file.text();
+      uploadedFileType = isPdf ? "pdf" : "html";
+      if (isPdf) fileBase64 = binaryBase64(await file.arrayBuffer());
+      else html = await file.text();
     } else {
       href = editingOriginal;
     }
@@ -590,9 +655,9 @@ adminForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  if (!/^([A-Za-z0-9_-]+\.)*[A-Za-z0-9_-]+\.html$/i.test(href) && mode === "link") {
+  if (!/^([A-Za-z0-9_-]+\.)*[A-Za-z0-9_-]+\.(html|pdf)$/i.test(href) && mode === "link") {
     message.className = "admin-message";
-    message.textContent = "Link එක HTML file name විය යුතුයි (උදා: lesson.html).";
+    message.textContent = "Link එක HTML හෝ PDF file name විය යුතුයි (උදා: paper.pdf).";
     return;
   }
 
@@ -607,8 +672,9 @@ adminForm.addEventListener("submit", async (event) => {
         const token = document.getElementById("admin-github-token").value.trim();
         if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
         sessionStorage.setItem("wm-deneth-github-token", token);
-        if (html) {
-          await publishHtmlToGitHub(resource, html, token);
+        if (html || fileBase64) {
+          if (uploadedFileType === "pdf") await publishFileToGitHub(resource, fileBase64, token);
+          else await publishHtmlToGitHub(resource, html, token);
           if (resource.href !== editingOriginal) {
             await updateGitHubResourceMetadata(editingOriginal, resource, token);
             try {
@@ -628,10 +694,14 @@ adminForm.addEventListener("submit", async (event) => {
         openLink.textContent = `Open live: ${openLink.href}`;
         openLink.hidden = false;
       } else {
-        const response = await fetch("/api/admin/resource", {
+        const endpoint = uploadedFileType === "pdf" ? "/api/admin/upload-resource" : "/api/admin/resource";
+        const body = uploadedFileType === "pdf"
+          ? { pin: ADMIN_PIN, originalHref: editingOriginal, resource, filename: href, contentBase64: fileBase64 }
+          : { pin: ADMIN_PIN, originalHref: editingOriginal, resource, html };
+        const response = await fetch(endpoint, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pin: ADMIN_PIN, originalHref: editingOriginal, resource, html })
+          body: JSON.stringify(body)
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || "Edit නොවුණා.");
@@ -642,17 +712,23 @@ adminForm.addEventListener("submit", async (event) => {
         const token = document.getElementById("admin-github-token").value.trim();
         if (!token) throw new Error("GitHub upload token එක ඇතුළත් කරන්න.");
         sessionStorage.setItem("wm-deneth-github-token", token);
-        const liveUrl = await publishHtmlToGitHub(resource, html, token);
+        const liveUrl = uploadedFileType === "pdf"
+          ? await publishFileToGitHub(resource, fileBase64, token)
+          : await publishHtmlToGitHub(resource, html, token);
         saveLocalResource(resource);
         const openLink = document.getElementById("admin-open-link");
         openLink.href = liveUrl;
         openLink.textContent = `Open live: ${liveUrl}`;
         openLink.hidden = false;
       } else {
-        const response = await fetch("/api/admin/upload-html", {
+        const uploadEndpoint = uploadedFileType === "pdf" ? "/api/admin/upload-resource" : "/api/admin/upload-html";
+        const uploadBody = uploadedFileType === "pdf"
+          ? { pin: ADMIN_PIN, filename: href, contentBase64: fileBase64, title, description, grade, section }
+          : { pin: ADMIN_PIN, filename: href, html, title, description, grade, section };
+        const response = await fetch(uploadEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pin: ADMIN_PIN, filename: href, html, title, description, grade, section })
+          body: JSON.stringify(uploadBody)
         });
 
         if (response.ok) {
