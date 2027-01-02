@@ -7,7 +7,7 @@
   <meta name="description" content="Maths lessons, exams and practice for Sri Lankan students from Grade 6 to A/L.">
   <title>WM Deneth Maths</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=resource-upload-order-3" defer></script>
+  <script src="script.js?v=announcement-schedule-2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -79,7 +79,7 @@
           <label>Announcement
             <textarea id="announcement-text" maxlength="500" rows="3" placeholder="Announcement text"></textarea>
           </label>
-          <div class="admin-field-grid">
+          <div class="admin-field-grid" id="announcement-dates">
             <label>Start date &amp; time
               <input id="announcement-start" type="datetime-local">
             </label>
@@ -94,7 +94,7 @@
           <div id="announcement-list" class="announcement-list"></div>
         </section>
 
-        <div class="admin-field-grid">
+        <div class="admin-field-grid" id="resource-field-grid">
           <label>Grade
             <select id="admin-grade">
               <option value="grade-6">Grade 6</option>

@@ -331,10 +331,13 @@ document.querySelectorAll(".admin-tab").forEach((tab) => {
     document.getElementById("link-field").hidden = !linkMode;
     document.getElementById("announcement-field").hidden = !announcementMode;
     document.getElementById("manage-field").hidden = !manageMode;
-    document.querySelector(".admin-field-grid").hidden = manageMode || announcementMode;
+    document.getElementById("resource-field-grid").hidden = manageMode || announcementMode;
+    document.getElementById("announcement-dates").hidden = !announcementMode;
     document.getElementById("github-token-field").hidden = !isGitHubPages;
     document.getElementById("admin-title").closest("label").hidden = manageMode || announcementMode;
     document.getElementById("admin-description").closest("label").hidden = manageMode || announcementMode;
+    document.getElementById("admin-title").required = !manageMode && !announcementMode;
+    document.getElementById("admin-description").required = !manageMode && !announcementMode;
     document.getElementById("admin-open-link").hidden = true;
     adminForm.querySelector('button[type="submit"]').hidden = manageMode;
     adminForm.querySelector('button[type="submit"]').textContent =
@@ -731,7 +734,8 @@ function beginResourceEdit(resource) {
   document.getElementById("upload-field").hidden = false;
   document.getElementById("link-field").hidden = true;
   document.getElementById("manage-field").hidden = true;
-  document.querySelector(".admin-field-grid").hidden = false;
+  document.getElementById("resource-field-grid").hidden = false;
+  document.getElementById("announcement-dates").hidden = true;
   document.querySelectorAll("#admin-content > label").forEach((label) => {
     if (label.id !== "github-token-field") label.hidden = false;
   });
