@@ -218,35 +218,52 @@ function isAnnouncementActive(item, now = new Date()) {
 function renderAnnouncementBanner(gradeId) {
   const appElement = document.getElementById("app");
   appElement.dataset.grade = gradeId;
-  const active = announcements.find((item) =>
+  const activeAnnouncements = announcements.filter((item) =>
     item.active !== false &&
     (item.grade === "all" || item.grade === gradeId) &&
     isAnnouncementActive(item)
   );
-  if (!active) return "";
-
-  let dateLabel = "Until further notice";
-  if (active.end) {
-    const endDate = new Date(active.end);
-    if (!Number.isNaN(endDate.getTime())) {
-      dateLabel = endDate.toLocaleDateString(undefined, {
-        year: "numeric",
-        month: "short",
-        day: "numeric"
-      });
+  return activeAnnouncements.map((item) => {
+    let dateLabel = "Until further notice";
+    if (item.end) {
+      const endDate = new Date(item.end);
+      if (!Number.isNaN(endDate.getTime())) {
+        dateLabel = `Until ${endDate.toLocaleString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit"
+        })}`;
+      }
     }
-  }
 
-  return `
-    <aside class="announcement-banner" aria-label="Announcement">
-      <span class="announcement-icon" aria-hidden="true">📢</span>
-      <div class="announcement-copy">
-        <strong>Announcement</strong>
-        <p>${escapeHtml(active.text)}</p>
-      </div>
-      <time class="announcement-date">${escapeHtml(dateLabel)}</time>
-    </aside>
-  `;
+    return `
+      <aside class="announcement-banner" aria-label="Announcement">
+        <span class="announcement-icon" aria-hidden="true">📢</span>
+        <div class="announcement-copy">
+          <strong>Announcement</strong>
+          <p>${escapeHtml(item.text)}</p>
+        </div>
+        <time class="announcement-date">${escapeHtml(dateLabel)}</time>
+      </aside>
+    `;
+  }).join("");
+}
+
+function updateAnnouncementStartMinimum() {
+  const input = document.getElementById("announcement-start");
+  if (!input) return;
+  const localNow = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+  input.min = localNow.toISOString().slice(0, 16);
+}
+
+function updateAnnouncementTimingFields() {
+  const timing = adminForm.querySelector('input[name="announcement-timing"]:checked').value;
+  const scheduleForLater = timing === "later";
+  document.getElementById("announcement-start-field").hidden = !scheduleForLater;
+  document.getElementById("announcement-start").required = scheduleForLater;
+  if (scheduleForLater) updateAnnouncementStartMinimum();
 }
 
 function renderGrade(grade) {
@@ -290,6 +307,11 @@ const adminPin = document.getElementById("admin-pin");
 const pinMessage = document.getElementById("pin-message");
 const adminForm = document.getElementById("admin-form");
 
+adminForm.querySelectorAll('input[name="announcement-timing"]').forEach((input) => {
+  input.addEventListener("change", updateAnnouncementTimingFields);
+});
+updateAnnouncementTimingFields();
+
 function openAdmin() {
   if (!adminDialog.open) adminDialog.showModal();
   adminPin.focus();
@@ -332,17 +354,18 @@ document.querySelectorAll(".admin-tab").forEach((tab) => {
     document.getElementById("announcement-field").hidden = !announcementMode;
     document.getElementById("manage-field").hidden = !manageMode;
     document.getElementById("resource-field-grid").hidden = manageMode || announcementMode;
-    document.getElementById("announcement-dates").hidden = !announcementMode;
     document.getElementById("github-token-field").hidden = !isGitHubPages;
     document.getElementById("admin-title").closest("label").hidden = manageMode || announcementMode;
     document.getElementById("admin-description").closest("label").hidden = manageMode || announcementMode;
     document.getElementById("admin-title").required = !manageMode && !announcementMode;
     document.getElementById("admin-description").required = !manageMode && !announcementMode;
+    document.getElementById("announcement-start").required = announcementMode;
     document.getElementById("admin-open-link").hidden = true;
     adminForm.querySelector('button[type="submit"]').hidden = manageMode;
     adminForm.querySelector('button[type="submit"]').textContent =
       document.getElementById("admin-edit-original").value ? "Save Changes" : "Add to Website";
     if (announcementMode) {
+      updateAnnouncementTimingFields();
       adminForm.querySelector('button[type="submit"]').textContent = "Publish Announcement";
       renderAnnouncementList();
     }
@@ -798,7 +821,7 @@ async function renderAnnouncementList() {
         <div class="announcement-item-top">
           <div>
             <p>${escapeHtml(item.text)}</p>
-            <small>${escapeHtml(item.grade)} · ${item.active ? "Active" : "Hidden"}</small>
+            <small>${escapeHtml(item.grade)} · ${item.start ? `Scheduled ${escapeHtml(new Date(item.start).toLocaleString())}` : "Publish now"} · ${item.active ? "Active" : "Hidden"}</small>
           </div>
           <div class="admin-resource-actions">
             <button class="resource-action" type="button" data-toggle-announcement="${escapeHtml(item.id)}">${item.active ? "Hide" : "Activate"}</button>
@@ -844,20 +867,28 @@ adminForm.addEventListener("submit", async (event) => {
   if (mode === "announcement") {
     const text = document.getElementById("announcement-text").value.trim();
     const grade = document.getElementById("announcement-grade").value;
-    const start = document.getElementById("announcement-start").value;
+    const scheduleForLater = adminForm.querySelector('input[name="announcement-timing"]:checked').value === "later";
+    const start = scheduleForLater ? document.getElementById("announcement-start").value : "";
     const end = document.getElementById("announcement-end").value;
     const active = document.getElementById("announcement-active").checked;
     const message = document.getElementById("admin-message");
     const submitButton = adminForm.querySelector('button[type="submit"]');
 
+    if (scheduleForLater) updateAnnouncementStartMinimum();
     if (!text) {
       message.className = "admin-message";
       message.textContent = "Announcement text එක ඇතුළත් කරන්න.";
       return;
     }
-    if (start && end && new Date(end).getTime() <= new Date(start).getTime()) {
+    if (scheduleForLater && (!start || new Date(start).getTime() <= Date.now())) {
       message.className = "admin-message";
-      message.textContent = "End time එක start time එකට පසු විය යුතුයි.";
+      message.textContent = "Start date & time එක අනාගතයේ වේලාවක් විය යුතුයි.";
+      return;
+    }
+    const minimumEnd = start ? new Date(start).getTime() : Date.now();
+    if (end && new Date(end).getTime() <= minimumEnd) {
+      message.className = "admin-message";
+      message.textContent = "End time එක start time එකට පසු (හෝ Publish now නම් අනාගතයේ) තිබිය යුතුයි.";
       return;
     }
 
@@ -880,6 +911,7 @@ adminForm.addEventListener("submit", async (event) => {
       document.getElementById("announcement-start").value = "";
       document.getElementById("announcement-end").value = "";
       document.getElementById("announcement-active").checked = true;
+      updateAnnouncementTimingFields();
       renderAnnouncementList();
       renderPage();
     } catch (error) {

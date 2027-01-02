@@ -7,7 +7,7 @@
   <meta name="description" content="Maths lessons, exams and practice for Sri Lankan students from Grade 6 to A/L.">
   <title>WM Deneth Maths</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=announcement-active-toggle-3" defer></script>
+  <script src="script.js?v=admin-form-init-fix-6" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -79,8 +79,19 @@
           <label>Announcement
             <textarea id="announcement-text" maxlength="500" rows="3" placeholder="Announcement text"></textarea>
           </label>
+          <fieldset class="announcement-timing">
+            <legend>When should it appear?</legend>
+            <label>
+              <input type="radio" name="announcement-timing" value="now" checked>
+              <span>Publish now</span>
+            </label>
+            <label>
+              <input type="radio" name="announcement-timing" value="later">
+              <span>Schedule for later</span>
+            </label>
+          </fieldset>
           <div class="admin-field-grid" id="announcement-dates">
-            <label>Start date &amp; time
+            <label id="announcement-start-field" hidden>Start date &amp; time
               <input id="announcement-start" type="datetime-local">
             </label>
             <label>End date &amp; time

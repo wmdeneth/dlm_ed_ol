@@ -167,6 +167,10 @@ a:focus-visible, button:focus-visible {
 }
 .announcement-active { display: flex !important; grid-template-columns: none; align-items: center; gap: 8px !important; }
 .announcement-active input { width: 18px; min-height: 18px; }
+.announcement-timing { margin: 0 0 13px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px; }
+.announcement-timing legend { padding: 0 5px; font-size: 13px; font-weight: 700; }
+.announcement-timing label { display: inline-flex !important; grid-template-columns: none; align-items: center; gap: 7px !important; margin: 0 15px 0 0 !important; }
+.announcement-timing input { width: 17px; min-height: 17px; }
 .announcement-list { max-height: 180px; overflow-y: auto; display: grid; gap: 8px; margin-top: 12px; }
 .announcement-item { border: 1px solid var(--line); border-radius: 11px; background: #f8f9fc; padding: 10px; }
 .announcement-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
