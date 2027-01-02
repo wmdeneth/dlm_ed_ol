@@ -596,11 +596,13 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
     --season-home-orb-background: radial-gradient(circle at 32% 25%, #fff8dc, #d9bd70 20%, #5b97c5 49%, #173863 76%);
     --season-home-orb-border: rgba(240, 213, 139, 0.55);
     --season-home-orb-shadow: 0 0 0 12px rgba(240, 213, 139, 0.06), 0 0 38px rgba(95, 177, 241, 0.32);
-    --season-home-card-background: rgba(14, 32, 58, 0.94);
-    --season-home-card-border: rgba(143, 180, 224, 0.23);
-    --season-home-card-hover: rgba(24, 49, 82, 0.98);
-    --season-home-card-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
-    --season-home-icon-background: rgba(255, 255, 255, 0.08);
+    --season-home-card-background: linear-gradient(145deg, #173654, #122e4d 56%, #0d2441);
+    --season-home-card-border: rgba(162, 195, 230, 0.24);
+    --season-home-card-hover: linear-gradient(145deg, #20466c, #16385c 56%, #102b4b);
+    --season-home-card-shadow: 0 12px 25px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --season-home-card-glow: rgba(240, 213, 139, 0.1);
+    --season-home-card-accent-border: rgba(240, 213, 139, 0.24);
+    --season-home-icon-background: linear-gradient(145deg, rgba(240, 213, 139, 0.18), rgba(99, 151, 204, 0.14));
     --season-home-welcome-background: rgba(16, 37, 67, 0.85);
     --season-home-welcome-border: rgba(143, 180, 224, 0.2);
   }
@@ -649,11 +651,13 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
     --season-home-orb-background: radial-gradient(circle at 32% 25%, #fff4c8, #d5af55 20%, #84b8dc 55%, #3158d5 82%);
     --season-home-orb-border: rgba(181, 137, 40, 0.35);
     --season-home-orb-shadow: 0 0 0 12px rgba(181, 137, 40, 0.06), 0 0 36px rgba(93, 166, 211, 0.24);
-    --season-home-card-background: #ffffff;
-    --season-home-card-border: #dfe6f2;
-    --season-home-card-hover: #fffaf0;
-    --season-home-card-shadow: 0 14px 32px rgba(37, 54, 91, 0.08);
-    --season-home-icon-background: #f0f3ff;
+    --season-home-card-background: linear-gradient(145deg, #ffffff, #f8faff 60%, #f1f5ff);
+    --season-home-card-border: #d8e1ef;
+    --season-home-card-hover: linear-gradient(145deg, #ffffff, #fff9e9);
+    --season-home-card-shadow: 0 12px 28px rgba(37, 54, 91, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --season-home-card-glow: rgba(181, 137, 40, 0.08);
+    --season-home-card-accent-border: rgba(181, 137, 40, 0.24);
+    --season-home-icon-background: linear-gradient(145deg, #fff3d3, #edf3ff);
     --season-home-welcome-background: #fff9e9;
     --season-home-welcome-border: #ead9ac;
   }
@@ -1062,9 +1066,27 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
   }
 
   #app > section[aria-labelledby="grades-title"] .grade-card {
+    position: relative;
+    overflow: hidden;
     border-color: var(--season-home-card-border);
     background: var(--season-home-card-background);
-    box-shadow: var(--season-home-card-shadow), inset 0 2px 0 var(--season-home-accent);
+    box-shadow: var(--season-home-card-shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+
+  #app > section[aria-labelledby="grades-title"] .grade-card::before {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 92% 8%, var(--season-home-card-glow), transparent 42%);
+    content: "";
+    pointer-events: none;
+  }
+
+  #app > section[aria-labelledby="grades-title"] .grade-topline,
+  #app > section[aria-labelledby="grades-title"] .grade-bottom {
+    position: relative;
+    z-index: 1;
   }
 
   #app > section[aria-labelledby="grades-title"] .grade-number {
@@ -1072,8 +1094,13 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
   }
 
   #app > section[aria-labelledby="grades-title"] .grade-icon {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--season-home-card-accent-border);
     background: var(--season-home-icon-background);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     color: var(--season-home-accent);
+    font-size: 19px;
   }
 
   #app > section[aria-labelledby="grades-title"] .grade-bottom {
@@ -1081,13 +1108,26 @@ a.resource-card:hover { border-color: #bdcaff; background: #f6f8ff; }
   }
 
   #app > section[aria-labelledby="grades-title"] .grade-bottom strong {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--season-home-card-accent-border);
+    border-radius: 50%;
+    background: var(--season-home-card-glow);
     color: var(--season-home-accent);
+    transition: transform 0.18s ease, background 0.18s ease;
   }
 
   #app > section[aria-labelledby="grades-title"] .grade-card:hover {
+    transform: translateY(-4px);
     border-color: var(--season-home-accent);
     background: var(--season-home-card-hover);
-    box-shadow: var(--season-home-card-shadow), inset 0 2px 0 var(--season-home-accent);
+    box-shadow: var(--season-home-card-shadow), 0 0 0 1px var(--season-home-card-glow);
+  }
+
+  #app > section[aria-labelledby="grades-title"] .grade-card:hover .grade-bottom strong {
+    transform: translateX(2px);
   }
 
   #app > .welcome-note {
